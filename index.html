@@ -486,7 +486,7 @@ html.dark-theme .glass-pill-btn {
 }
 
 /* ==========================================================================
-   FOLIO SLIDE LAYOUTS (CENTERED MEASURE ON DESKTOP)
+   FOLIO SLIDE LAYOUTS (CENTERED MEASURE ON DESKTOP, TITLE PAGE EXEMPT)
    ========================================================================== */
 .page {
   position: relative;
@@ -511,6 +511,12 @@ html.dark-theme .glass-pill-btn {
     padding-left: 24px;
     padding-right: 24px;
   }
+}
+
+.page:has(.title-sheet) .prose-band-middle {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
 }
 
 .folio-header-bar {
