@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-outer: #EAE6DF;
+  --bg-outer: #F7F5F0;
   --bg-paper: #F7F5F0;
   --bg-paper-radial: rgba(235, 227, 213, 0.55);
   --bg-cover: #C7B8A8;
@@ -29,13 +29,15 @@
   --border: rgba(26, 25, 23, 0.14);
   --pill-inactive: rgba(26, 25, 23, 0.18);
   --pill-active: #1A1917;
-  --glass-bg: rgba(247, 245, 240, 0.74);
+  --glass-bg: rgba(247, 245, 240, 0.78);
   --sheet-hover: rgba(26, 25, 23, 0.04);
   --sheet-active: rgba(26, 25, 23, 0.08);
-  --backdrop-dim: rgba(26, 25, 23, 0.22);
+  --backdrop-dim: rgba(26, 25, 23, 0.16);
   --callout: rgba(181, 168, 149, 0.28);
-  --shadow-folio: 0 32px 64px -16px rgba(26, 25, 23, 0.14), 0 0 1px 1px rgba(26, 25, 23, 0.06);
-  --sheet-shadow: -14px 0 36px rgba(26, 25, 23, 0.12);
+  --shadow-folio: none;
+  --sheet-shadow: -12px 0 28px rgba(26, 25, 23, 0.06);
+
+  --measure: 100%;
 
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
@@ -53,7 +55,7 @@
 }
 
 html.dark-theme {
-  --bg-outer: #080807;
+  --bg-outer: #11100E;
   --bg-paper: #11100E;
   --bg-paper-radial: rgba(34, 31, 27, 0.65);
   --bg-cover: #141210;
@@ -65,18 +67,24 @@ html.dark-theme {
   --border: rgba(242, 239, 233, 0.16);
   --pill-inactive: rgba(242, 239, 233, 0.2);
   --pill-active: #F2EFE9;
-  --glass-bg: rgba(17, 16, 14, 0.76);
+  --glass-bg: rgba(17, 16, 14, 0.78);
   --sheet-hover: rgba(242, 239, 233, 0.045);
   --sheet-active: rgba(242, 239, 233, 0.09);
-  --backdrop-dim: rgba(0, 0, 0, 0.48);
+  --backdrop-dim: rgba(0, 0, 0, 0.35);
   --callout: rgba(140, 127, 109, 0.26);
-  --shadow-folio: 0 36px 72px -16px rgba(0, 0, 0, 0.78), 0 0 1px 1px rgba(242, 239, 233, 0.08);
-  --sheet-shadow: -14px 0 36px rgba(0, 0, 0, 0.55);
+  --shadow-folio: none;
+  --sheet-shadow: -12px 0 28px rgba(0, 0, 0, 0.35);
 
   --cover-texture:
     radial-gradient(circle at 50% 42%, rgba(36, 32, 27, 0.85) 0%, #11100E 78%);
 
   color-scheme: dark;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --measure: 600px;
+  }
 }
 
 *, *::before, *::after {
@@ -90,7 +98,7 @@ html, body {
   width: 100vw;
   margin: 0;
   padding: 0;
-  background-color: var(--bg-outer);
+  background-color: var(--bg-paper);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -98,9 +106,6 @@ html, body {
   text-rendering: optimizeLegibility;
   overflow: hidden;
   overscroll-behavior: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   transition: background-color 0.55s var(--apple-ease), color 0.55s var(--apple-ease);
 }
 
@@ -117,28 +122,27 @@ a {
 }
 
 /* ==========================================================================
-   APPLE EDITORIAL FOLIO CONTAINER & TACTILE PAPER GRAIN
+   FULL-BLEED CANVAS (NO CARD CONTAINER ON DESKTOP OR MOBILE)
    ========================================================================== */
 .folio-frame {
   position: relative;
   width: 100vw;
   height: 100dvh;
+  border-radius: 0;
   background-color: var(--bg-paper);
+  background-image: radial-gradient(circle at 50% 24%, var(--bg-paper-radial) 0%, transparent 72%);
   box-shadow: var(--shadow-folio);
   overflow: hidden;
   touch-action: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: background-color 0.55s var(--apple-ease), box-shadow 0.55s var(--apple-ease);
+  transition: background-color 0.55s var(--apple-ease), color 0.55s var(--apple-ease);
 }
 
-@media (min-width: 640px) {
-  .folio-frame {
-    width: 440px;
-    height: min(880px, 92dvh);
-    border-radius: 40px;
-  }
+.folio-frame.is-cover-frame {
+  background-color: var(--bg-cover);
+  background-image: var(--cover-texture);
 }
 
 .paper-grain {
@@ -155,12 +159,11 @@ html.dark-theme .paper-grain {
 }
 
 /* ==========================================================================
-   FLOATING GLASS TOP BAR
+   FLOATING GLASS TOP BAR (CENTERED TO EDITORIAL MEASURE ON DESKTOP)
    ========================================================================== */
 .glass-bar {
   position: absolute;
   top: 0;
-  inset-x: 0;
   left: 0;
   right: 0;
   z-index: 30;
@@ -169,14 +172,20 @@ html.dark-theme .paper-grain {
     24px
     14px
     24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--hairline);
   transition: opacity 0.4s var(--apple-ease), transform 0.4s var(--apple-ease), background-color 0.55s ease;
+}
+
+.glass-bar-inner {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .glass-bar.is-cover-mode {
@@ -293,10 +302,10 @@ html.dark-theme .glass-pill-btn {
   border: 0;
   background: transparent;
   color: var(--ink-primary);
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 9999px;
-  position: absolute;
+  position: fixed;
   top: 50%;
   transform: translateY(-50%);
   z-index: 25;
@@ -315,11 +324,11 @@ html.dark-theme .glass-pill-btn {
   }
 }
 
-.nav-chevron.left { left: 10px; }
-.nav-chevron.right { right: 10px; }
+.nav-chevron.left { left: max(16px, calc((100vw - var(--measure)) / 2 - 56px)); }
+.nav-chevron.right { right: max(16px, calc((100vw - var(--measure)) / 2 - 56px)); }
 
 .folio-frame:hover .nav-chevron.visible-arrow {
-  opacity: 0.55;
+  opacity: 0.45;
   pointer-events: auto;
 }
 
@@ -355,7 +364,7 @@ html.dark-theme .glass-pill-btn {
   width: 100%;
   height: 100%;
   background-color: var(--bg-paper);
-  background-image: radial-gradient(circle at 50% 28%, var(--bg-paper-radial) 0%, transparent 72%);
+  background-image: radial-gradient(circle at 50% 24%, var(--bg-paper-radial) 0%, transparent 72%);
   box-shadow: var(--sheet-shadow);
   overflow: hidden;
   display: flex;
@@ -441,13 +450,19 @@ html.dark-theme .glass-pill-btn {
   position: relative;
   width: 100%;
   height: 100%;
-  max-width: min(84vw, 23rem);
+  max-width: min(84vw, 24rem);
   max-height: 82dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
   isolation: isolate;
+}
+
+@media (min-width: 640px) {
+  .home-screen.cover-view .cover-artwork-frame {
+    max-width: 27rem;
+  }
 }
 
 .home-screen.cover-view .cover-artwork-img {
@@ -470,18 +485,20 @@ html.dark-theme .glass-pill-btn {
 }
 
 /* ==========================================================================
-   FOLIO SLIDE LAYOUTS (APPLE EDITORIAL HIERARCHY)
+   FOLIO SLIDE LAYOUTS (CENTERED MEASURE ON DESKTOP)
    ========================================================================== */
 .page {
   position: relative;
   flex: 1;
   width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
   min-height: 0;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 76px)
-    34px
+    calc(env(safe-area-inset-top, 0px) + 78px)
+    28px
     0
-    34px;
+    28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -490,8 +507,8 @@ html.dark-theme .glass-pill-btn {
 
 @media (min-width: 640px) {
   .page {
-    padding-left: 44px;
-    padding-right: 44px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }
 
@@ -575,7 +592,7 @@ html.dark-theme .glass-pill-btn {
 .title-main {
   font-family: var(--font-editorial);
   font-weight: 400;
-  font-size: clamp(40px, 10.5vw, 48px);
+  font-size: clamp(42px, 8vw, 54px);
   line-height: 1.04;
   letter-spacing: -0.015em;
   text-transform: uppercase;
@@ -602,7 +619,7 @@ html.dark-theme .glass-pill-btn {
   margin: 0;
   font-family: var(--font-editorial);
   font-style: italic;
-  font-size: 19.5px;
+  font-size: 20px;
   line-height: 1.45;
   font-weight: 400;
   color: var(--ink-primary);
@@ -637,7 +654,7 @@ html.dark-theme .glass-pill-btn {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  padding: 22px 2px 22px 0;
+  padding: 24px 2px 24px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -652,7 +669,7 @@ html.dark-theme .glass-pill-btn {
 .notice-heading {
   font-family: var(--font-editorial);
   font-weight: 400;
-  font-size: 30px;
+  font-size: 32px;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink-primary);
@@ -671,9 +688,9 @@ html.dark-theme .glass-pill-btn {
 .prose-sheet {
   width: 100%;
   font-family: var(--font-editorial);
-  font-size: 18.5px;
+  font-size: 19px;
   font-weight: 400;
-  line-height: 1.66;
+  line-height: 1.68;
   color: var(--ink-secondary);
   text-align: left;
   font-variant-numeric: tabular-nums;
@@ -697,7 +714,7 @@ html.dark-theme .glass-pill-btn {
 }
 
 .prose-sheet p.provenance-note {
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--ink-muted);
   padding-left: 14px;
@@ -752,18 +769,20 @@ html.dark-theme .glass-pill-btn {
 }
 
 /* ==========================================================================
-   CHAPTER READING VIEW (TWO-FINGER PINCH-ZOOMABLE)
+   CHAPTER READING VIEW (CENTERED MEASURE, TWO-FINGER PINCH-ZOOMABLE)
    ========================================================================== */
 .inner-view {
   position: relative;
   flex: 1;
   width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
   min-height: 0;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 74px)
-    34px
+    calc(env(safe-area-inset-top, 0px) + 76px)
+    28px
     calc(env(safe-area-inset-bottom, 0px) + 24px)
-    34px;
+    28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -773,8 +792,8 @@ html.dark-theme .glass-pill-btn {
 
 @media (min-width: 640px) {
   .inner-view {
-    padding-left: 44px;
-    padding-right: 44px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }
 
@@ -787,9 +806,9 @@ html.dark-theme .glass-pill-btn {
   --chapter-zoom: 1;
   width: 100%;
   font-family: var(--font-editorial);
-  font-size: calc(19.5px * var(--chapter-zoom));
+  font-size: calc(20px * var(--chapter-zoom));
   font-weight: 400;
-  line-height: 1.72;
+  line-height: 1.74;
   color: var(--ink-secondary);
   text-align: left;
   font-variant-numeric: tabular-nums;
@@ -806,7 +825,7 @@ html.dark-theme .glass-pill-btn {
 .chapter-prose p:first-of-type::first-letter {
   font-family: var(--font-editorial);
   float: left;
-  font-size: calc(46px * var(--chapter-zoom));
+  font-size: calc(48px * var(--chapter-zoom));
   font-weight: 400;
   line-height: 0.84;
   padding-right: calc(8px * var(--chapter-zoom));
@@ -847,7 +866,7 @@ hr.scene-break::before {
   padding: 12px 10px;
   border-bottom: 1px solid var(--hairline);
   font-family: var(--font-editorial);
-  font-size: 18px;
+  font-size: 18.5px;
   font-weight: 400;
   line-height: 1.4;
   color: var(--ink-secondary);
@@ -905,6 +924,9 @@ hr.scene-break::before {
   justify-content: center;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
   padding:
     12px
     20px
@@ -934,22 +956,24 @@ hr.scene-break::before {
 </head>
 <body>
 
-<main class="folio-frame" id="folioFrame" aria-label="Royal Household File No. 34-B">
+<main class="folio-frame is-cover-frame" id="folioFrame" aria-label="Royal Household File No. 34-B">
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- Floating Glass Top Bar -->
   <header id="topBar" class="glass-bar is-cover-mode">
-    <div class="glass-file-tag">
-      <span class="glass-dot" aria-hidden="true"></span>
-      <span class="glass-label" id="topBarLabel">File 34-B</span>
-    </div>
+    <div class="glass-bar-inner">
+      <div class="glass-file-tag">
+        <span class="glass-dot" aria-hidden="true"></span>
+        <span class="glass-label" id="topBarLabel">File 34-B</span>
+      </div>
 
-    <div class="glass-actions">
-      <button id="themeToggle" type="button" class="glass-pill-btn" aria-label="Toggle reading theme">
-        <span class="theme-swatch" aria-hidden="true"></span>
-        <span id="themeLabel">Obsidian</span>
-      </button>
-      <button id="quickNavBtn" type="button" class="glass-primary-btn">Enter</button>
+      <div class="glass-actions">
+        <button id="themeToggle" type="button" class="glass-pill-btn" aria-label="Toggle reading theme">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span id="themeLabel">Obsidian</span>
+        </button>
+        <button id="quickNavBtn" type="button" class="glass-primary-btn">Enter</button>
+      </div>
     </div>
   </header>
 
@@ -982,6 +1006,7 @@ hr.scene-break::before {
 
 <script src="chapters.js"></script>
 <script>
+var folioFrame = document.getElementById('folioFrame');
 var faceCurrent = document.getElementById('faceCurrent');
 var faceIncoming = document.getElementById('faceIncoming');
 var dimScrim = document.getElementById('dimScrim');
@@ -1031,10 +1056,13 @@ function isDarkMode(){
 function syncViewChrome(view){
   var dark = isDarkMode();
   var isCover = view && view.type === 'cover';
-  var bgHex = isCover ? (dark ? '#141210' : '#C7B8A8') : (dark ? '#080807' : '#EAE6DF');
+  var bgHex = isCover ? (dark ? '#141210' : '#C7B8A8') : (dark ? '#11100E' : '#F7F5F0');
 
   if(themeColorMeta){
     themeColorMeta.setAttribute('content', bgHex);
+  }
+  if(folioFrame){
+    folioFrame.classList.toggle('is-cover-frame', !!isCover);
   }
   if(topBar){
     topBar.classList.toggle('is-cover-mode', !!isCover);
@@ -1876,7 +1904,7 @@ function trackGestureMove(clientX, clientY){
   }
 
   if(g.axisLock === 'x' && (currentView.type === 'slide' || currentView.type === 'chapter') && Math.abs(dx) > 10){
-    var w = Math.max(320, document.getElementById('folioFrame').offsetWidth || window.innerWidth);
+    var w = Math.max(320, folioFrame.offsetWidth || window.innerWidth);
     var dir = dx < 0 ? 'forward' : 'backward';
     var targetV = currentView.type === 'chapter'
       ? { type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }
@@ -1922,7 +1950,7 @@ function snapBackInteractiveDrag(){
   if(isTurning) return;
   clearTimeout(snapBackTimer);
   var hasPreview = !faceIncoming.classList.contains('face-hidden');
-  var w = document.getElementById('folioFrame').offsetWidth || window.innerWidth;
+  var w = folioFrame.offsetWidth || window.innerWidth;
 
   if(faceCurrent.style.transform || hasPreview){
     dimScrim.style.transitionDuration = '240ms';
@@ -2018,7 +2046,7 @@ function endGesture(endX, endY, fromTouch){
       var dir = rawDx < 0 ? 'forward' : 'backward';
       var targetV = g.previewTarget || (dir === 'forward' ? getNextView(currentView) : getPrevView(currentView));
       if(targetV){
-        var frameW = Math.max(320, document.getElementById('folioFrame').offsetWidth || window.innerWidth);
+        var frameW = Math.max(320, folioFrame.offsetWidth || window.innerWidth);
         var remainingRatio = Math.max(0.3, 1 - (absDx / frameW));
         var velocityAdjustedMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(remainingRatio * DEFAULT_SHEET_MS - speedPxPerMs * 85)));
         if(fromTouch) lastPrimaryTapTime = Date.now();
