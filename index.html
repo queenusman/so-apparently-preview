@@ -38,6 +38,7 @@
   --sheet-shadow: -12px 0 28px rgba(26, 25, 23, 0.06);
 
   --measure: 100%;
+  --prose-measure: 36rem;
 
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
@@ -648,12 +649,13 @@ html.dark-theme .glass-pill-btn {
 }
 
 /* ==========================================================================
-   SCROLLABLE EDITORIAL PROSE BAND
+   SCROLLABLE EDITORIAL PROSE BAND (RESTORED CENTERED READING MEASURE)
    ========================================================================== */
 .prose-band-middle {
   flex: 1 1 auto;
   min-height: 0;
-  width: 100%;
+  width: min(100%, var(--prose-measure));
+  margin-inline: auto;
   padding: 24px 2px 24px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -687,6 +689,7 @@ html.dark-theme .glass-pill-btn {
 
 .prose-sheet {
   width: 100%;
+  max-width: 100%;
   font-family: var(--font-editorial);
   font-size: 19px;
   font-weight: 400;
@@ -805,6 +808,7 @@ html.dark-theme .glass-pill-btn {
 .chapter-prose {
   --chapter-zoom: 1;
   width: 100%;
+  max-width: 100%;
   font-family: var(--font-editorial);
   font-size: calc(20px * var(--chapter-zoom));
   font-weight: 400;
