@@ -26,7 +26,8 @@
   --accent: #A3927B;
   --selection: rgba(163, 146, 123, 0.24);
 
-  --measure: 33rem;
+  --measure: 36rem;
+  --prose-measure: 27rem;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -170,7 +171,7 @@ a {
 }
 
 /* ==========================================================================
-   2. THE INDEX SLIP — ONE CLEAN LIST + ONE WHISPER BOTTOM ACTION
+   2. THE INDEX SLIP & MIDDLE PROSE BAND (CENTERED WITH GENEROUS SIDE MARGINS)
    ========================================================================== */
 .slip {
   flex: 1;
@@ -179,37 +180,40 @@ a {
   margin: 0 auto;
   min-height: 0;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 44px)
-    24px
+    calc(env(safe-area-inset-top, 0px) + 46px)
+    clamp(36px, 11vw, 56px)
     calc(env(safe-area-inset-bottom, 0px) + 28px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.scroll-field {
+.prose-band-middle {
   flex: 1 1 auto;
   min-height: 0;
+  width: min(100%, var(--prose-measure));
+  margin-inline: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-y;
-  padding: 12px 0 36px;
+  padding: 14px 2px 38px;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12px, #000 calc(100% - 26px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 12px, #000 calc(100% - 26px), transparent 100%);
 }
 
-.scroll-field::-webkit-scrollbar {
+.prose-band-middle::-webkit-scrollbar {
   display: none;
 }
 
-.scroll-field.is-prose-scroll {
+.prose-band-middle.is-prose-scroll {
   overflow: auto;
   touch-action: pan-x pan-y;
 }
 
 .slip-list {
+  width: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -223,7 +227,8 @@ a {
   padding: 13px 0;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-serif);
-  font-size: 19.5px;
+  font-size: 19px;
+  line-height: 1.4;
   color: var(--ink-soft);
   cursor: pointer;
   transition: color 0.2s ease, transform 0.22s var(--ease);
@@ -272,24 +277,25 @@ a {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE — PURE TYPOGRAPHY, NO TOP CHROME
+   3. READING & FRONT-MATTER PROSE — CENTERED BAND, NO TOP CHROME
    ========================================================================== */
 .piece-title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 32px;
-  line-height: 1.14;
+  font-size: 30px;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink);
-  margin: 0 0 26px;
+  margin: 0 0 24px;
 }
 
 .prose {
   --chapter-zoom: 1;
+  width: 100%;
   font-family: var(--font-serif);
-  font-size: calc(20.5px * var(--chapter-zoom));
+  font-size: calc(19.5px * var(--chapter-zoom));
   font-weight: 400;
-  line-height: 1.78;
+  line-height: 1.76;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -300,7 +306,7 @@ a {
 }
 
 .prose p {
-  margin: 0 0 calc(1.38rem * var(--chapter-zoom));
+  margin: 0 0 calc(1.34rem * var(--chapter-zoom));
 }
 
 .prose p:last-child {
@@ -310,22 +316,22 @@ a {
 .prose.is-chapter p:first-of-type::first-letter {
   font-family: var(--font-serif);
   float: left;
-  font-size: calc(50px * var(--chapter-zoom));
-  line-height: 0.82;
-  padding-right: calc(9px * var(--chapter-zoom));
-  padding-top: 4px;
+  font-size: calc(48px * var(--chapter-zoom));
+  line-height: 0.84;
+  padding-right: calc(8px * var(--chapter-zoom));
+  padding-top: 3px;
   color: var(--ink);
 }
 
 .muted-note {
-  font-size: 17px;
+  font-size: 16.5px;
   line-height: 1.55;
   color: var(--ink-faint);
-  margin-bottom: 1.8rem !important;
+  margin-bottom: 1.75rem !important;
 }
 
 .sign-off {
-  margin-top: 1.8rem !important;
+  margin-top: 1.75rem !important;
   font-style: italic;
   color: var(--ink);
 }
@@ -337,11 +343,11 @@ a {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink-faint);
-  margin: 28px 0 8px;
+  margin: 26px 0 8px;
 }
 
 .ledger-line {
-  margin-top: 30px;
+  margin-top: 28px;
   font-size: 11px;
   line-height: 1.65;
   color: var(--ink-faint);
@@ -349,7 +355,7 @@ a {
 
 hr.scene-break {
   border: 0;
-  margin: 28px 0;
+  margin: 26px 0;
   text-align: center;
 }
 
@@ -361,9 +367,11 @@ hr.scene-break::before {
 }
 
 /* ==========================================================================
-   SINGLE QUIET BOTTOM WHISPER (THE ONLY CONTROL ON SCREEN)
+   SINGLE QUIET BOTTOM WHISPER (ALIGNED TO THE CENTERED PROSE BAND)
    ========================================================================== */
 .whisper-foot {
+  width: min(100%, var(--prose-measure));
+  margin-inline: auto;
   padding-top: 10px;
   display: flex;
   align-items: center;
@@ -629,7 +637,7 @@ function renderViewHtml(view){
 
     return (
       '<div class="slip">' +
-        '<div class="scroll-field">' +
+        '<div class="prose-band-middle">' +
           '<ul class="slip-list">' +
             '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Dedication</span></li>' +
             '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
@@ -653,7 +661,7 @@ function renderViewHtml(view){
 
       return (
         '<div class="slip">' +
-          '<div class="scroll-field">' +
+          '<div class="prose-band-middle">' +
             '<h1 class="piece-title">' + esc(PROVENANCE_AND_DEDICATION.heading) + '</h1>' +
             '<div class="prose">' +
               '<p class="muted-note"><em>' + formatProseHtml(PROVENANCE_AND_DEDICATION.provenanceNote) + '</em></p>' +
@@ -677,7 +685,7 @@ function renderViewHtml(view){
 
       return (
         '<div class="slip">' +
-          '<div class="scroll-field">' +
+          '<div class="prose-band-middle">' +
             '<h1 class="piece-title">A Rather Personal Matter</h1>' +
             '<div class="prose">' +
               paras +
@@ -705,7 +713,7 @@ function renderViewHtml(view){
 
       return (
         '<div class="slip">' +
-          '<div class="scroll-field">' +
+          '<div class="prose-band-middle">' +
             '<h1 class="piece-title" style="text-transform:uppercase;">' + esc(COLOPHON_PAGE.heading) + '</h1>' +
             '<div class="prose">' + lead + secs + '</div>' +
           '</div>' +
@@ -731,7 +739,7 @@ function renderViewHtml(view){
 
     return (
       '<div class="slip">' +
-        '<div class="scroll-field is-prose-scroll">' +
+        '<div class="prose-band-middle is-prose-scroll">' +
           '<h1 class="piece-title">' + esc(heading) + '</h1>' +
           '<div class="prose is-chapter">' + bodyHtml + '</div>' +
         '</div>' +
@@ -752,7 +760,7 @@ function onViewEntered(view){
   pinchState = null;
   syncThemeColor(view);
 
-  var scroller = viewCurrent.querySelector('.scroll-field');
+  var scroller = viewCurrent.querySelector('.prose-band-middle');
   if(scroller) scroller.scrollTop = 0;
 
   if(view.type === 'chapter'){
@@ -884,7 +892,7 @@ document.addEventListener('pointermove', function(e){
   }
 
   if(gesture.lock === 'y'){
-    var scroller = viewCurrent.querySelector('.scroll-field');
+    var scroller = viewCurrent.querySelector('.prose-band-middle');
     if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
       scroller.scrollTop -= stepY;
       gesture.scrolled = true;
@@ -956,7 +964,7 @@ document.addEventListener('wheel', function(e){
     applyChapterZoom(chapterZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), viewCurrent);
     return;
   }
-  var scroller = viewCurrent.querySelector('.scroll-field');
+  var scroller = viewCurrent.querySelector('.prose-band-middle');
   if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
     scroller.scrollTop += e.deltaY;
   }
@@ -964,7 +972,7 @@ document.addEventListener('wheel', function(e){
 
 document.addEventListener('keydown', function(e){
   if(isTurning) return;
-  var scroller = viewCurrent.querySelector('.scroll-field');
+  var scroller = viewCurrent.querySelector('.prose-band-middle');
 
   if((e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
     e.preventDefault();
