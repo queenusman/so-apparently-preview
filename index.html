@@ -26,6 +26,13 @@
   --accent: #A3927B;
   --selection: rgba(163, 146, 123, 0.24);
 
+  --bg-night: #141210;
+  --bg-cover-night: #110F0D;
+  --ink-night: #ECE7DF;
+  --ink-soft-night: #A69F95;
+  --ink-faint-night: #6E685F;
+  --rule-night: rgba(236, 231, 223, 0.1);
+
   --measure: 36rem;
   --prose-measure: 27rem;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -33,6 +40,16 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
+}
+
+html.is-night {
+  --bg: var(--bg-night);
+  --bg-cover: var(--bg-cover-night);
+  --ink: var(--ink-night);
+  --ink-soft: var(--ink-soft-night);
+  --ink-faint: var(--ink-faint-night);
+  --rule: var(--rule-night);
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -255,6 +272,75 @@ a {
 }
 
 /* ==========================================================================
+   LAMP-SHADE PILL — INDEX & COLOPHON EDGE
+   ========================================================================== */
+.edge-pill-row {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.lampshade-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.78;
+  transition:
+    opacity 0.25s ease,
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease);
+}
+
+.lampshade-pill:hover,
+.lampshade-pill:focus-visible {
+  opacity: 1;
+  color: var(--ink);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.lampshade-pill__shade {
+  position: relative;
+  width: 20px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-faint);
+  transition: border-color 0.35s var(--ease);
+}
+
+.lampshade-pill__glow {
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  transform: translateX(0);
+  transition: transform 0.38s var(--ease), background-color 0.35s var(--ease);
+}
+
+html.is-night .lampshade-pill__glow {
+  transform: translateX(9px);
+  background: var(--accent);
+}
+
+/* ==========================================================================
    3. READING & FRONT-MATTER PROSE
    ========================================================================== */
 .prose {
@@ -367,6 +453,8 @@ var MIN_PAGE_ZOOM = 0.85;
 var MAX_PAGE_ZOOM = 2.2;
 var pinchState = null;
 
+var isNightMode = false;
+
 var activeEra = 'elisabeta';
 var THIRTY_SECONDS_MS = 30 * 1000;
 var chapterReadTimer = null;
@@ -433,9 +521,41 @@ function isZoomableView(view){
 }
 
 function syncThemeColor(view){
-  if(themeColorMeta){
+  if(!themeColorMeta) return;
+  if(isNightMode){
+    themeColorMeta.setAttribute('content', view.type === 'cover' ? '#110F0D' : '#141210');
+  } else {
     themeColorMeta.setAttribute('content', view.type === 'cover' ? '#C7B8A8' : '#F6F4EF');
   }
+}
+
+function renderLampShadePillHtml(){
+  return (
+    '<div class="edge-pill-row">' +
+      '<button type="button" class="lampshade-pill" data-lampshade-pill aria-label="Switch between day and night mode" aria-pressed="' + (isNightMode ? 'true' : 'false') + '">' +
+        '<span class="lampshade-pill__shade" aria-hidden="true">' +
+          '<span class="lampshade-pill__glow"></span>' +
+        '</span>' +
+        '<span class="lampshade-pill__label">' + (isNightMode ? 'Night' : 'Day') + '</span>' +
+      '</button>' +
+    '</div>'
+  );
+}
+
+function syncLampShadePills(){
+  document.documentElement.classList.toggle('is-night', isNightMode);
+  var pills = document.querySelectorAll('[data-lampshade-pill]');
+  for(var i = 0; i < pills.length; i++){
+    pills[i].setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
+    var label = pills[i].querySelector('.lampshade-pill__label');
+    if(label) label.textContent = isNightMode ? 'Night' : 'Day';
+  }
+  syncThemeColor(currentView);
+}
+
+function toggleNightMode(){
+  isNightMode = !isNightMode;
+  syncLampShadePills();
 }
 
 function esc(s){
@@ -558,6 +678,7 @@ function renderViewHtml(view){
             chapterRows +
             '<li class="is-front-matter slip-group-gap" data-folio="colophon"><span>Colophon · File 34-B</span></li>' +
           '</ul>' +
+          renderLampShadePillHtml() +
         '</div>' +
       '</div>'
     );
@@ -612,6 +733,7 @@ function renderViewHtml(view){
         '<div class="slip">' +
           '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose">' + lead + secs + '</div>' +
+            renderLampShadePillHtml() +
           '</div>' +
         '</div>'
       );
@@ -644,7 +766,7 @@ function onViewEntered(view){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
   pinchState = null;
-  syncThemeColor(view);
+  syncLampShadePills();
 
   var scroller = viewCurrent.querySelector('.prose-band-middle');
   if(scroller) scroller.scrollTop = 0;
@@ -711,6 +833,12 @@ function handleTap(target){
   if(isTurning || pinchState || !target) return;
   var el = target.nodeType === 1 ? target : target.parentElement;
   if(!el || el.closest('a[href]')) return;
+
+  var pill = el.closest('[data-lampshade-pill]');
+  if(pill){
+    toggleNightMode();
+    return;
+  }
 
   if(currentView.type === 'cover'){
     goTo({ type: 'index' }, 'up');
@@ -875,7 +1003,7 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-syncThemeColor(currentView);
+syncLampShadePills();
 </script>
 </body>
 </html>
