@@ -35,19 +35,6 @@
   color-scheme: light;
 }
 
-html.dark-theme {
-  --bg: #11100E;
-  --bg-cover: #141210;
-  --ink: #EDE9E0;
-  --ink-soft: #9E988E;
-  --ink-faint: #57524B;
-  --rule: rgba(237, 233, 224, 0.09);
-  --accent: #8A7D6B;
-  --selection: rgba(138, 125, 107, 0.28);
-
-  color-scheme: dark;
-}
-
 *, *::before, *::after {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -120,7 +107,7 @@ a {
 }
 
 /* ==========================================================================
-   1. OPENING SCREEN — PURE COVER ARTWORK ONLY
+   1. OPENING SCREEN — COVER ARTWORK WITH SUBTLE NON-BLUR EDGE BLEND
    ========================================================================== */
 .cover-only {
   flex: 1;
@@ -161,12 +148,12 @@ a {
   max-width: 100%;
   max-height: 100%;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -278,25 +265,30 @@ a {
 /* ==========================================================================
    3. READING & FRONT-MATTER PROSE
    ========================================================================== */
-.piece-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0 0 24px;
-}
-
 .prose {
-  --chapter-zoom: 1;
+  --page-zoom: 1;
   width: 100%;
   font-family: var(--font-serif);
-  font-size: calc(19.5px * var(--chapter-zoom));
+  font-size: calc(19.5px * var(--page-zoom));
   font-weight: 400;
   line-height: 1.76;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+}
+
+.prose.is-editorial {
+  font-family: var(--font-sans);
+  font-size: calc(11px * var(--page-zoom));
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.prose.is-editorial p {
+  margin: 0 0 calc(1.05rem * var(--page-zoom));
+}
+
+.prose.is-editorial p:last-child {
+  margin-bottom: 0;
 }
 
 .prose strong {
@@ -305,7 +297,7 @@ a {
 }
 
 .prose p {
-  margin: 0 0 calc(1.34rem * var(--chapter-zoom));
+  margin: 0 0 calc(1.34rem * var(--page-zoom));
 }
 
 .prose p:last-child {
@@ -315,18 +307,11 @@ a {
 .prose.is-chapter p:first-of-type::first-letter {
   font-family: var(--font-serif);
   float: left;
-  font-size: calc(48px * var(--chapter-zoom));
+  font-size: calc(48px * var(--page-zoom));
   line-height: 0.84;
-  padding-right: calc(8px * var(--chapter-zoom));
+  padding-right: calc(8px * var(--page-zoom));
   padding-top: 3px;
   color: var(--ink);
-}
-
-.muted-note {
-  font-size: 16.5px;
-  line-height: 1.55;
-  color: var(--ink-faint);
-  margin-bottom: 1.75rem !important;
 }
 
 .sign-off {
@@ -343,13 +328,6 @@ a {
   text-transform: uppercase;
   color: var(--ink-faint);
   margin: 26px 0 8px;
-}
-
-.ledger-line {
-  margin-top: 28px;
-  font-size: 11px;
-  line-height: 1.65;
-  color: var(--ink-faint);
 }
 
 hr.scene-break {
@@ -391,11 +369,10 @@ var GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encod
 var isTurning = false;
 var turnTimer = null;
 var lastTouchTime = 0;
-var lastBlankTapTime = 0;
 
-var chapterZoomScale = 1;
-var MIN_CHAPTER_ZOOM = 0.85;
-var MAX_CHAPTER_ZOOM = 2.2;
+var pageZoomScale = 1;
+var MIN_PAGE_ZOOM = 0.85;
+var MAX_PAGE_ZOOM = 2.2;
 var pinchState = null;
 
 var activeEra = 'elisabeta';
@@ -404,24 +381,12 @@ var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 var memoryReadFallback = [];
 
-var PROVENANCE_AND_DEDICATION = {
-  heading: 'Provenance & Dedication',
-  provenanceNote: 'Recovered from household papers bundled without index tags; arranged in sequence where ledger dates allowed.',
-  stanzas: [
-    ['For Lucian Fletcher.'],
-    ['You said once that I never just say it. You had been listening for a month.'],
-    ['I\'m saying it here, the only way I know how, which is sideways, with the door left open.'],
-    ['There is a pencil in my pocket, worn down to a stub. It\'s the good one. I have never told anyone how I came by it and I never will, because it is the one thing I own that was given to me without a single question attached.'],
-    ['I think about your hands more than I should. The knuckles, the plaster across two of them that you wouldn\'t explain, the way they went careful around anything that mattered. I have watched hands do a great many things in my life, and none of them ever made me forget to breathe over a footnote.'],
-    ['A chair mended so cleanly that only the colour showed. A stove lit while I looked the other way. A frame built to the height of my elbow, for someone shorter than you, by someone who never asked me to notice. I noticed. I have noticed everything since. You taught me to look at the back of a thing, where the holding is done, and now I can\'t stop, and I find it everywhere, and every time it is you.'],
-    ['You asked what I would do with a day entirely my own. I gave you a well-shaped answer and you were kind enough not to catch me out. Here is the true one. I would spend it badly, laughing at a lump of wool, with you beside me pretending to be wounded by it. I wouldn\'t call it anything.'],
-    ['I told you I didn\'t know, and you said that was good, because it was true. So let this be true too. I didn\'t know what it was. I know now.'],
-    ['The wall hasn\'t leaned. Neither have I, not anymore. I stand the way I was taught to carry weight, low, against the hip, and the hip does the work.'],
-    ['For the one who lit the stove and never turned round.']
-  ],
-  signature: 'Elisabeta...',
-  ledgerStamp: 'Transcribed from three blue-ruled Norwyn Archive ledgers · First six leaves of Vol. III excised prior to recovery · Unedited text.'
-};
+var PROVENANCE_PARAGRAPHS = [
+  'This collection was assembled from loose pages, personal papers and household documents recovered from the residence of the late Elisabeta Ecaterina, eldest daughter of Her late Majesty Queen Ecaterina and formerly heir to the Crown of Norwyn.',
+  'After recovery, the surviving papers were examined, ordered and deposited at the Norwyn Scriptorium, where they were open to public consultation. They included personal writings, household records and three original ledgers of the Norwyn Archives, ruled in blue ink. Wherever the surviving dates and records allowed, the contents were transcribed and arranged in chronological order.',
+  'By later order of Her Majesty Queen Ileana, the collection was withdrawn from public view. No reason for its removal was entered in the public record.',
+  'What follows is drawn from the materials that remain. The first six leaves of Volume III were already missing when the papers were recovered. All surviving texts are reproduced as they were found, without alteration.'
+];
 
 var MATTER_PARAGRAPHS = [
   'I cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them. It is the most reliable thing I know about myself, so it seems the right place to start.',
@@ -438,7 +403,6 @@ var MATTER_PARAGRAPHS = [
 ];
 
 var COLOPHON_PAGE = {
-  heading: 'SO APPARENTLY...',
   leadParagraphs: [
     'Written and published by <strong>Queen Usman</strong>. Preserved as Royal Household File No. 34-B.'
   ],
@@ -472,15 +436,13 @@ var ERA_CHAPTERS = {
 
 var currentView = { type: 'cover' };
 
-function isDarkMode(){
-  return document.documentElement.classList.contains('dark-theme');
+function isZoomableView(view){
+  return view && (view.type === 'chapter' || view.type === 'folio');
 }
 
 function syncThemeColor(view){
-  var dark = isDarkMode();
-  var isCover = view.type === 'cover';
   if(themeColorMeta){
-    themeColorMeta.setAttribute('content', isCover ? (dark ? '#141210' : '#C7B8A8') : (dark ? '#11100E' : '#F6F4EF'));
+    themeColorMeta.setAttribute('content', view.type === 'cover' ? '#C7B8A8' : '#F6F4EF');
   }
 }
 
@@ -557,11 +519,11 @@ function startThirtySecondReadTimer(chapterId){
   }, THIRTY_SECONDS_MS);
 }
 
-function applyChapterZoom(scale, container){
-  var clamped = Math.max(MIN_CHAPTER_ZOOM, Math.min(MAX_CHAPTER_ZOOM, scale));
-  chapterZoomScale = clamped;
-  var proseEl = (container || viewCurrent).querySelector('.prose.is-chapter');
-  if(proseEl) proseEl.style.setProperty('--chapter-zoom', clamped.toFixed(3));
+function applyPageZoom(scale, container){
+  var clamped = Math.max(MIN_PAGE_ZOOM, Math.min(MAX_PAGE_ZOOM, scale));
+  pageZoomScale = clamped;
+  var proseEl = (container || viewCurrent).querySelector('.prose');
+  if(proseEl) proseEl.style.setProperty('--page-zoom', clamped.toFixed(3));
 }
 
 function getTouchDistance(t1, t2){
@@ -599,7 +561,7 @@ function renderViewHtml(view){
       '<div class="slip">' +
         '<div class="prose-band-middle">' +
           '<ul class="slip-list">' +
-            '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Dedication</span></li>' +
+            '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Editorial Record</span></li>' +
             '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
             chapterRows +
             '<li class="is-front-matter slip-group-gap" data-folio="colophon"><span>Colophon · File 34-B</span></li>' +
@@ -611,20 +573,16 @@ function renderViewHtml(view){
 
   if(view.type === 'folio'){
     if(view.id === 'provenance'){
-      var stanzas = PROVENANCE_AND_DEDICATION.stanzas.map(function(lines){
-        return '<p>' + lines.map(formatProseHtml).join('<br>') + '</p>';
+      var provParas = PROVENANCE_PARAGRAPHS.map(function(p){
+        return '<p>' + formatProseHtml(p) + '</p>';
       }).join('');
 
       return (
         '<div class="slip">' +
-          '<div class="prose-band-middle">' +
-            '<h1 class="piece-title">' + esc(PROVENANCE_AND_DEDICATION.heading) + '</h1>' +
-            '<div class="prose">' +
-              '<p class="muted-note"><em>' + formatProseHtml(PROVENANCE_AND_DEDICATION.provenanceNote) + '</em></p>' +
-              stanzas +
-              '<p class="sign-off">' + esc(PROVENANCE_AND_DEDICATION.signature) + '</p>' +
+          '<div class="prose-band-middle is-prose-scroll">' +
+            '<div class="prose is-editorial">' +
+              provParas +
             '</div>' +
-            '<p class="ledger-line">' + esc(PROVENANCE_AND_DEDICATION.ledgerStamp) + '</p>' +
           '</div>' +
         '</div>'
       );
@@ -637,8 +595,7 @@ function renderViewHtml(view){
 
       return (
         '<div class="slip">' +
-          '<div class="prose-band-middle">' +
-            '<h1 class="piece-title">A Rather Personal Matter</h1>' +
+          '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose">' +
               paras +
               '<p class="sign-off">— Elisabeta</p>' +
@@ -661,8 +618,7 @@ function renderViewHtml(view){
 
       return (
         '<div class="slip">' +
-          '<div class="prose-band-middle">' +
-            '<h1 class="piece-title" style="text-transform:uppercase;">' + esc(COLOPHON_PAGE.heading) + '</h1>' +
+          '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose">' + lead + secs + '</div>' +
           '</div>' +
         '</div>'
@@ -675,7 +631,6 @@ function renderViewHtml(view){
     var list = ERA_CHAPTERS[era] || [];
     var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
     var ch = list[clamped];
-    var heading = ch.title && ch.title !== 'Untitled' ? ch.title : ch.number;
     var bodyHtml = (ch.paragraphs || []).map(function(p){
       if(String(p).trim() === '---') return '<hr class="scene-break" aria-hidden="true">';
       return '<p>' + formatProseHtml(p) + '</p>';
@@ -684,7 +639,6 @@ function renderViewHtml(view){
     return (
       '<div class="slip">' +
         '<div class="prose-band-middle is-prose-scroll">' +
-          '<h1 class="piece-title">' + esc(heading) + '</h1>' +
           '<div class="prose is-chapter">' + bodyHtml + '</div>' +
         '</div>' +
       '</div>'
@@ -703,14 +657,17 @@ function onViewEntered(view){
   var scroller = viewCurrent.querySelector('.prose-band-middle');
   if(scroller) scroller.scrollTop = 0;
 
+  if(isZoomableView(view)){
+    applyPageZoom(1, viewCurrent);
+  } else {
+    pageZoomScale = 1;
+  }
+
   if(view.type === 'chapter'){
-    applyChapterZoom(1, viewCurrent);
     var era = view.era || activeEra;
     var list = ERA_CHAPTERS[era] || [];
     var ch = list[Math.max(0, Math.min(list.length - 1, view.index || 0))];
     if(ch) startThirtySecondReadTimer(era + ':' + ch.number);
-  } else {
-    chapterZoomScale = 1;
   }
 }
 
@@ -758,11 +715,6 @@ function goTo(targetView, direction){
   }, 410);
 }
 
-function toggleTheme(){
-  document.documentElement.classList.toggle('dark-theme');
-  syncThemeColor(currentView);
-}
-
 function handleTap(target){
   if(isTurning || pinchState || !target) return;
   var el = target.nodeType === 1 ? target : target.parentElement;
@@ -785,27 +737,11 @@ function handleTap(target){
       goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
       return;
     }
-    if(!el.closest('.prose-band-middle')){
-      var now = Date.now();
-      if(now - lastBlankTapTime < 340){
-        lastBlankTapTime = 0;
-        toggleTheme();
-      } else {
-        lastBlankTapTime = now;
-      }
-    }
     return;
   }
 
   if(currentView.type === 'chapter' || currentView.type === 'folio'){
     if(!el.closest('.prose-band-middle')){
-      var nowInner = Date.now();
-      if(nowInner - lastBlankTapTime < 340){
-        lastBlankTapTime = 0;
-        toggleTheme();
-        return;
-      }
-      lastBlankTapTime = nowInner;
       goTo({ type: 'index' }, 'down');
     }
   }
@@ -880,22 +816,22 @@ document.addEventListener('click', function(e){
   handleTap(e.target);
 });
 
-/* Two-finger pinch-to-zoom on open chapters */
+/* Two-finger pinch-to-zoom on open folio and chapter pages */
 document.addEventListener('touchstart', function(e){
-  if(currentView.type === 'chapter' && e.touches.length === 2){
+  if(isZoomableView(currentView) && e.touches.length === 2){
     gesture = null;
     pinchState = {
       dist: Math.max(10, getTouchDistance(e.touches[0], e.touches[1])),
-      scale: chapterZoomScale
+      scale: pageZoomScale
     };
   }
 }, { passive: true });
 
 document.addEventListener('touchmove', function(e){
-  if(pinchState && currentView.type === 'chapter' && e.touches.length === 2){
+  if(pinchState && isZoomableView(currentView) && e.touches.length === 2){
     e.preventDefault();
     var d = getTouchDistance(e.touches[0], e.touches[1]);
-    applyChapterZoom(pinchState.scale * (d / pinchState.dist), viewCurrent);
+    applyPageZoom(pinchState.scale * (d / pinchState.dist), viewCurrent);
   }
 }, { passive: false });
 
@@ -906,9 +842,9 @@ document.addEventListener('touchend', function(e){
 /* Wheel & Keyboard Navigation */
 document.addEventListener('wheel', function(e){
   if(isTurning) return;
-  if(currentView.type === 'chapter' && (e.ctrlKey || e.metaKey)){
+  if(isZoomableView(currentView) && (e.ctrlKey || e.metaKey)){
     e.preventDefault();
-    applyChapterZoom(chapterZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), viewCurrent);
+    applyPageZoom(pageZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), viewCurrent);
     return;
   }
   var scroller = viewCurrent.querySelector('.prose-band-middle');
@@ -920,11 +856,6 @@ document.addEventListener('wheel', function(e){
 document.addEventListener('keydown', function(e){
   if(isTurning) return;
   var scroller = viewCurrent.querySelector('.prose-band-middle');
-
-  if(e.key === 'd' || e.key === 'D'){
-    toggleTheme();
-    return;
-  }
 
   if((e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
     e.preventDefault();
