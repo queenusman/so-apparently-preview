@@ -186,7 +186,6 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 22px;
 }
 
 .prose-band-middle {
@@ -245,7 +244,7 @@ a {
 
 .slip-list li.is-front-matter {
   font-style: italic;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
 }
 
 .slip-list li.is-front-matter:hover {
@@ -365,38 +364,6 @@ hr.scene-break::before {
   color: var(--ink-faint);
   font-size: 14px;
 }
-
-/* ==========================================================================
-   SINGLE QUIET BOTTOM WHISPER (ALIGNED TO THE CENTERED PROSE BAND)
-   ========================================================================== */
-.whisper-foot {
-  width: min(100%, var(--prose-measure));
-  margin-inline: auto;
-  padding-top: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-}
-
-.whisper-btn {
-  appearance: none;
-  border: 0;
-  background: none;
-  padding: 6px 0;
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  cursor: pointer;
-  transition: color 0.25s ease;
-}
-
-.whisper-btn:hover {
-  color: var(--ink);
-}
 </style>
 </head>
 <body>
@@ -424,6 +391,7 @@ var GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encod
 var isTurning = false;
 var turnTimer = null;
 var lastTouchTime = 0;
+var lastBlankTapTime = 0;
 
 var chapterZoomScale = 1;
 var MIN_CHAPTER_ZOOM = 0.85;
@@ -502,12 +470,6 @@ var ERA_CHAPTERS = {
   elisabeta: Array.isArray(window.CHAPTERS_DATA) ? window.CHAPTERS_DATA : []
 };
 
-/* Views:
-   - { type: 'cover' }
-   - { type: 'index' }
-   - { type: 'folio', id: 'provenance' | 'matter' | 'colophon' }
-   - { type: 'chapter', era: 'elisabeta', index: Number }
-*/
 var currentView = { type: 'cover' };
 
 function isDarkMode(){
@@ -609,8 +571,6 @@ function getTouchDistance(t1, t2){
 }
 
 function renderViewHtml(view){
-  var darkLabel = isDarkMode() ? 'Light' : 'Dark';
-
   if(view.type === 'cover'){
     return (
       '<div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">' +
@@ -645,10 +605,6 @@ function renderViewHtml(view){
             '<li class="is-front-matter slip-group-gap" data-folio="colophon"><span>Colophon · File 34-B</span></li>' +
           '</ul>' +
         '</div>' +
-        '<footer class="whisper-foot">' +
-          '<button type="button" class="whisper-btn" data-action="cover">Cover</button>' +
-          '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
-        '</footer>' +
       '</div>'
     );
   }
@@ -670,10 +626,6 @@ function renderViewHtml(view){
             '</div>' +
             '<p class="ledger-line">' + esc(PROVENANCE_AND_DEDICATION.ledgerStamp) + '</p>' +
           '</div>' +
-          '<footer class="whisper-foot">' +
-            '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
-            '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
-          '</footer>' +
         '</div>'
       );
     }
@@ -692,10 +644,6 @@ function renderViewHtml(view){
               '<p class="sign-off">— Elisabeta</p>' +
             '</div>' +
           '</div>' +
-          '<footer class="whisper-foot">' +
-            '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
-            '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
-          '</footer>' +
         '</div>'
       );
     }
@@ -717,10 +665,6 @@ function renderViewHtml(view){
             '<h1 class="piece-title" style="text-transform:uppercase;">' + esc(COLOPHON_PAGE.heading) + '</h1>' +
             '<div class="prose">' + lead + secs + '</div>' +
           '</div>' +
-          '<footer class="whisper-foot">' +
-            '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
-            '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
-          '</footer>' +
         '</div>'
       );
     }
@@ -743,10 +687,6 @@ function renderViewHtml(view){
           '<h1 class="piece-title">' + esc(heading) + '</h1>' +
           '<div class="prose is-chapter">' + bodyHtml + '</div>' +
         '</div>' +
-        '<footer class="whisper-foot">' +
-          '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
-          '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
-        '</footer>' +
       '</div>'
     );
   }
@@ -819,25 +759,14 @@ function goTo(targetView, direction){
 }
 
 function toggleTheme(){
-  var isDark = document.documentElement.classList.toggle('dark-theme');
+  document.documentElement.classList.toggle('dark-theme');
   syncThemeColor(currentView);
-  var btn = viewCurrent.querySelector('[data-action="theme"]');
-  if(btn) btn.textContent = isDark ? 'Light' : 'Dark';
 }
 
 function handleTap(target){
   if(isTurning || pinchState || !target) return;
   var el = target.nodeType === 1 ? target : target.parentElement;
   if(!el || el.closest('a[href]')) return;
-
-  var actionBtn = el.closest('[data-action]');
-  if(actionBtn){
-    var act = actionBtn.getAttribute('data-action');
-    if(act === 'theme') toggleTheme();
-    else if(act === 'cover') goTo({ type: 'cover' }, 'down');
-    else if(act === 'index') goTo({ type: 'index' }, 'down');
-    return;
-  }
 
   if(currentView.type === 'cover'){
     goTo({ type: 'index' }, 'up');
@@ -856,11 +785,29 @@ function handleTap(target){
       goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
       return;
     }
+    if(!el.closest('.prose-band-middle')){
+      var now = Date.now();
+      if(now - lastBlankTapTime < 340){
+        lastBlankTapTime = 0;
+        toggleTheme();
+      } else {
+        lastBlankTapTime = now;
+      }
+    }
     return;
   }
 
   if(currentView.type === 'chapter' || currentView.type === 'folio'){
-    goTo({ type: 'index' }, 'down');
+    if(!el.closest('.prose-band-middle')){
+      var nowInner = Date.now();
+      if(nowInner - lastBlankTapTime < 340){
+        lastBlankTapTime = 0;
+        toggleTheme();
+        return;
+      }
+      lastBlankTapTime = nowInner;
+      goTo({ type: 'index' }, 'down');
+    }
   }
 }
 
@@ -973,6 +920,11 @@ document.addEventListener('wheel', function(e){
 document.addEventListener('keydown', function(e){
   if(isTurning) return;
   var scroller = viewCurrent.querySelector('.prose-band-middle');
+
+  if(e.key === 'd' || e.key === 'D'){
+    toggleTheme();
+    return;
+  }
 
   if((e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
     e.preventDefault();
