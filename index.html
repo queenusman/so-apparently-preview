@@ -171,7 +171,7 @@ a {
 }
 
 /* ==========================================================================
-   2. THE INDEX SLIP & MIDDLE PROSE BAND (CENTERED WITH GENEROUS SIDE MARGINS)
+   2. MIDDLE PROSE BAND — BLANK SPACE ABOVE, BELOW, AND ON SIDES
    ========================================================================== */
 .slip {
   flex: 1;
@@ -180,17 +180,19 @@ a {
   margin: 0 auto;
   min-height: 0;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 46px)
+    calc(env(safe-area-inset-top, 0px) + 24px)
     clamp(36px, 11vw, 56px)
-    calc(env(safe-area-inset-bottom, 0px) + 28px);
+    calc(env(safe-area-inset-bottom, 0px) + 24px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 22px;
 }
 
 .prose-band-middle {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
+  max-height: 62dvh;
   width: min(100%, var(--prose-measure));
   margin-inline: auto;
   overflow-y: auto;
@@ -198,9 +200,7 @@ a {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-y;
-  padding: 14px 2px 38px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12px, #000 calc(100% - 26px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12px, #000 calc(100% - 26px), transparent 100%);
+  padding: 10px 2px 14px;
 }
 
 .prose-band-middle::-webkit-scrollbar {
@@ -277,7 +277,7 @@ a {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE — CENTERED BAND, NO TOP CHROME
+   3. READING & FRONT-MATTER PROSE
    ========================================================================== */
 .piece-title {
   font-family: var(--font-serif);
@@ -372,7 +372,7 @@ hr.scene-break::before {
 .whisper-foot {
   width: min(100%, var(--prose-measure));
   margin-inline: auto;
-  padding-top: 10px;
+  padding-top: 2px;
   display: flex;
   align-items: center;
   justify-content: space-between;
