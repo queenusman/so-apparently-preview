@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="antialiased">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,84 +8,43 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="So Apparently...">
 <meta name="description" content="So Apparently... — A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1917'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia, serif' font-size='18' letter-spacing='1' fill='%23F2EFE9'%3E34-B%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181715'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia, serif' font-size='16' letter-spacing='1' fill='%23F4F1EA'%3E34-B%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="Apparently (1).png" fetchpriority="high">
 <link rel="apple-touch-icon" href="Apparently (1).png">
 <title>So Apparently... — Queen Usman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-outer: #F7F5F0;
-  --bg-paper: #F7F5F0;
-  --bg-paper-radial: rgba(235, 227, 213, 0.55);
+  --bg-paper: #F6F4EF;
   --bg-cover: #C7B8A8;
-  --ink-primary: #1A1917;
-  --ink-secondary: #5C5852;
-  --ink-muted: #8A847B;
-  --accent-rule: #B5A895;
-  --hairline: rgba(26, 25, 23, 0.08);
-  --border: rgba(26, 25, 23, 0.14);
-  --pill-inactive: rgba(26, 25, 23, 0.18);
-  --pill-active: #1A1917;
-  --glass-bg: rgba(247, 245, 240, 0.78);
-  --sheet-hover: rgba(26, 25, 23, 0.04);
-  --sheet-active: rgba(26, 25, 23, 0.08);
-  --backdrop-dim: rgba(26, 25, 23, 0.16);
-  --callout: rgba(181, 168, 149, 0.28);
-  --shadow-folio: none;
-  --sheet-shadow: -12px 0 28px rgba(26, 25, 23, 0.06);
+  --ink: #181715;
+  --ink-soft: #645F58;
+  --ink-faint: #9B948A;
+  --rule: rgba(24, 23, 21, 0.11);
+  --accent: #9E8E78;
+  --selection: rgba(158, 142, 120, 0.25);
 
-  --measure: 100%;
-  --prose-measure: 36rem;
+  --measure: 35rem;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --apple-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --ios-duration: 0.42s;
-
-  --cover-texture:
-    linear-gradient(180deg, #D1C3B4 0%, var(--bg-cover) 55%, #B9A998 100%);
-
-  box-sizing: border-box;
   color-scheme: light;
 }
 
 html.dark-theme {
-  --bg-outer: #11100E;
   --bg-paper: #11100E;
-  --bg-paper-radial: rgba(34, 31, 27, 0.65);
   --bg-cover: #141210;
-  --ink-primary: #F2EFE9;
-  --ink-secondary: #ABA59C;
-  --ink-muted: #706B63;
-  --accent-rule: #8C7F6D;
-  --hairline: rgba(242, 239, 233, 0.09);
-  --border: rgba(242, 239, 233, 0.16);
-  --pill-inactive: rgba(242, 239, 233, 0.2);
-  --pill-active: #F2EFE9;
-  --glass-bg: rgba(17, 16, 14, 0.78);
-  --sheet-hover: rgba(242, 239, 233, 0.045);
-  --sheet-active: rgba(242, 239, 233, 0.09);
-  --backdrop-dim: rgba(0, 0, 0, 0.35);
-  --callout: rgba(140, 127, 109, 0.26);
-  --shadow-folio: none;
-  --sheet-shadow: -12px 0 28px rgba(0, 0, 0, 0.35);
-
-  --cover-texture:
-    radial-gradient(circle at 50% 42%, rgba(36, 32, 27, 0.85) 0%, #11100E 78%);
+  --ink: #EDE9E0;
+  --ink-soft: #9E988E;
+  --ink-faint: #5E5952;
+  --rule: rgba(237, 233, 224, 0.11);
+  --accent: #8A7D6B;
+  --selection: rgba(138, 125, 107, 0.28);
 
   color-scheme: dark;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --measure: 600px;
-  }
 }
 
 *, *::before, *::after {
@@ -94,93 +53,88 @@ html.dark-theme {
 }
 
 html, body {
-  height: 100%;
-  min-height: 100dvh;
-  width: 100vw;
   margin: 0;
   padding: 0;
-  background-color: var(--bg-paper);
-  color: var(--ink-primary);
+  width: 100vw;
+  height: 100%;
+  min-height: 100dvh;
+  background: var(--bg-paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow: hidden;
   overscroll-behavior: none;
-  transition: background-color 0.55s var(--apple-ease), color 0.55s var(--apple-ease);
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
 }
 
 ::selection {
-  background: var(--callout);
-  color: var(--ink-primary);
+  background: var(--selection);
+  color: var(--ink);
 }
 
 a {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--accent-rule);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
 }
 
 /* ==========================================================================
-   FULL-BLEED CANVAS (NO CARD CONTAINER ON DESKTOP OR MOBILE)
+   CANVAS & TOP HAIRLINE PROGRESS THREAD
    ========================================================================== */
-.folio-frame {
+.reader-shell {
   position: relative;
   width: 100vw;
   height: 100dvh;
-  border-radius: 0;
-  background-color: var(--bg-paper);
-  background-image: radial-gradient(circle at 50% 24%, var(--bg-paper-radial) 0%, transparent 72%);
-  box-shadow: var(--shadow-folio);
+  background: var(--bg-paper);
   overflow: hidden;
   touch-action: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: background-color 0.55s var(--apple-ease), color 0.55s var(--apple-ease);
+  transition: background-color 0.5s var(--ease);
 }
 
-.folio-frame.is-cover-frame {
-  background-color: var(--bg-cover);
-  background-image: var(--cover-texture);
+.reader-shell.is-cover {
+  background: var(--bg-cover);
 }
 
-.paper-grain {
-  position: absolute;
-  inset: 0;
+/* 1px archival thread across top edge showing position */
+.thread-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 40;
+  background: transparent;
   pointer-events: none;
-  opacity: 0.028;
-  z-index: 6;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-html.dark-theme .paper-grain {
-  opacity: 0.04;
+.thread-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ink);
+  opacity: 0.45;
+  transition: width 0.55s var(--ease), opacity 0.4s ease;
+}
+
+.reader-shell.is-cover .thread-fill {
+  opacity: 0;
 }
 
 /* ==========================================================================
-   FLOATING GLASS TOP BAR (CENTERED TO EDITORIAL MEASURE ON DESKTOP)
+   WHISPER TOP BAR (PURE TEXT, NO PILLS, NO BACKDROP BOX)
    ========================================================================== */
-.glass-bar {
-  position: absolute;
+.whisper-bar {
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 30;
-  padding:
-    calc(env(safe-area-inset-top, 0px) + 14px)
-    24px
-    14px
-    24px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--hairline);
-  transition: opacity 0.4s var(--apple-ease), transform 0.4s var(--apple-ease), background-color 0.55s ease;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 24px 12px;
+  pointer-events: none;
 }
 
-.glass-bar-inner {
+.whisper-inner {
   width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
@@ -189,844 +143,548 @@ html.dark-theme .paper-grain {
   justify-content: space-between;
 }
 
-.glass-bar.is-cover-mode {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom-color: transparent;
+.whisper-tag {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  transition: color 0.4s ease;
 }
 
-.glass-file-tag {
+.reader-shell.is-cover .whisper-tag {
+  color: rgba(24, 23, 21, 0.65);
+}
+
+html.dark-theme .reader-shell.is-cover .whisper-tag {
+  color: var(--ink-faint);
+}
+
+.whisper-actions {
   display: flex;
   align-items: center;
-  gap: 9px;
-}
-
-.glass-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--accent-rule);
-  flex-shrink: 0;
-}
-
-.glass-label {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-}
-
-.glass-bar.is-cover-mode .glass-label {
-  color: #231D19;
-}
-
-html.dark-theme .glass-bar.is-cover-mode .glass-label {
-  color: var(--ink-secondary);
-}
-
-.glass-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.glass-pill-btn {
-  appearance: none;
-  border: 1px solid var(--hairline);
-  background: rgba(247, 245, 240, 0.55);
-  color: var(--ink-secondary);
-  padding: 6px 11px;
-  border-radius: 9999px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: all 0.28s var(--apple-ease);
-}
-
-html.dark-theme .glass-pill-btn {
-  background: rgba(17, 16, 14, 0.55);
-}
-
-.glass-pill-btn:hover {
-  color: var(--ink-primary);
-  border-color: var(--accent-rule);
-}
-
-.glass-pill-btn:active {
-  transform: scale(0.96);
-}
-
-.theme-swatch {
-  width: 9px;
-  height: 9px;
-  border-radius: 9999px;
-  border: 1px solid var(--ink-primary);
-  background-color: var(--ink-primary);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-.glass-primary-btn {
-  appearance: none;
-  border: 0;
-  background-color: var(--ink-primary);
-  color: var(--bg-paper);
-  padding: 6px 13px;
-  border-radius: 9999px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: all 0.28s var(--apple-ease);
-}
-
-.glass-primary-btn:active {
-  transform: scale(0.96);
-}
-
-/* ==========================================================================
-   DESKTOP SUBTLE CHEVRON NAVIGATION
-   ========================================================================== */
-.nav-chevron {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--ink-primary);
-  width: 40px;
-  height: 40px;
-  border-radius: 9999px;
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 25;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.32s ease, transform 0.32s var(--apple-ease), background-color 0.25s ease;
-}
-
-@media (min-width: 640px) {
-  .nav-chevron {
-    display: flex;
-  }
-}
-
-.nav-chevron.left { left: max(16px, calc((100vw - var(--measure)) / 2 - 56px)); }
-.nav-chevron.right { right: max(16px, calc((100vw - var(--measure)) / 2 - 56px)); }
-
-.folio-frame:hover .nav-chevron.visible-arrow {
-  opacity: 0.45;
+  gap: 20px;
   pointer-events: auto;
 }
 
-.nav-chevron.visible-arrow:hover {
-  opacity: 1 !important;
-  background-color: var(--sheet-hover);
-  transform: translateY(-50%) scale(1.06);
+.text-action {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.text-action:hover {
+  color: var(--ink);
+}
+
+.reader-shell.is-cover .text-action {
+  color: #181715;
+}
+
+html.dark-theme .reader-shell.is-cover .text-action {
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
-   SHEET STACK & SMOOTH PUSH TRANSITIONS
+   DISSOLVE & SLIDE VIEWPORT
    ========================================================================== */
-.sheet-stack {
+.stage {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.dim-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: var(--backdrop-dim);
-  opacity: 0;
-  pointer-events: none;
-  will-change: opacity;
-  transition: opacity var(--ios-duration) var(--ios-ease);
-}
-
-.face {
+.sheet {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--bg-paper);
-  background-image: radial-gradient(circle at 50% 24%, var(--bg-paper-radial) 0%, transparent 72%);
-  box-shadow: var(--sheet-shadow);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
+  background: var(--bg-paper);
+  will-change: transform, opacity;
+  transition:
+    transform 0.44s var(--ease),
+    opacity 0.38s var(--ease),
+    background-color 0.5s var(--ease);
 }
 
-.face:has(.home-screen) {
-  background-color: var(--bg-cover);
-  background-image: var(--cover-texture);
+.sheet.is-cover-sheet {
+  background: var(--bg-cover);
 }
 
-.face-hidden {
+.sheet.is-hidden {
   display: none;
   pointer-events: none;
 }
 
-.face.settled {
-  will-change: auto;
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-  transition: none;
-}
-
-.face.animating {
-  transition: transform var(--ios-duration) var(--ios-ease);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .face.animating,
-  .dim-scrim {
-    transition: transform 0.16s ease-out, opacity 0.16s ease-out !important;
+  .sheet {
+    transition: opacity 0.18s ease !important;
   }
 }
-
-/* Apple Staggered Entrance Animations on Title Cover */
-@keyframes appleFadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reveal-1 { animation: appleFadeUp 0.75s var(--apple-ease) 0.04s both; }
-.reveal-2 { animation: appleFadeUp 0.85s var(--apple-ease) 0.12s both; }
-.reveal-3 { animation: appleFadeUp 0.85s var(--apple-ease) 0.20s both; }
-.reveal-4 { animation: appleFadeUp 0.95s var(--apple-ease) 0.30s both; }
-.reveal-5 { animation: appleFadeUp 0.95s var(--apple-ease) 0.40s both; }
 
 /* ==========================================================================
-   COVER ARTWORK VIEW (PRESERVED & SEAMLESSLY BLENDED)
+   COVER VIEW
    ========================================================================== */
-.home-screen.cover-view {
-  position: relative;
+.cover-stage {
   flex: 1;
   width: 100%;
   height: 100%;
-  background-color: var(--bg-cover);
-  background-image: var(--cover-texture);
   padding:
-    calc(env(safe-area-inset-top, 0px) + 56px)
-    32px
-    calc(env(safe-area-inset-bottom, 0px) + 28px)
-    32px;
+    calc(env(safe-area-inset-top, 0px) + 54px)
+    28px
+    calc(env(safe-area-inset-bottom, 0px) + 36px);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   user-select: none;
-  touch-action: manipulation;
 }
 
-.home-screen.cover-view .cover-artwork-frame {
-  position: relative;
+.cover-artwork-frame {
   width: 100%;
   height: 100%;
-  max-width: min(84vw, 24rem);
-  max-height: 82dvh;
+  max-width: min(82vw, 23rem);
+  max-height: 78dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  isolation: isolate;
 }
 
 @media (min-width: 640px) {
-  .home-screen.cover-view .cover-artwork-frame {
-    max-width: 27rem;
+  .cover-artwork-frame {
+    max-width: 25rem;
   }
 }
 
-.home-screen.cover-view .cover-artwork-img {
-  position: relative;
-  z-index: 1;
+.cover-artwork-img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  opacity: 1;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%);
   mask-composite: intersect;
 }
 
+.cover-cue {
+  margin-top: 12px;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(24, 23, 21, 0.55);
+}
+
+html.dark-theme .cover-cue {
+  color: var(--ink-faint);
+}
+
 /* ==========================================================================
-   FOLIO SLIDE LAYOUTS (CENTERED MEASURE ON DESKTOP, TITLE PAGE EXEMPT)
+   FOLIO LAYOUT (FLOATING UNBOUND READING COLUMN)
    ========================================================================== */
-.page {
-  position: relative;
+.folio {
   flex: 1;
   width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
   min-height: 0;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 78px)
-    28px
-    0
-    28px;
+    calc(env(safe-area-inset-top, 0px) + 64px)
+    24px
+    calc(env(safe-area-inset-bottom, 0px) + 26px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
 }
 
-@media (min-width: 640px) {
-  .page {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-}
-
-.page:has(.title-sheet) .prose-band-middle {
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-}
-
-.folio-header-bar {
+/* Title Folio (Slide 0) — Full breath of measure */
+.title-folio {
+  flex: 1;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--hairline);
+  padding: 24px 0 8px;
+}
+
+.archival-stamp {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 22px;
+}
+
+.title-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 9vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.title-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 40px;
+}
+
+.title-epigraph {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.title-colophon-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.title-by {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-faint);
+}
+
+.title-author {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SCROLLABLE PROSE STREAM (FADE-MASKED EDGES, ZERO BORDERS)
+   ========================================================================== */
+.folio-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
   flex-shrink: 0;
 }
 
 .folio-kicker {
   font-size: 9.5px;
   font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.folio-numeral {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.folio-footer-bar {
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-}
-
-.folio-footer-left {
-  font-size: 9.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.folio-footer-right {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-}
-
-/* Title Sheet (Slide 0) */
-.title-sheet {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 18px;
-}
-
-.title-spacer {
-  height: 8%;
-  flex-shrink: 0;
-}
-
-.title-core {
-  margin: auto 0;
-}
-
-.archival-header-tag {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  line-height: 1.75;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin: 0 0 18px;
-}
-
-.title-main {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  font-size: clamp(42px, 8vw, 54px);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  color: var(--ink-primary);
-  margin: 0 0 14px;
-}
-
-.title-subtitle {
-  font-size: 11px;
-  font-weight: 400;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--ink-secondary);
-  margin: 0 0 32px;
+  color: var(--ink-faint);
 }
 
-.title-epigraph {
-  margin: 0;
-  padding: 2px 0 2px 16px;
-  border-left: 1.5px solid var(--accent-rule);
-}
-
-.title-epigraph p {
-  margin: 0;
-  font-family: var(--font-editorial);
+.folio-roman {
+  font-family: var(--font-serif);
   font-style: italic;
-  font-size: 20px;
-  line-height: 1.45;
-  font-weight: 400;
-  color: var(--ink-primary);
+  font-size: 14px;
+  color: var(--ink-faint);
 }
 
-.title-footer {
-  padding-top: 20px;
-  border-top: 1px solid var(--hairline);
-}
-
-.title-by {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-  margin: 0 0 5px;
-}
-
-.title-author {
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ink-primary);
-  margin: 0;
-}
-
-/* ==========================================================================
-   SCROLLABLE EDITORIAL PROSE BAND (RESTORED CENTERED READING MEASURE)
-   ========================================================================== */
-.prose-band-middle {
+.stream-scroll {
   flex: 1 1 auto;
   min-height: 0;
-  width: min(100%, var(--prose-measure));
-  margin-inline: auto;
-  padding: 24px 2px 24px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-y;
+  padding: 8px 0 36px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14px, #000 calc(100% - 28px), transparent 100%);
 }
 
-.prose-band-middle::-webkit-scrollbar {
+.stream-scroll::-webkit-scrollbar {
   display: none;
 }
 
-.notice-heading {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  font-size: 32px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--ink-primary);
-  margin: 0 0 20px;
-}
-
-.colophon-subheading {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent-rule);
-  margin: 22px 0 8px;
-}
-
-.prose-sheet {
-  width: 100%;
-  max-width: 100%;
-  font-family: var(--font-editorial);
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.prose-sheet strong {
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.prose-sheet em {
-  font-style: italic;
-}
-
-.prose-sheet p {
-  margin: 0 0 1.25rem;
-}
-
-.prose-sheet p:last-child {
-  margin-bottom: 0;
-}
-
-.prose-sheet p.provenance-note {
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-  padding-left: 14px;
-  border-left: 1.5px solid var(--accent-rule);
-  margin-bottom: 1.5rem;
-}
-
-.prose-sheet.dedication-prose .dedication-sign,
-.prose-sheet.invocation-prose .invocation-sign {
-  margin-top: 1.5rem;
-  font-style: italic;
-  color: var(--ink-primary);
-}
-
-.ledger-footer-stamp {
-  margin-top: 24px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1.6;
-  color: var(--ink-muted);
-}
-
-.return-cover-btn {
-  margin-top: 22px;
-  appearance: none;
-  background: transparent;
-  border: 1px solid var(--accent-rule);
-  color: var(--ink-primary);
-  padding: 9px 16px;
-  border-radius: 9999px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.return-cover-btn:hover {
-  background-color: var(--sheet-hover);
-}
-
-.return-cover-btn:active {
-  transform: scale(0.97);
-}
-
-/* ==========================================================================
-   CHAPTER READING VIEW (CENTERED MEASURE, TWO-FINGER PINCH-ZOOMABLE)
-   ========================================================================== */
-.inner-view {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  max-width: var(--measure);
-  margin: 0 auto;
-  min-height: 0;
-  padding:
-    calc(env(safe-area-inset-top, 0px) + 76px)
-    28px
-    calc(env(safe-area-inset-bottom, 0px) + 24px)
-    28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-@media (min-width: 640px) {
-  .inner-view {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-}
-
-.prose-band-middle.is-chapter-band {
+.stream-scroll.is-chapter-stream {
   overflow: auto;
   touch-action: pan-x pan-y;
 }
 
-.chapter-prose {
-  --chapter-zoom: 1;
-  width: 100%;
-  max-width: 100%;
-  font-family: var(--font-editorial);
-  font-size: calc(20px * var(--chapter-zoom));
+.folio-heading {
+  font-family: var(--font-serif);
   font-weight: 400;
-  line-height: 1.74;
-  color: var(--ink-secondary);
-  text-align: left;
+  font-size: 31px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+
+.prose-body {
+  font-family: var(--font-serif);
+  font-size: 19.5px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
-.chapter-prose p {
-  margin: 0 0 calc(1.3rem * var(--chapter-zoom));
+.prose-body strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.chapter-prose p:last-child {
+.prose-body p {
+  margin: 0 0 1.35rem;
+}
+
+.prose-body p:last-child {
   margin-bottom: 0;
 }
 
+.provenance-note {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  margin-bottom: 1.8rem !important;
+}
+
+.sign-off {
+  margin-top: 1.75rem !important;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.colophon-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 26px 0 8px;
+}
+
+.ledger-note {
+  margin-top: 28px;
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.quiet-link-btn {
+  margin-top: 28px;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   CHAPTER PROSE (PINCH-ZOOMABLE)
+   ========================================================================== */
+.chapter-prose {
+  --chapter-zoom: 1;
+  font-family: var(--font-serif);
+  font-size: calc(20.5px * var(--chapter-zoom));
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
+.chapter-prose p {
+  margin: 0 0 calc(1.38rem * var(--chapter-zoom));
+}
+
 .chapter-prose p:first-of-type::first-letter {
-  font-family: var(--font-editorial);
+  font-family: var(--font-serif);
   float: left;
-  font-size: calc(48px * var(--chapter-zoom));
-  font-weight: 400;
-  line-height: 0.84;
-  padding-right: calc(8px * var(--chapter-zoom));
-  padding-top: 3px;
-  color: var(--ink-primary);
+  font-size: calc(50px * var(--chapter-zoom));
+  line-height: 0.82;
+  padding-right: calc(9px * var(--chapter-zoom));
+  padding-top: 4px;
+  color: var(--ink);
 }
 
 hr.scene-break {
   border: 0;
-  margin: 24px 0;
+  margin: 28px 0;
   text-align: center;
 }
 
 hr.scene-break::before {
   content: "·  ·  ·";
-  letter-spacing: 0.35em;
-  color: var(--accent-rule);
-  font-size: 15px;
+  letter-spacing: 0.4em;
+  color: var(--ink-faint);
+  font-size: 14px;
 }
 
 /* ==========================================================================
-   CHAPTER LIST (FLAT LIST, APPLE EDITORIAL HAIRLINES & SIGNETS)
+   MINIMALIST INDEX LIST (TYPOGRAPHIC ROWS + SINGLE DOT SIGNET)
    ========================================================================== */
-.ix {
-  width: 100%;
+.index-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-variant-numeric: tabular-nums;
 }
 
-.ix li {
+.index-list li {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  min-height: 48px;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--hairline);
-  font-family: var(--font-editorial);
-  font-size: 18.5px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--ink-secondary);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--ink-soft);
   cursor: pointer;
-  touch-action: manipulation;
-  border-radius: 8px;
-  transition:
-    background-color 0.18s ease,
-    color 0.18s ease,
-    transform 0.18s var(--ios-ease);
+  transition: color 0.2s ease, transform 0.2s var(--ease);
 }
 
-@media (hover: hover) {
-  .ix li:hover {
-    background: var(--sheet-hover);
-    color: var(--ink-primary);
-  }
+.index-list li:hover {
+  color: var(--ink);
+  transform: translateX(3px);
 }
 
-.ix li:active {
-  background: var(--sheet-active);
-  color: var(--ink-primary);
-  transform: scale(0.988);
+.index-list li.is-read {
+  color: var(--ink);
 }
 
-.ix li .chapter-signet {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  border: 1.25px solid var(--ink-muted);
-  background-color: transparent;
-  display: inline-block;
+.signet-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-faint);
   flex-shrink: 0;
-  transition:
-    background-color 0.25s var(--apple-ease),
-    border-color 0.25s var(--apple-ease),
-    transform 0.25s var(--apple-ease);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.ix li.is-read {
-  color: var(--ink-primary);
-}
-
-.ix li.is-read .chapter-signet {
-  border-color: var(--ink-primary);
-  background-color: var(--ink-primary);
-  transform: scale(1.08);
+.index-list li.is-read .signet-dot {
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 /* ==========================================================================
-   IOS PILL PAGINATION DOTS
+   BOTTOM FOLIO NAVIGATION (ROMAN NUMERAL STEPPER — NO PILLS OR CHEVRON CIRCLES)
    ========================================================================== */
-.dots {
+.folio-foot {
+  padding-top: 12px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 10px;
-  width: 100%;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding:
-    12px
-    20px
-    calc(env(safe-area-inset-bottom, 0px) + 24px)
-    20px;
+  justify-content: space-between;
   flex-shrink: 0;
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
-.dots i {
-  display: block;
-  height: 5px;
-  width: 5px;
-  border-radius: 9999px;
-  background-color: var(--pill-inactive);
-  transition:
-    width 0.45s var(--apple-ease),
-    background-color 0.45s var(--apple-ease);
+.roman-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.roman-step {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
   cursor: pointer;
-  touch-action: manipulation;
+  transition: color 0.25s ease;
 }
 
-.dots i.on {
-  width: 22px;
-  background-color: var(--pill-active);
+.roman-step:hover,
+.roman-step.is-active {
+  color: var(--ink);
+}
+
+.roman-step.is-active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
 }
 </style>
 </head>
 <body>
 
-<main class="folio-frame is-cover-frame" id="folioFrame" aria-label="Royal Household File No. 34-B">
-  <div class="paper-grain" aria-hidden="true"></div>
+<main class="reader-shell is-cover" id="readerShell" aria-label="Royal Household File No. 34-B">
+  <div class="thread-track" aria-hidden="true">
+    <div class="thread-fill" id="threadFill"></div>
+  </div>
 
-  <!-- Floating Glass Top Bar -->
-  <header id="topBar" class="glass-bar is-cover-mode">
-    <div class="glass-bar-inner">
-      <div class="glass-file-tag">
-        <span class="glass-dot" aria-hidden="true"></span>
-        <span class="glass-label" id="topBarLabel">File 34-B</span>
-      </div>
-
-      <div class="glass-actions">
-        <button id="themeToggle" type="button" class="glass-pill-btn" aria-label="Toggle reading theme">
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span id="themeLabel">Obsidian</span>
-        </button>
-        <button id="quickNavBtn" type="button" class="glass-primary-btn">Enter</button>
+  <header class="whisper-bar" id="whisperBar">
+    <div class="whisper-inner">
+      <span class="whisper-tag" id="whisperLabel">File 34-B</span>
+      <div class="whisper-actions">
+        <button type="button" class="text-action" id="themeBtn">Dark</button>
+        <button type="button" class="text-action" id="navBtn">Enter</button>
       </div>
     </div>
   </header>
 
-  <!-- Desktop Subtle Navigation Chevrons -->
-  <button id="prevBtn" type="button" class="nav-chevron left" aria-label="Previous page">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="15 18 9 12 15 6"></polyline>
-    </svg>
-  </button>
-
-  <button id="nextBtn" type="button" class="nav-chevron right visible-arrow" aria-label="Next page">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-  </button>
-
-  <!-- Interactive Sheet Stack -->
-  <div class="sheet-stack" id="sheetStack">
-    <section class="face face-current settled" id="faceCurrent" aria-live="polite">
-      <div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter So Apparently...">
+  <div class="stage" id="stage">
+    <section class="sheet is-cover-sheet" id="sheetA" aria-live="polite">
+      <div class="cover-stage" id="coverStage" role="button" tabindex="0" aria-label="Enter So Apparently...">
         <div class="cover-artwork-frame">
-          <img class="cover-artwork-img" id="coverArtworkImg" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
+          <img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
         </div>
+        <span class="cover-cue">Touch to open</span>
       </div>
     </section>
-    <div class="dim-scrim" id="dimScrim" aria-hidden="true"></div>
-    <section class="face face-incoming face-hidden" id="faceIncoming" aria-hidden="true"></section>
+    <section class="sheet is-hidden" id="sheetB" aria-hidden="true"></section>
   </div>
 </main>
 
 <script src="chapters.js"></script>
 <script>
-var folioFrame = document.getElementById('folioFrame');
-var faceCurrent = document.getElementById('faceCurrent');
-var faceIncoming = document.getElementById('faceIncoming');
-var dimScrim = document.getElementById('dimScrim');
-var topBar = document.getElementById('topBar');
-var topBarLabel = document.getElementById('topBarLabel');
-var themeToggle = document.getElementById('themeToggle');
-var themeLabel = document.getElementById('themeLabel');
-var quickNavBtn = document.getElementById('quickNavBtn');
-var prevBtn = document.getElementById('prevBtn');
-var nextBtn = document.getElementById('nextBtn');
+var readerShell = document.getElementById('readerShell');
+var threadFill = document.getElementById('threadFill');
+var whisperLabel = document.getElementById('whisperLabel');
+var themeBtn = document.getElementById('themeBtn');
+var navBtn = document.getElementById('navBtn');
+var sheetCurrent = document.getElementById('sheetA');
+var sheetIncoming = document.getElementById('sheetB');
 var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 var OWNER_EMAIL = 'usmanshazaan@gmail.com';
@@ -1034,8 +692,7 @@ var GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encod
 
 var isTurning = false;
 var turnTimer = null;
-var snapBackTimer = null;
-var lastPrimaryTapTime = 0;
+var lastTouchTime = 0;
 
 var chapterZoomScale = 1;
 var MIN_CHAPTER_ZOOM = 0.85;
@@ -1048,62 +705,9 @@ var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 var memoryReadFallback = [];
 
-/* Slide order:
-   0: Title & Archival Threshold
-   1: Provenance & Dedication (Folio i)
-   2: A Rather Personal Matter (Folio ii)
-   3: Contents (Folio iii)
-   4: Colophon (Folio iv)
-*/
 var SLIDE_COUNT = 5;
 var CHAPTER_LIST_SLIDE_INDEX = 3;
-var DEFAULT_SHEET_MS = 400;
-
-function isDarkMode(){
-  return document.documentElement.classList.contains('dark-theme');
-}
-
-function syncViewChrome(view){
-  var dark = isDarkMode();
-  var isCover = view && view.type === 'cover';
-  var bgHex = isCover ? (dark ? '#141210' : '#C7B8A8') : (dark ? '#11100E' : '#F7F5F0');
-
-  if(themeColorMeta){
-    themeColorMeta.setAttribute('content', bgHex);
-  }
-  if(folioFrame){
-    folioFrame.classList.toggle('is-cover-frame', !!isCover);
-  }
-  if(topBar){
-    topBar.classList.toggle('is-cover-mode', !!isCover);
-  }
-
-  if(view.type === 'cover'){
-    topBarLabel.textContent = 'File 34-B';
-    quickNavBtn.textContent = 'Enter';
-  } else if(view.type === 'chapter'){
-    var list = ERA_CHAPTERS[view.era || activeEra] || [];
-    var ch = list[view.index || 0];
-    topBarLabel.textContent = ch ? ch.number : 'File 34-B';
-    quickNavBtn.textContent = 'Contents';
-  } else {
-    topBarLabel.textContent = 'File 34-B';
-    quickNavBtn.textContent = view.index === CHAPTER_LIST_SLIDE_INDEX ? 'Cover' : 'Contents';
-  }
-
-  if(prevBtn && nextBtn){
-    if(view.type === 'cover'){
-      prevBtn.classList.remove('visible-arrow');
-      nextBtn.classList.add('visible-arrow');
-    } else if(view.type === 'slide'){
-      prevBtn.classList.add('visible-arrow');
-      nextBtn.classList.toggle('visible-arrow', view.index < SLIDE_COUNT - 1);
-    } else {
-      prevBtn.classList.add('visible-arrow');
-      nextBtn.classList.remove('visible-arrow');
-    }
-  }
-}
+var ROMAN_LABELS = ['Title', 'i', 'ii', 'iii', 'iv'];
 
 var TITLE_PAGE = {
   archivalHeaderTop: 'ROYAL HOUSEHOLD FILE NO. 34-B',
@@ -1116,7 +720,7 @@ var TITLE_PAGE = {
 };
 
 var PROVENANCE_AND_DEDICATION = {
-  kicker: '01 — Provenance',
+  kicker: 'Provenance',
   folio: 'Folio i',
   heading: 'Provenance & Dedication',
   provenanceNote: 'Recovered from household papers bundled without index tags; arranged in sequence where ledger dates allowed.',
@@ -1134,8 +738,7 @@ var PROVENANCE_AND_DEDICATION = {
   ],
   signature: 'Elisabeta...',
   ledgerStamp: 'Transcribed from three blue-ruled Norwyn Archive ledgers · First six leaves of Vol. III excised prior to recovery · Unedited text.',
-  footerLeft: 'Registry Classification',
-  footerRight: 'Restricted'
+  footerLeft: 'Restricted'
 };
 
 var MATTER_PARAGRAPHS = [
@@ -1153,7 +756,7 @@ var MATTER_PARAGRAPHS = [
 ];
 
 var COLOPHON_PAGE = {
-  kicker: '04 — Colophon',
+  kicker: 'Colophon',
   folio: 'End of File',
   heading: 'SO APPARENTLY...',
   leadParagraphs: [
@@ -1181,26 +784,42 @@ var COLOPHON_PAGE = {
       ]
     }
   ],
-  footerLeft: 'ELIZABETA ECATERINA',
-  footerRight: 'No. 34-B'
+  footerLeft: 'No. 34-B'
+};
+
+var ERA_CHAPTERS = {
+  elisabeta: Array.isArray(window.CHAPTERS_DATA) ? window.CHAPTERS_DATA : []
 };
 
 var currentView = { type: 'cover' };
 
-function applyChapterZoom(scale, container){
-  var clamped = Math.max(MIN_CHAPTER_ZOOM, Math.min(MAX_CHAPTER_ZOOM, scale));
-  chapterZoomScale = clamped;
-  var root = container || faceCurrent;
-  var proseEl = root ? root.querySelector('.chapter-prose') : null;
-  if(proseEl){
-    proseEl.style.setProperty('--chapter-zoom', clamped.toFixed(3));
-  }
+function isDarkMode(){
+  return document.documentElement.classList.contains('dark-theme');
 }
 
-function getTouchDistance(t1, t2){
-  var dx = t1.clientX - t2.clientX;
-  var dy = t1.clientY - t2.clientY;
-  return Math.sqrt(dx * dx + dy * dy);
+function syncChrome(view){
+  var dark = isDarkMode();
+  var isCover = view.type === 'cover';
+  if(themeColorMeta){
+    themeColorMeta.setAttribute('content', isCover ? (dark ? '#141210' : '#C7B8A8') : (dark ? '#11100E' : '#F6F4EF'));
+  }
+  readerShell.classList.toggle('is-cover', isCover);
+
+  if(view.type === 'cover'){
+    whisperLabel.textContent = 'File 34-B';
+    navBtn.textContent = 'Enter';
+    threadFill.style.width = '0%';
+  } else if(view.type === 'slide'){
+    whisperLabel.textContent = 'File 34-B';
+    navBtn.textContent = view.index === CHAPTER_LIST_SLIDE_INDEX ? 'Cover' : 'Contents';
+    threadFill.style.width = (((view.index + 1) / SLIDE_COUNT) * 100).toFixed(1) + '%';
+  } else if(view.type === 'chapter'){
+    var list = ERA_CHAPTERS[view.era || activeEra] || [];
+    var ch = list[view.index || 0];
+    whisperLabel.textContent = ch ? ch.number : 'File 34-B';
+    navBtn.textContent = 'Index';
+    threadFill.style.width = '100%';
+  }
 }
 
 function esc(s){
@@ -1226,9 +845,7 @@ function formatProseHtml(text){
     .replace(/\{\{mailto:([^|}]+)(?:\|([^}]+))?\}\}/g, function(_, addr, subj){
       var cleanAddr = String(addr || '').trim();
       var href = 'mailto:' + cleanAddr;
-      if(subj && String(subj).trim()){
-        href += '?subject=' + encodeURIComponent(String(subj).trim());
-      }
+      if(subj && String(subj).trim()) href += '?subject=' + encodeURIComponent(String(subj).trim());
       return '<a href="' + esc(href) + '">' + esc(cleanAddr) + '</a>';
     })
     .replace(/\{\{email:([^}]+)\}\}/g, function(_, addr){
@@ -1237,10 +854,6 @@ function formatProseHtml(text){
     })
     .replace(/&lt;a\s+href="([^"]+)"\s*&gt;([\s\S]*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
 }
-
-var ERA_CHAPTERS = {
-  elisabeta: Array.isArray(window.CHAPTERS_DATA) ? window.CHAPTERS_DATA : []
-};
 
 function getReadChapters(){
   try {
@@ -1258,22 +871,11 @@ function getReadChapters(){
 
 function setReadChapters(list){
   memoryReadFallback = list.slice();
-  try {
-    localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(list));
-  } catch(e){}
+  try { localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(list)); } catch(e){}
 }
 
 function isChapterRead(chapterId){
   return getReadChapters().indexOf(chapterId) !== -1;
-}
-
-function syncSignetDomForChapter(chapterId){
-  var li = faceCurrent.querySelector('.ix li[data-chapter-id="' + chapterId.replace(/"/g, '&quot;') + '"]');
-  if(li){
-    li.classList.add('is-read');
-    var signet = li.querySelector('.chapter-signet');
-    if(signet) signet.setAttribute('aria-label', 'Read');
-  }
 }
 
 function markChapterAsRead(chapterId){
@@ -1282,7 +884,8 @@ function markChapterAsRead(chapterId){
     list.push(chapterId);
     setReadChapters(list);
   }
-  syncSignetDomForChapter(chapterId);
+  var li = sheetCurrent.querySelector('.index-list li[data-chapter-id="' + chapterId.replace(/"/g, '&quot;') + '"]');
+  if(li) li.classList.add('is-read');
 }
 
 function startThirtySecondReadTimer(chapterId){
@@ -1294,175 +897,48 @@ function startThirtySecondReadTimer(chapterId){
   }, THIRTY_SECONDS_MS);
 }
 
-function bindMiddleBandScroll(container){
-  var middleEl = (container || faceCurrent).querySelector('.prose-band-middle');
-  if(!middleEl) return;
-  middleEl.scrollTop = 0;
+function applyChapterZoom(scale, container){
+  var clamped = Math.max(MIN_CHAPTER_ZOOM, Math.min(MAX_CHAPTER_ZOOM, scale));
+  chapterZoomScale = clamped;
+  var proseEl = (container || sheetCurrent).querySelector('.chapter-prose');
+  if(proseEl) proseEl.style.setProperty('--chapter-zoom', clamped.toFixed(3));
 }
 
-function getActiveMiddleBand(){
-  return faceCurrent.querySelector('.prose-band-middle');
+function getTouchDistance(t1, t2){
+  var dx = t1.clientX - t2.clientX;
+  var dy = t1.clientY - t2.clientY;
+  return Math.sqrt(dx * dx + dy * dy);
 }
 
-function isScrollableView(view){
-  if(!view) return false;
-  if(view.type === 'chapter') return true;
-  if(view.type === 'slide'){
-    return view.index === 1 || view.index === 2 || view.index === CHAPTER_LIST_SLIDE_INDEX || view.index === 4;
-  }
-  return false;
-}
-
-function buildFolioHeaderHtml(kicker, folio){
-  return (
-    '<div class="folio-header-bar">' +
-      '<span class="folio-kicker">' + esc(kicker) + '</span>' +
-      '<span class="folio-numeral">' + esc(folio) + '</span>' +
-    '</div>'
-  );
-}
-
-function buildFolioFooterHtml(leftText, rightText){
-  return (
-    '<div class="folio-footer-bar">' +
-      '<span class="folio-footer-left">' + esc(leftText) + '</span>' +
-      '<span class="folio-footer-right">' + esc(rightText) + '</span>' +
-    '</div>'
-  );
-}
-
-function buildProseFolioHtml(paragraphs, opts){
-  var options = opts || {};
-  var classes = ['prose-sheet'];
-  if(options.isInvocation) classes.push('invocation-prose');
-
-  var headingHtml = options.heading
-    ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
-    : '';
-
-  var bodyHtml = (paragraphs || []).map(function(p){
-    if(String(p).trim() === '---'){
-      return '<hr class="scene-break" aria-hidden="true">';
-    }
-    return '<p>' + formatProseHtml(p) + '</p>';
-  }).join('');
-
-  var signatureHtml = options.signature
-    ? '<p class="invocation-sign">' + esc(options.signature) + '</p>'
-    : '';
-
-  return (
-    buildFolioHeaderHtml(options.kicker || '', options.folio || '') +
-    '<div class="prose-band-middle">' +
-      headingHtml +
-      '<div class="' + classes.join(' ') + '">' +
-        bodyHtml +
-        signatureHtml +
-      '</div>' +
-    '</div>' +
-    buildFolioFooterHtml(options.footerLeft || '', options.footerRight || '')
-  );
-}
-
-function buildProvenanceDedicationFolioHtml(data){
-  var stanzasHtml = (data.stanzas || []).map(function(lines){
-    return '<p>' + lines.map(function(line){
-      return formatProseHtml(line);
-    }).join('<br>') + '</p>';
-  }).join('');
-
-  var signatureHtml = data.signature
-    ? '<p class="dedication-sign">' + esc(data.signature) + '</p>'
-    : '';
-
-  var stampHtml = data.ledgerStamp
-    ? '<div class="ledger-footer-stamp">' + esc(data.ledgerStamp) + '</div>'
-    : '';
-
-  return (
-    buildFolioHeaderHtml(data.kicker, data.folio) +
-    '<div class="prose-band-middle">' +
-      '<h2 class="notice-heading">' + esc(data.heading) + '</h2>' +
-      '<div class="prose-sheet dedication-prose">' +
-        (data.provenanceNote ? '<p class="provenance-note"><em>' + formatProseHtml(data.provenanceNote) + '</em></p>' : '') +
-        stanzasHtml +
-        signatureHtml +
-      '</div>' +
-      stampHtml +
-    '</div>' +
-    buildFolioFooterHtml(data.footerLeft, data.footerRight)
-  );
-}
-
-function buildContentsFolioHtml(eraChapters){
-  var lisHtml = eraChapters.map(function(ch, cIdx){
-    var chapterId = activeEra + ':' + ch.number;
-    var isRead = isChapterRead(chapterId);
-    var label = ch.title && ch.title !== 'Untitled' ? (ch.number + ': ' + ch.title) : ch.number;
-    return (
-      '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + cIdx + '" data-chapter-id="' + esc(chapterId) + '">' +
-        '<span>' + esc(label) + '</span>' +
-        '<span class="chapter-signet" role="img" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
-      '</li>'
-    );
-  }).join('');
-
-  return (
-    buildFolioHeaderHtml('03 — Contents', 'Folio iii') +
-    '<div class="prose-band-middle">' +
-      '<ul class="ix">' + lisHtml + '</ul>' +
-    '</div>' +
-    buildFolioFooterHtml('Complete Index', eraChapters.length + ' Chapters')
-  );
-}
-
-function buildColophonFolioHtml(data){
-  var leadHtml = (data.leadParagraphs || []).map(function(p){
-    return '<p>' + formatProseHtml(p) + '</p>';
-  }).join('');
-
-  var sectionsHtml = (data.sections || []).map(function(sec){
-    var paras = (sec.paragraphs || []).map(function(p){
-      return '<p>' + formatProseHtml(p) + '</p>';
-    }).join('');
-    return (
-      '<h3 class="colophon-subheading">' + esc(sec.subheading) + '</h3>' +
-      paras
-    );
-  }).join('');
-
-  return (
-    buildFolioHeaderHtml(data.kicker, data.folio) +
-    '<div class="prose-band-middle">' +
-      '<p class="archival-header-tag" style="margin-bottom:10px;">ARCHIVAL EDITION</p>' +
-      '<h2 class="notice-heading" style="text-transform:uppercase;">' + esc(data.heading) + '</h2>' +
-      '<div class="prose-sheet">' +
-        leadHtml +
-        sectionsHtml +
-      '</div>' +
-      '<button type="button" class="return-cover-btn" id="returnCoverBtn">' +
-        '<span>&larr;</span><span>Return to Cover</span>' +
-      '</button>' +
-    '</div>' +
-    buildFolioFooterHtml(data.footerLeft, data.footerRight)
-  );
-}
-
-function renderDotsHtml(activeIndex, total){
+function buildRomanNavHtml(activeIndex){
   var items = [];
-  for(var i = 0; i < total; i++){
-    items.push('<i' + (i === activeIndex ? ' class="on"' : '') + ' data-dot="' + i + '" aria-label="Page ' + (i + 1) + '"></i>');
+  for(var i = 0; i < SLIDE_COUNT; i++){
+    items.push(
+      '<button type="button" class="roman-step' + (i === activeIndex ? ' is-active' : '') + '" data-dot="' + i + '">' +
+        ROMAN_LABELS[i] +
+      '</button>'
+    );
   }
-  return '<div class="dots" aria-label="Folio pages">' + items.join('') + '</div>';
+  return '<nav class="roman-nav" aria-label="Folio index">' + items.join('') + '</nav>';
+}
+
+function buildFooterHtml(leftText, activeIndex){
+  return (
+    '<footer class="folio-foot">' +
+      '<span>' + esc(leftText) + '</span>' +
+      buildRomanNavHtml(activeIndex) +
+    '</footer>'
+  );
 }
 
 function renderViewHtml(view){
   if(view.type === 'cover'){
     return (
-      '<div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter So Apparently...">' +
+      '<div class="cover-stage" id="coverStage" role="button" tabindex="0" aria-label="Enter So Apparently...">' +
         '<div class="cover-artwork-frame">' +
           '<img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
         '</div>' +
+        '<span class="cover-cue">Touch to open</span>' +
       '</div>'
     );
   }
@@ -1472,72 +948,124 @@ function renderViewHtml(view){
 
     if(idx === 0){
       return (
-        '<div class="page">' +
-          '<div class="title-sheet">' +
-            '<div class="title-spacer" aria-hidden="true"></div>' +
-            '<div class="title-core">' +
-              '<p class="archival-header-tag reveal-1">' +
-                esc(TITLE_PAGE.archivalHeaderTop) + '<br>' +
-                '<span style="opacity:0.85;">' + esc(TITLE_PAGE.archivalHeaderSub) + '</span>' +
-              '</p>' +
-              '<h1 class="title-main reveal-2">' + esc(TITLE_PAGE.title) + '<span style="letter-spacing:0.04em;">...</span></h1>' +
-              '<p class="title-subtitle reveal-3">' + esc(TITLE_PAGE.subtitle) + '</p>' +
-              '<blockquote class="title-epigraph reveal-4">' +
-                '<p>' + esc(TITLE_PAGE.epigraph) + '</p>' +
-              '</blockquote>' +
+        '<div class="folio">' +
+          '<div class="title-folio">' +
+            '<div>' +
+              '<p class="archival-stamp">' + esc(TITLE_PAGE.archivalHeaderTop) + '<br>' + esc(TITLE_PAGE.archivalHeaderSub) + '</p>' +
+              '<h1 class="title-display">' + esc(TITLE_PAGE.title) + '...</h1>' +
+              '<p class="title-sub">' + esc(TITLE_PAGE.subtitle) + '</p>' +
+              '<blockquote class="title-epigraph">' + esc(TITLE_PAGE.epigraph) + '</blockquote>' +
             '</div>' +
-            '<footer class="title-footer reveal-5">' +
-              '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
-              '<p class="title-author">' + esc(TITLE_PAGE.author) + '</p>' +
-            '</footer>' +
+            '<div class="title-colophon-line">' +
+              '<span class="title-by">' + esc(TITLE_PAGE.byLabel) + '</span>' +
+              '<span class="title-author">' + esc(TITLE_PAGE.author) + '</span>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        renderDotsHtml(0, SLIDE_COUNT)
+          buildFooterHtml('Norwyn', 0) +
+        '</div>'
       );
     }
 
     if(idx === 1){
+      var stanzas = PROVENANCE_AND_DEDICATION.stanzas.map(function(lines){
+        return '<p>' + lines.map(formatProseHtml).join('<br>') + '</p>';
+      }).join('');
+
       return (
-        '<div class="page">' +
-          buildProvenanceDedicationFolioHtml(PROVENANCE_AND_DEDICATION) +
-        '</div>' +
-        renderDotsHtml(1, SLIDE_COUNT)
+        '<div class="folio">' +
+          '<div class="folio-meta-row">' +
+            '<span class="folio-kicker">' + esc(PROVENANCE_AND_DEDICATION.kicker) + '</span>' +
+            '<span class="folio-roman">' + esc(PROVENANCE_AND_DEDICATION.folio) + '</span>' +
+          '</div>' +
+          '<div class="stream-scroll">' +
+            '<h2 class="folio-heading">' + esc(PROVENANCE_AND_DEDICATION.heading) + '</h2>' +
+            '<div class="prose-body">' +
+              '<p class="provenance-note"><em>' + formatProseHtml(PROVENANCE_AND_DEDICATION.provenanceNote) + '</em></p>' +
+              stanzas +
+              '<p class="sign-off">' + esc(PROVENANCE_AND_DEDICATION.signature) + '</p>' +
+            '</div>' +
+            '<p class="ledger-note">' + esc(PROVENANCE_AND_DEDICATION.ledgerStamp) + '</p>' +
+          '</div>' +
+          buildFooterHtml(PROVENANCE_AND_DEDICATION.footerLeft, 1) +
+        '</div>'
       );
     }
 
     if(idx === 2){
+      var paras = MATTER_PARAGRAPHS.map(function(p){
+        return '<p>' + formatProseHtml(p) + '</p>';
+      }).join('');
+
       return (
-        '<div class="page">' +
-          buildProseFolioHtml(MATTER_PARAGRAPHS, {
-            kicker: '02 — Invocation',
-            folio: 'Folio ii',
-            heading: 'A Rather Personal Matter',
-            isInvocation: true,
-            signature: '— Elisabeta',
-            footerLeft: 'Personal Account',
-            footerRight: 'Norwyn'
-          }) +
-        '</div>' +
-        renderDotsHtml(2, SLIDE_COUNT)
+        '<div class="folio">' +
+          '<div class="folio-meta-row">' +
+            '<span class="folio-kicker">Invocation</span>' +
+            '<span class="folio-roman">Folio ii</span>' +
+          '</div>' +
+          '<div class="stream-scroll">' +
+            '<h2 class="folio-heading">A Rather Personal Matter</h2>' +
+            '<div class="prose-body">' +
+              paras +
+              '<p class="sign-off">— Elisabeta</p>' +
+            '</div>' +
+          '</div>' +
+          buildFooterHtml('Personal Account', 2) +
+        '</div>'
       );
     }
 
     if(idx === 3){
       var eraChapters = ERA_CHAPTERS[activeEra] || [];
+      var items = eraChapters.map(function(ch, cIdx){
+        var chapterId = activeEra + ':' + ch.number;
+        var isRead = isChapterRead(chapterId);
+        var label = ch.title && ch.title !== 'Untitled' ? (ch.number + ': ' + ch.title) : ch.number;
+        return (
+          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + cIdx + '" data-chapter-id="' + esc(chapterId) + '">' +
+            '<span>' + esc(label) + '</span>' +
+            '<span class="signet-dot" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
+          '</li>'
+        );
+      }).join('');
+
       return (
-        '<div class="page">' +
-          buildContentsFolioHtml(eraChapters) +
-        '</div>' +
-        renderDotsHtml(3, SLIDE_COUNT)
+        '<div class="folio">' +
+          '<div class="folio-meta-row">' +
+            '<span class="folio-kicker">Contents</span>' +
+            '<span class="folio-roman">Folio iii</span>' +
+          '</div>' +
+          '<div class="stream-scroll">' +
+            '<ul class="index-list">' + items + '</ul>' +
+          '</div>' +
+          buildFooterHtml(eraChapters.length + ' Chapters', 3) +
+        '</div>'
       );
     }
 
     if(idx === 4){
+      var lead = COLOPHON_PAGE.leadParagraphs.map(function(p){
+        return '<p>' + formatProseHtml(p) + '</p>';
+      }).join('');
+      var secs = COLOPHON_PAGE.sections.map(function(sec){
+        return (
+          '<h3 class="colophon-label">' + esc(sec.subheading) + '</h3>' +
+          sec.paragraphs.map(function(p){ return '<p>' + formatProseHtml(p) + '</p>'; }).join('')
+        );
+      }).join('');
+
       return (
-        '<div class="page">' +
-          buildColophonFolioHtml(COLOPHON_PAGE) +
-        '</div>' +
-        renderDotsHtml(4, SLIDE_COUNT)
+        '<div class="folio">' +
+          '<div class="folio-meta-row">' +
+            '<span class="folio-kicker">' + esc(COLOPHON_PAGE.kicker) + '</span>' +
+            '<span class="folio-roman">' + esc(COLOPHON_PAGE.folio) + '</span>' +
+          '</div>' +
+          '<div class="stream-scroll">' +
+            '<h2 class="folio-heading" style="text-transform:uppercase;">' + esc(COLOPHON_PAGE.heading) + '</h2>' +
+            '<div class="prose-body">' + lead + secs + '</div>' +
+            '<button type="button" class="quiet-link-btn" id="returnCoverBtn">Return to Cover</button>' +
+          '</div>' +
+          buildFooterHtml(COLOPHON_PAGE.footerLeft, 4) +
+        '</div>'
       );
     }
   }
@@ -1549,20 +1077,24 @@ function renderViewHtml(view){
     var ch = list[clamped];
     var titleDisplay = ch.title && ch.title !== 'Untitled' ? ch.title : ch.number;
     var bodyHtml = (ch.paragraphs || []).map(function(p){
-      if(String(p).trim() === '---'){
-        return '<hr class="scene-break" aria-hidden="true">';
-      }
+      if(String(p).trim() === '---') return '<hr class="scene-break" aria-hidden="true">';
       return '<p>' + formatProseHtml(p) + '</p>';
     }).join('');
 
     return (
-      '<div class="inner-view" id="chapterSurface">' +
-        buildFolioHeaderHtml(ch.number, 'Swipe to Return') +
-        '<div class="prose-band-middle is-chapter-band">' +
-          (ch.title && ch.title !== 'Untitled' ? '<h2 class="notice-heading">' + esc(titleDisplay) + '</h2>' : '') +
+      '<div class="folio">' +
+        '<div class="folio-meta-row">' +
+          '<span class="folio-kicker">' + esc(ch.number) + '</span>' +
+          '<span class="folio-roman">Tap or swipe to return</span>' +
+        '</div>' +
+        '<div class="stream-scroll is-chapter-stream">' +
+          (ch.title && ch.title !== 'Untitled' ? '<h2 class="folio-heading">' + esc(titleDisplay) + '</h2>' : '') +
           '<div class="chapter-prose">' + bodyHtml + '</div>' +
         '</div>' +
-        buildFolioFooterHtml('Elizabeta Ecaterina', ch.number) +
+        '<footer class="folio-foot">' +
+          '<span>Elizabeta Ecaterina</span>' +
+          '<button type="button" class="roman-step is-active" id="backToIndexBtn">Index</button>' +
+        '</footer>' +
       '</div>'
     );
   }
@@ -1574,28 +1106,74 @@ function onViewEntered(view){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
   pinchState = null;
-  syncViewChrome(view);
-  bindMiddleBandScroll(faceCurrent);
+  syncChrome(view);
+
+  var scroller = sheetCurrent.querySelector('.stream-scroll');
+  if(scroller) scroller.scrollTop = 0;
 
   if(view.type === 'chapter'){
-    applyChapterZoom(1, faceCurrent);
+    applyChapterZoom(1, sheetCurrent);
     var era = view.era || activeEra;
     var list = ERA_CHAPTERS[era] || [];
-    var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
-    var ch = list[clamped];
+    var ch = list[Math.max(0, Math.min(list.length - 1, view.index || 0))];
     if(ch) startThirtySecondReadTimer(era + ':' + ch.number);
   } else {
     chapterZoomScale = 1;
   }
 }
 
+function transitionTo(targetView, direction){
+  if(!targetView || isTurning) return;
+  isTurning = true;
+  clearTimeout(turnTimer);
+  clearTimeout(chapterReadTimer);
+
+  sheetIncoming.innerHTML = renderViewHtml(targetView);
+  sheetIncoming.classList.toggle('is-cover-sheet', targetView.type === 'cover');
+  sheetIncoming.classList.remove('is-hidden');
+  sheetIncoming.removeAttribute('aria-hidden');
+
+  var offset = direction === 'backward' ? '-24px' : direction === 'up' ? '20px' : '24px';
+  var isVertical = direction === 'up' || direction === 'down';
+  if(direction === 'down') offset = '-20px';
+
+  sheetIncoming.style.transition = 'none';
+  sheetIncoming.style.opacity = '0';
+  sheetIncoming.style.transform = isVertical ? 'translate3d(0,' + offset + ',0)' : 'translate3d(' + offset + ',0,0)';
+
+  void sheetIncoming.offsetWidth;
+
+  sheetCurrent.style.opacity = '0';
+  sheetCurrent.style.transform = isVertical
+    ? 'translate3d(0,' + (direction === 'up' ? '-12px' : '12px') + ',0)'
+    : 'translate3d(' + (direction === 'backward' ? '14px' : '-14px') + ',0,0)';
+
+  sheetIncoming.style.transition = '';
+  sheetIncoming.style.opacity = '1';
+  sheetIncoming.style.transform = 'translate3d(0,0,0)';
+
+  turnTimer = setTimeout(function(){
+    var prev = sheetCurrent;
+    sheetCurrent = sheetIncoming;
+    sheetIncoming = prev;
+
+    sheetCurrent.setAttribute('aria-live', 'polite');
+    sheetIncoming.classList.add('is-hidden');
+    sheetIncoming.setAttribute('aria-hidden', 'true');
+    sheetIncoming.removeAttribute('aria-live');
+    sheetIncoming.innerHTML = '';
+    sheetIncoming.style.opacity = '';
+    sheetIncoming.style.transform = '';
+
+    currentView = targetView;
+    isTurning = false;
+    onViewEntered(currentView);
+  }, 430);
+}
+
 function getNextView(view){
-  if(view.type === 'cover'){
-    return { type: 'slide', index: 0 };
-  }
-  if(view.type === 'slide'){
-    if(view.index < SLIDE_COUNT - 1) return { type: 'slide', index: view.index + 1 };
-  }
+  if(view.type === 'cover') return { type: 'slide', index: 0 };
+  if(view.type === 'slide' && view.index < SLIDE_COUNT - 1) return { type: 'slide', index: view.index + 1 };
   return null;
 }
 
@@ -1607,628 +1185,227 @@ function getPrevView(view){
   return null;
 }
 
-function resetFaceStyles(el){
-  el.classList.remove('animating');
-  el.style.transitionDuration = '';
-  el.style.transform = '';
-  el.style.opacity = '1';
-  el.style.zIndex = '';
-}
-
-function cleanPreviewFace(){
-  clearTimeout(snapBackTimer);
-  snapBackTimer = null;
-  dimScrim.style.transitionDuration = '0ms';
-  dimScrim.style.opacity = '0';
-  resetFaceStyles(faceIncoming);
-  faceIncoming.classList.add('face-hidden');
-  faceIncoming.innerHTML = '';
-}
-
-function finalizeSheetTurn(targetView){
-  clearTimeout(turnTimer);
-  turnTimer = null;
-  currentView = targetView;
-
-  var oldCurrent = faceCurrent;
-  var promoted = faceIncoming;
-
-  resetFaceStyles(promoted);
-  promoted.classList.remove('face-hidden');
-  promoted.classList.add('settled');
-  promoted.setAttribute('aria-live', 'polite');
-  promoted.removeAttribute('aria-hidden');
-
-  resetFaceStyles(oldCurrent);
-  oldCurrent.classList.remove('settled');
-  oldCurrent.classList.add('face-hidden');
-  oldCurrent.removeAttribute('aria-live');
-  oldCurrent.setAttribute('aria-hidden', 'true');
-  oldCurrent.innerHTML = '';
-
-  faceCurrent = promoted;
-  faceIncoming = oldCurrent;
-
-  dimScrim.style.transitionDuration = '0ms';
-  dimScrim.style.opacity = '0';
-
-  isTurning = false;
-  onViewEntered(currentView);
-}
-
-function sheetNavigate(targetView, direction, opts){
-  if(!targetView || isTurning) return;
-  var options = opts || {};
-  isTurning = true;
-  activeGesture = null;
-  pinchState = null;
-  clearTimeout(turnTimer);
-  clearTimeout(snapBackTimer);
-  snapBackTimer = null;
-  clearTimeout(chapterReadTimer);
-  chapterReadTimer = null;
-
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var durationMs = reduced ? 160 : Math.max(240, Math.min(DEFAULT_SHEET_MS, options.durationMs || DEFAULT_SHEET_MS));
-
-  if(!options.fromInteractiveDrag){
-    faceIncoming.innerHTML = renderViewHtml(targetView);
-    resetFaceStyles(faceIncoming);
-    faceIncoming.classList.remove('face-hidden', 'settled');
-    resetFaceStyles(faceCurrent);
-    faceCurrent.classList.remove('settled');
-    bindMiddleBandScroll(faceIncoming);
-
-    var startIncoming = 'translate3d(0, 0, 0)';
-    if(!reduced){
-      if(direction === 'forward') startIncoming = 'translate3d(100%, 0, 0)';
-      else if(direction === 'backward') startIncoming = 'translate3d(-100%, 0, 0)';
-      else if(direction === 'up') startIncoming = 'translate3d(0, 100%, 0)';
-      else if(direction === 'down') startIncoming = 'translate3d(0, -100%, 0)';
-    }
-
-    faceCurrent.style.zIndex = '1';
-    dimScrim.style.zIndex = '2';
-    dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = '0';
-    faceIncoming.style.zIndex = '3';
-    faceIncoming.style.transform = startIncoming;
-    faceIncoming.style.opacity = '1';
-    faceCurrent.style.transform = 'translate3d(0, 0, 0)';
-    faceCurrent.style.opacity = '1';
-
-    void faceIncoming.offsetWidth;
-  } else {
-    faceCurrent.classList.remove('settled', 'animating');
-    faceIncoming.classList.remove('settled', 'animating');
-    faceIncoming.style.opacity = '1';
-    faceCurrent.style.opacity = '1';
-    void faceIncoming.offsetWidth;
-  }
-
-  var endOutgoing = 'translate3d(0, 0, 0)';
-  if(!reduced){
-    if(direction === 'forward') endOutgoing = 'translate3d(-14%, 0, 0)';
-    else if(direction === 'backward') endOutgoing = 'translate3d(14%, 0, 0)';
-    else if(direction === 'up') endOutgoing = 'translate3d(0, -8%, 0)';
-    else if(direction === 'down') endOutgoing = 'translate3d(0, 8%, 0)';
-  }
-
-  requestAnimationFrame(function(){
-    dimScrim.style.transitionDuration = durationMs + 'ms';
-    faceCurrent.style.transitionDuration = durationMs + 'ms';
-    faceIncoming.style.transitionDuration = durationMs + 'ms';
-    faceCurrent.classList.add('animating');
-    faceIncoming.classList.add('animating');
-
-    dimScrim.style.opacity = '1';
-    faceIncoming.style.transform = 'translate3d(0, 0, 0)';
-    faceCurrent.style.transform = endOutgoing;
-  });
-
-  turnTimer = setTimeout(function(){
-    finalizeSheetTurn(targetView);
-  }, durationMs + 12);
-}
-
-/* Top bar & chevron controls */
-themeToggle.addEventListener('click', function(e){
+themeBtn.addEventListener('click', function(e){
   e.stopPropagation();
   var isDark = document.documentElement.classList.toggle('dark-theme');
-  themeLabel.textContent = isDark ? 'Alabaster' : 'Obsidian';
-  syncViewChrome(currentView);
+  themeBtn.textContent = isDark ? 'Light' : 'Dark';
+  syncChrome(currentView);
 });
 
-quickNavBtn.addEventListener('click', function(e){
+navBtn.addEventListener('click', function(e){
   e.stopPropagation();
-  if(isTurning) return;
   if(currentView.type === 'cover'){
-    sheetNavigate({ type: 'slide', index: 0 }, 'forward');
+    transitionTo({ type: 'slide', index: 0 }, 'forward');
   } else if(currentView.type === 'chapter'){
-    sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
+    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
   } else if(currentView.type === 'slide'){
     if(currentView.index === CHAPTER_LIST_SLIDE_INDEX){
-      sheetNavigate({ type: 'cover' }, 'backward');
+      transitionTo({ type: 'cover' }, 'backward');
     } else {
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
+      transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
     }
   }
 });
-
-prevBtn.addEventListener('click', function(e){
-  e.stopPropagation();
-  if(isTurning) return;
-  if(currentView.type === 'chapter'){
-    sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'backward');
-    return;
-  }
-  var prevV = getPrevView(currentView);
-  if(prevV) sheetNavigate(prevV, 'backward');
-});
-
-nextBtn.addEventListener('click', function(e){
-  e.stopPropagation();
-  if(isTurning) return;
-  var nextV = getNextView(currentView);
-  if(nextV) sheetNavigate(nextV, 'forward');
-});
-
-function initReader(){
-  onViewEntered(currentView);
-}
 
 function handleTap(target, clientX){
-  if(isTurning || pinchState || !target) return false;
-  var elTarget = target.nodeType === 1 ? target : target.parentElement;
-  if(!elTarget) return false;
+  if(isTurning || pinchState || !target) return;
+  var el = target.nodeType === 1 ? target : target.parentElement;
+  if(!el || el.closest('a[href]') || el.closest('#whisperBar')) return;
 
-  if(elTarget.closest('a[href]') || elTarget.closest('#topBar') || elTarget.closest('.nav-chevron')) return false;
-
-  if(elTarget.closest('#returnCoverBtn')){
-    sheetNavigate({ type: 'cover' }, 'backward');
-    return true;
+  if(el.closest('#returnCoverBtn')){
+    transitionTo({ type: 'cover' }, 'backward');
+    return;
   }
 
-  if(currentView.type === 'cover'){
-    sheetNavigate({ type: 'slide', index: 0 }, 'forward');
-    return true;
+  if(el.closest('#backToIndexBtn')){
+    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
+    return;
   }
 
-  if(currentView.type === 'chapter'){
-    sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-    return true;
-  }
-
-  if(currentView.type === 'slide' && currentView.index === CHAPTER_LIST_SLIDE_INDEX){
-    var listItem = elTarget.closest('.ix li');
-    if(listItem){
-      var chapterIdxAttr = listItem.getAttribute('data-chapter-index');
-      if(chapterIdxAttr !== null){
-        sheetNavigate(
-          { type: 'chapter', era: activeEra, index: parseInt(chapterIdxAttr, 10) || 0 },
-          'up'
-        );
-        return true;
-      }
-    }
-
-    if(typeof clientX === 'number'){
-      if(clientX < window.innerWidth * 0.5){
-        var prevListView = getPrevView(currentView);
-        if(prevListView) sheetNavigate(prevListView, 'backward');
-        return true;
-      }
-      var nextListView = getNextView(currentView);
-      if(nextListView) sheetNavigate(nextListView, 'forward');
-      return true;
-    }
-    return false;
-  }
-
-  var dotEl = elTarget.closest('[data-dot]');
+  var dotEl = el.closest('[data-dot]');
   if(dotEl && currentView.type === 'slide'){
     var targetIdx = parseInt(dotEl.getAttribute('data-dot'), 10);
     if(!isNaN(targetIdx) && targetIdx !== currentView.index){
-      sheetNavigate(
-        { type: 'slide', index: targetIdx },
-        targetIdx > currentView.index ? 'forward' : 'backward'
-      );
-    }
-    return true;
-  }
-
-  if(currentView.type === 'slide' && typeof clientX === 'number'){
-    if(clientX < window.innerWidth * 0.5){
-      var prevV = getPrevView(currentView);
-      if(prevV) sheetNavigate(prevV, 'backward');
-      return true;
-    }
-    var nextV = getNextView(currentView);
-    if(nextV) sheetNavigate(nextV, 'forward');
-    return true;
-  }
-
-  return false;
-}
-
-var activeGesture = null;
-
-function beginGesture(clientX, clientY, target){
-  if(isTurning || pinchState) return;
-  var elTarget = target && (target.nodeType === 1 ? target : target.parentElement);
-  if(elTarget && (elTarget.closest('#topBar') || elTarget.closest('.nav-chevron'))) return;
-
-  if(snapBackTimer){
-    clearTimeout(snapBackTimer);
-    snapBackTimer = null;
-    resetFaceStyles(faceCurrent);
-    faceCurrent.classList.add('settled');
-    cleanPreviewFace();
-  }
-  var now = performance.now();
-  activeGesture = {
-    startX: clientX,
-    startY: clientY,
-    lastX: clientX,
-    lastY: clientY,
-    lastTime: now,
-    vx: 0,
-    target: target,
-    axisLock: null,
-    didVerticalScroll: false,
-    previewTarget: null,
-    previewDir: null
-  };
-}
-
-function trackGestureMove(clientX, clientY){
-  if(!activeGesture || isTurning || pinchState) return;
-  var g = activeGesture;
-  var now = performance.now();
-  var dt = Math.max(8, now - g.lastTime);
-  var instVx = (clientX - g.lastX) / dt;
-  g.vx = g.vx * 0.65 + instVx * 0.35;
-
-  var dx = clientX - g.startX;
-  var dy = clientY - g.startY;
-  var deltaFromLastY = clientY - g.lastY;
-  g.lastX = clientX;
-  g.lastY = clientY;
-  g.lastTime = now;
-
-  if(!g.axisLock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
-    if(Math.abs(dx) > Math.abs(dy) * 1.25){
-      g.axisLock = 'x';
-    } else if(Math.abs(dy) >= Math.abs(dx)){
-      g.axisLock = 'y';
-    }
-  }
-
-  if(g.axisLock === 'y' && isScrollableView(currentView) && Math.abs(deltaFromLastY) > 0){
-    var middleEl = getActiveMiddleBand();
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      middleEl.scrollTop -= deltaFromLastY;
-      g.didVerticalScroll = true;
+      transitionTo({ type: 'slide', index: targetIdx }, targetIdx > currentView.index ? 'forward' : 'backward');
     }
     return;
   }
 
-  if(g.axisLock === 'x' && (currentView.type === 'slide' || currentView.type === 'chapter') && Math.abs(dx) > 10){
-    var w = Math.max(320, folioFrame.offsetWidth || window.innerWidth);
-    var dir = dx < 0 ? 'forward' : 'backward';
-    var targetV = currentView.type === 'chapter'
-      ? { type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }
-      : (dir === 'forward' ? getNextView(currentView) : getPrevView(currentView));
-
-    faceCurrent.classList.remove('settled', 'animating');
-
-    if(!targetV){
-      cleanPreviewFace();
-      g.previewTarget = null;
-      g.previewDir = null;
-      var rubber = Math.sign(dx) * Math.min(44, Math.pow(Math.abs(dx), 0.7));
-      faceCurrent.style.transform = 'translate3d(' + rubber.toFixed(1) + 'px, 0, 0)';
-      return;
-    }
-
-    if(!g.previewTarget || g.previewDir !== dir){
-      g.previewTarget = targetV;
-      g.previewDir = dir;
-      faceIncoming.innerHTML = renderViewHtml(targetV);
-      resetFaceStyles(faceIncoming);
-      faceIncoming.classList.remove('face-hidden', 'settled');
-      bindMiddleBandScroll(faceIncoming);
-    }
-
-    var progress = Math.min(1, Math.abs(dx) / w);
-    var incomingX = dir === 'forward' ? Math.max(0, w + dx) : Math.min(0, -w + dx);
-    var outgoingX = dx * 0.14;
-
-    faceCurrent.style.zIndex = '1';
-    dimScrim.style.zIndex = '2';
-    dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = progress.toFixed(3);
-    faceIncoming.style.zIndex = '3';
-    faceIncoming.style.transform = 'translate3d(' + incomingX.toFixed(1) + 'px, 0, 0)';
-    faceIncoming.style.opacity = '1';
-    faceCurrent.style.transform = 'translate3d(' + outgoingX.toFixed(1) + 'px, 0, 0)';
-    faceCurrent.style.opacity = '1';
-  }
-}
-
-function snapBackInteractiveDrag(){
-  if(isTurning) return;
-  clearTimeout(snapBackTimer);
-  var hasPreview = !faceIncoming.classList.contains('face-hidden');
-  var w = folioFrame.offsetWidth || window.innerWidth;
-
-  if(faceCurrent.style.transform || hasPreview){
-    dimScrim.style.transitionDuration = '240ms';
-    dimScrim.style.opacity = '0';
-    faceCurrent.style.transitionDuration = '240ms';
-    faceCurrent.classList.add('animating');
-    faceCurrent.style.transform = 'translate3d(0, 0, 0)';
-    faceCurrent.style.opacity = '1';
-
-    if(hasPreview){
-      var isOffRight = parseFloat((faceIncoming.style.transform || '').replace(/[^\d.-]/g, '')) >= 0;
-      faceIncoming.style.transitionDuration = '240ms';
-      faceIncoming.classList.add('animating');
-      faceIncoming.style.transform = 'translate3d(' + (isOffRight ? w : -w) + 'px, 0, 0)';
-      faceIncoming.style.opacity = '1';
-    }
-
-    snapBackTimer = setTimeout(function(){
-      snapBackTimer = null;
-      if(!isTurning){
-        resetFaceStyles(faceCurrent);
-        faceCurrent.classList.add('settled');
-        cleanPreviewFace();
-      }
-    }, 250);
-  }
-}
-
-function endGesture(endX, endY, fromTouch){
-  if(!activeGesture) return false;
-  var g = activeGesture;
-  activeGesture = null;
-
-  var rawDx = endX - g.startX;
-  var rawDy = endY - g.startY;
-  var absDx = Math.abs(rawDx);
-  var absDy = Math.abs(rawDy);
-  var speedPxPerMs = Math.abs(g.vx);
-
-  if(g.didVerticalScroll){
-    if(fromTouch) lastPrimaryTapTime = Date.now();
-    snapBackInteractiveDrag();
-    return true;
-  }
-
-  if(absDx < 12 && absDy < 12 && !g.previewTarget){
-    snapBackInteractiveDrag();
-    if(fromTouch){
-      lastPrimaryTapTime = Date.now();
-    }
-    return handleTap(g.target, endX);
+  if(currentView.type === 'cover'){
+    transitionTo({ type: 'slide', index: 0 }, 'forward');
+    return;
   }
 
   if(currentView.type === 'chapter'){
-    var isChapterFlick = speedPxPerMs > 0.42 && absDx > 24 && absDx > absDy * 1.3;
-    var isChapterSwipe = absDx > 40 && absDx > absDy * 1.3;
-    if(isChapterFlick || isChapterSwipe){
-      var exitDir = rawDx < 0 ? 'forward' : 'backward';
-      var exitMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(DEFAULT_SHEET_MS - speedPxPerMs * 100)));
-      if(fromTouch) lastPrimaryTapTime = Date.now();
-      sheetNavigate(
-        g.previewTarget || { type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX },
-        exitDir,
-        {
-          fromInteractiveDrag: !!g.previewTarget && g.previewDir === exitDir,
-          durationMs: exitMs
-        }
-      );
-      return true;
-    }
-    snapBackInteractiveDrag();
-    return false;
+    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
+    return;
   }
 
-  if(currentView.type === 'cover' && (absDx > 34 || absDy > 34)){
-    var coverDir = 'forward';
-    if(absDy > absDx){
-      coverDir = rawDy < 0 ? 'up' : 'down';
+  if(currentView.type === 'slide' && currentView.index === CHAPTER_LIST_SLIDE_INDEX){
+    var li = el.closest('.index-list li');
+    if(li){
+      var cIdx = parseInt(li.getAttribute('data-chapter-index'), 10) || 0;
+      transitionTo({ type: 'chapter', era: activeEra, index: cIdx }, 'up');
+      return;
+    }
+  }
+
+  if(currentView.type === 'slide' && typeof clientX === 'number'){
+    if(clientX < window.innerWidth * 0.45){
+      var prevV = getPrevView(currentView);
+      if(prevV) transitionTo(prevV, 'backward');
     } else {
-      coverDir = rawDx < 0 ? 'forward' : 'backward';
-    }
-    var coverMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(DEFAULT_SHEET_MS - speedPxPerMs * 95)));
-    if(fromTouch) lastPrimaryTapTime = Date.now();
-    sheetNavigate({ type: 'slide', index: 0 }, coverDir, { durationMs: coverMs });
-    return true;
-  }
-
-  if(currentView.type === 'slide'){
-    var isFastFlick = speedPxPerMs > 0.42 && absDx > 24 && absDx > absDy * 1.3;
-    var passedDistance = absDx > 44 && absDx > absDy * 1.3;
-
-    if(isFastFlick || passedDistance){
-      var dir = rawDx < 0 ? 'forward' : 'backward';
-      var targetV = g.previewTarget || (dir === 'forward' ? getNextView(currentView) : getPrevView(currentView));
-      if(targetV){
-        var frameW = Math.max(320, folioFrame.offsetWidth || window.innerWidth);
-        var remainingRatio = Math.max(0.3, 1 - (absDx / frameW));
-        var velocityAdjustedMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(remainingRatio * DEFAULT_SHEET_MS - speedPxPerMs * 85)));
-        if(fromTouch) lastPrimaryTapTime = Date.now();
-        sheetNavigate(targetV, dir, {
-          fromInteractiveDrag: !!g.previewTarget && g.previewDir === dir,
-          durationMs: velocityAdjustedMs
-        });
-        return true;
-      }
+      var nextV = getNextView(currentView);
+      if(nextV) transitionTo(nextV, 'forward');
     }
   }
-
-  snapBackInteractiveDrag();
-  return false;
 }
 
-/* Two-finger pinch-to-zoom for open chapter prose */
+/* Pointer & Touch Swipe + Scroll */
+var gesture = null;
+
+document.addEventListener('pointerdown', function(e){
+  if(isTurning || pinchState) return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  if(e.target.closest('#whisperBar')) return;
+  gesture = {
+    x: e.clientX,
+    y: e.clientY,
+    lastY: e.clientY,
+    target: e.target,
+    lock: null,
+    scrolled: false
+  };
+}, { passive: true });
+
+document.addEventListener('pointermove', function(e){
+  if(!gesture || isTurning || pinchState) return;
+  var dx = e.clientX - gesture.x;
+  var dy = e.clientY - gesture.y;
+  var stepY = e.clientY - gesture.lastY;
+  gesture.lastY = e.clientY;
+
+  if(!gesture.lock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
+    gesture.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+  }
+
+  if(gesture.lock === 'y'){
+    var scroller = sheetCurrent.querySelector('.stream-scroll');
+    if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+      scroller.scrollTop -= stepY;
+      gesture.scrolled = true;
+    }
+  }
+}, { passive: true });
+
+document.addEventListener('pointerup', function(e){
+  if(!gesture) return;
+  var g = gesture;
+  gesture = null;
+  var isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+  if(isTouch) lastTouchTime = Date.now();
+
+  if(g.scrolled) return;
+
+  var dx = e.clientX - g.x;
+  var dy = e.clientY - g.y;
+
+  if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
+    handleTap(g.target, e.clientX);
+    return;
+  }
+
+  if(g.lock === 'x' && Math.abs(dx) > 42){
+    if(currentView.type === 'chapter'){
+      transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, dx < 0 ? 'forward' : 'backward');
+    } else if(currentView.type === 'cover'){
+      transitionTo({ type: 'slide', index: 0 }, dx < 0 ? 'forward' : 'backward');
+    } else if(currentView.type === 'slide'){
+      var targetV = dx < 0 ? getNextView(currentView) : getPrevView(currentView);
+      if(targetV) transitionTo(targetV, dx < 0 ? 'forward' : 'backward');
+    }
+  }
+}, { passive: true });
+
+document.addEventListener('click', function(e){
+  if(Date.now() - lastTouchTime < 650 || pinchState) return;
+  handleTap(e.target, e.clientX);
+});
+
+/* Pinch-to-Zoom for Chapters */
 document.addEventListener('touchstart', function(e){
   if(currentView.type === 'chapter' && e.touches.length === 2){
-    activeGesture = null;
+    gesture = null;
     pinchState = {
-      startDist: Math.max(10, getTouchDistance(e.touches[0], e.touches[1])),
-      startScale: chapterZoomScale
+      dist: Math.max(10, getTouchDistance(e.touches[0], e.touches[1])),
+      scale: chapterZoomScale
     };
-    lastPrimaryTapTime = Date.now();
   }
-}, {passive: true});
+}, { passive: true });
 
 document.addEventListener('touchmove', function(e){
   if(pinchState && currentView.type === 'chapter' && e.touches.length === 2){
     e.preventDefault();
-    var dist = getTouchDistance(e.touches[0], e.touches[1]);
-    var nextScale = pinchState.startScale * (dist / pinchState.startDist);
-    applyChapterZoom(nextScale, faceCurrent);
+    var d = getTouchDistance(e.touches[0], e.touches[1]);
+    applyChapterZoom(pinchState.scale * (d / pinchState.dist), sheetCurrent);
   }
-}, {passive: false});
+}, { passive: false });
 
 document.addEventListener('touchend', function(e){
-  if(pinchState && e.touches.length < 2){
-    pinchState = null;
-    lastPrimaryTapTime = Date.now();
-  }
-}, {passive: true});
+  if(pinchState && e.touches.length < 2) pinchState = null;
+}, { passive: true });
 
-document.addEventListener('touchcancel', function(){
-  if(pinchState){
-    pinchState = null;
-    lastPrimaryTapTime = Date.now();
-  }
-}, {passive: true});
-
-if(window.PointerEvent){
-  document.addEventListener('pointerdown', function(e){
-    if(pinchState) return;
-    if(e.pointerType === 'mouse' && e.button !== 0) return;
-    beginGesture(e.clientX, e.clientY, e.target);
-  }, {passive: true});
-
-  document.addEventListener('pointermove', function(e){
-    if(!activeGesture || pinchState) return;
-    trackGestureMove(e.clientX, e.clientY);
-  }, {passive: true});
-
-  document.addEventListener('pointerup', function(e){
-    if(pinchState){
-      activeGesture = null;
-      return;
-    }
-    if(e.pointerType === 'mouse' && e.button !== 0) return;
-    var isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
-    endGesture(e.clientX, e.clientY, isTouchLike);
-  }, {passive: true});
-
-  document.addEventListener('pointercancel', function(){
-    activeGesture = null;
-    snapBackInteractiveDrag();
-  }, {passive: true});
-} else {
-  document.addEventListener('touchstart', function(e){
-    if(e.touches.length === 1 && !pinchState){
-      beginGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
-    }
-  }, {passive: true});
-
-  document.addEventListener('touchmove', function(e){
-    if(e.touches.length === 1 && !pinchState){
-      trackGestureMove(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, {passive: true});
-
-  document.addEventListener('touchend', function(e){
-    if(e.changedTouches.length && !pinchState){
-      endGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY, true);
-    }
-  }, {passive: true});
-}
-
+/* Wheel & Keyboard Navigation */
 document.addEventListener('wheel', function(e){
   if(isTurning) return;
   if(currentView.type === 'chapter' && (e.ctrlKey || e.metaKey)){
     e.preventDefault();
-    var factor = e.deltaY < 0 ? 1.08 : 0.92;
-    applyChapterZoom(chapterZoomScale * factor, faceCurrent);
+    applyChapterZoom(chapterZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), sheetCurrent);
     return;
   }
-  if(isScrollableView(currentView)){
-    var middleEl = getActiveMiddleBand();
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      middleEl.scrollTop += e.deltaY;
-    }
+  var scroller = sheetCurrent.querySelector('.stream-scroll');
+  if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+    scroller.scrollTop += e.deltaY;
   }
-}, {passive: false});
-
-document.addEventListener('click', function(e){
-  if(Date.now() - lastPrimaryTapTime < 700 || pinchState) return;
-  handleTap(e.target, e.clientX);
-});
+}, { passive: false });
 
 document.addEventListener('keydown', function(e){
   if(isTurning) return;
-  var middleEl = getActiveMiddleBand();
-  var step = Math.max(72, Math.round(window.innerHeight * 0.16));
+  var scroller = sheetCurrent.querySelector('.stream-scroll');
 
-  if(e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)){
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      e.preventDefault();
-      var delta = e.key === 'PageDown' ? Math.round(middleEl.clientHeight * 0.82) : step;
-      middleEl.scrollBy({ top: delta, behavior: 'smooth' });
-    }
+  if((e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+    e.preventDefault();
+    scroller.scrollBy({ top: e.key === 'PageDown' ? scroller.clientHeight * 0.8 : 96, behavior: 'smooth' });
+    return;
+  }
+  if((e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
+    e.preventDefault();
+    scroller.scrollBy({ top: e.key === 'PageUp' ? -scroller.clientHeight * 0.8 : -96, behavior: 'smooth' });
     return;
   }
 
-  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)){
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      e.preventDefault();
-      var deltaUp = e.key === 'PageUp' ? Math.round(middleEl.clientHeight * 0.82) : step;
-      middleEl.scrollBy({ top: -deltaUp, behavior: 'smooth' });
-    }
+  if(currentView.type === 'chapter' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Escape')){
+    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
     return;
   }
 
-  if(currentView.type === 'chapter'){
-    if(e.key === 'ArrowLeft'){
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'backward');
-    } else if(e.key === 'ArrowRight'){
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
-    } else if(e.key === 'Escape'){
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-    }
-    return;
-  }
-
-  if(currentView.type === 'cover'){
-    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'Enter'){
-      var keyDir = e.key === 'ArrowLeft' ? 'backward' : e.key === 'ArrowUp' ? 'up' : e.key === 'ArrowDown' ? 'down' : 'forward';
-      sheetNavigate({ type: 'slide', index: 0 }, keyDir);
-    }
+  if(currentView.type === 'cover' && (e.key === 'ArrowRight' || e.key === 'Enter')){
+    transitionTo({ type: 'slide', index: 0 }, 'forward');
     return;
   }
 
   if(currentView.type === 'slide'){
-    if(e.key === 'ArrowRight' && currentView.index < SLIDE_COUNT - 1){
+    if(e.key === 'ArrowRight'){
       var nextV = getNextView(currentView);
-      if(nextV) sheetNavigate(nextV, 'forward');
+      if(nextV) transitionTo(nextV, 'forward');
     } else if(e.key === 'ArrowLeft'){
       var prevV = getPrevView(currentView);
-      if(prevV) sheetNavigate(prevV, 'backward');
+      if(prevV) transitionTo(prevV, 'backward');
     }
   }
 });
 
-initReader();
+syncChrome(currentView);
 </script>
 </body>
 </html>
