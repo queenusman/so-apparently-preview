@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="So Apparently...">
 <meta name="description" content="So Apparently... — A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181715'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia, serif' font-size='16' letter-spacing='1' fill='%23F4F1EA'%3E34-B%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2311100E'/%3E%3Cg fill='none' stroke='%23EDE9E0' stroke-width='2.1' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M13 43 L10 21 L23 31 L32 16 L41 31 L54 21 L51 43 Z'/%3E%3Cline x1='13' y1='48' x2='51' y2='48' stroke='%23C4B393' stroke-width='1.8'/%3E%3C/g%3E%3Ccircle cx='32' cy='12.5' r='1.7' fill='%23C4B393'/%3E%3Ccircle cx='10' cy='17.5' r='1.4' fill='%23EDE9E0'/%3E%3Ccircle cx='54' cy='17.5' r='1.4' fill='%23EDE9E0'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="Apparently (1).png" fetchpriority="high">
 <link rel="apple-touch-icon" href="Apparently (1).png">
 <title>So Apparently... — Queen Usman</title>
@@ -17,16 +17,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-paper: #F6F4EF;
+  --bg: #F6F4EF;
   --bg-cover: #C7B8A8;
   --ink: #181715;
   --ink-soft: #645F58;
-  --ink-faint: #9B948A;
-  --rule: rgba(24, 23, 21, 0.11);
-  --accent: #9E8E78;
-  --selection: rgba(158, 142, 120, 0.25);
+  --ink-faint: #9E978D;
+  --rule: rgba(24, 23, 21, 0.09);
+  --accent: #A3927B;
+  --selection: rgba(163, 146, 123, 0.24);
 
-  --measure: 35rem;
+  --measure: 33rem;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -35,12 +35,12 @@
 }
 
 html.dark-theme {
-  --bg-paper: #11100E;
+  --bg: #11100E;
   --bg-cover: #141210;
   --ink: #EDE9E0;
   --ink-soft: #9E988E;
-  --ink-faint: #5E5952;
-  --rule: rgba(237, 233, 224, 0.11);
+  --ink-faint: #57524B;
+  --rule: rgba(237, 233, 224, 0.09);
   --accent: #8A7D6B;
   --selection: rgba(138, 125, 107, 0.28);
 
@@ -58,7 +58,7 @@ html, body {
   width: 100vw;
   height: 100%;
   min-height: 100dvh;
-  background: var(--bg-paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -80,184 +80,67 @@ a {
   padding-bottom: 1px;
 }
 
-/* ==========================================================================
-   CANVAS & TOP HAIRLINE PROGRESS THREAD
-   ========================================================================== */
-.reader-shell {
+.stage {
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background: var(--bg-paper);
   overflow: hidden;
   touch-action: none;
-  transition: background-color 0.5s var(--ease);
 }
 
-.reader-shell.is-cover {
-  background: var(--bg-cover);
-}
-
-/* 1px archival thread across top edge showing position */
-.thread-track {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  z-index: 40;
-  background: transparent;
-  pointer-events: none;
-}
-
-.thread-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--ink);
-  opacity: 0.45;
-  transition: width 0.55s var(--ease), opacity 0.4s ease;
-}
-
-.reader-shell.is-cover .thread-fill {
-  opacity: 0;
-}
-
-/* ==========================================================================
-   WHISPER TOP BAR (PURE TEXT, NO PILLS, NO BACKDROP BOX)
-   ========================================================================== */
-.whisper-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 30;
-  padding: calc(env(safe-area-inset-top, 0px) + 18px) 24px 12px;
-  pointer-events: none;
-}
-
-.whisper-inner {
-  width: 100%;
-  max-width: var(--measure);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.whisper-tag {
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  transition: color 0.4s ease;
-}
-
-.reader-shell.is-cover .whisper-tag {
-  color: rgba(24, 23, 21, 0.65);
-}
-
-html.dark-theme .reader-shell.is-cover .whisper-tag {
-  color: var(--ink-faint);
-}
-
-.whisper-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  pointer-events: auto;
-}
-
-.text-action {
-  appearance: none;
-  border: 0;
-  background: none;
-  padding: 4px 0;
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition: color 0.25s ease, opacity 0.25s ease;
-}
-
-.text-action:hover {
-  color: var(--ink);
-}
-
-.reader-shell.is-cover .text-action {
-  color: #181715;
-}
-
-html.dark-theme .reader-shell.is-cover .text-action {
-  color: var(--ink-soft);
-}
-
-/* ==========================================================================
-   DISSOLVE & SLIDE VIEWPORT
-   ========================================================================== */
-.stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.sheet {
+.view {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background: var(--bg-paper);
-  will-change: transform, opacity;
+  background: var(--bg);
+  will-change: opacity, transform;
   transition:
-    transform 0.44s var(--ease),
-    opacity 0.38s var(--ease),
+    opacity 0.36s var(--ease),
+    transform 0.42s var(--ease),
     background-color 0.5s var(--ease);
 }
 
-.sheet.is-cover-sheet {
+.view.is-cover {
   background: var(--bg-cover);
 }
 
-.sheet.is-hidden {
+.view.is-hidden {
   display: none;
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet {
-    transition: opacity 0.18s ease !important;
+  .view {
+    transition: opacity 0.16s ease !important;
   }
 }
 
 /* ==========================================================================
-   COVER VIEW
+   1. OPENING SCREEN — PURE COVER ARTWORK ONLY
    ========================================================================== */
-.cover-stage {
+.cover-only {
   flex: 1;
   width: 100%;
   height: 100%;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 54px)
+    calc(env(safe-area-inset-top, 0px) + 32px)
     28px
-    calc(env(safe-area-inset-bottom, 0px) + 36px);
+    calc(env(safe-area-inset-bottom, 0px) + 32px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   user-select: none;
 }
 
-.cover-artwork-frame {
+.cover-frame {
   width: 100%;
   height: 100%;
   max-width: min(82vw, 23rem);
-  max-height: 78dvh;
+  max-height: 82dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,155 +148,46 @@ html.dark-theme .reader-shell.is-cover .text-action {
 }
 
 @media (min-width: 640px) {
-  .cover-artwork-frame {
+  .cover-frame {
     max-width: 25rem;
   }
 }
 
-.cover-artwork-img {
+.cover-img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 100%;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 10%, #000 20%, #000 80%, rgba(0,0,0,0.8) 90%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 10%, #000 20%, #000 80%, rgba(0,0,0,0.82) 90%, transparent 100%);
   mask-composite: intersect;
 }
 
-.cover-cue {
-  margin-top: 12px;
-  font-size: 9px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(24, 23, 21, 0.55);
-}
-
-html.dark-theme .cover-cue {
-  color: var(--ink-faint);
-}
-
 /* ==========================================================================
-   FOLIO LAYOUT (FLOATING UNBOUND READING COLUMN)
+   2. THE INDEX SLIP — ONE CLEAN LIST + ONE WHISPER BOTTOM ACTION
    ========================================================================== */
-.folio {
+.slip {
   flex: 1;
   width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
   min-height: 0;
   padding:
-    calc(env(safe-area-inset-top, 0px) + 64px)
+    calc(env(safe-area-inset-top, 0px) + 44px)
     24px
-    calc(env(safe-area-inset-bottom, 0px) + 26px);
+    calc(env(safe-area-inset-bottom, 0px) + 28px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* Title Folio (Slide 0) — Full breath of measure */
-.title-folio {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px 0 8px;
-}
-
-.archival-stamp {
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  line-height: 1.8;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 0 0 22px;
-}
-
-.title-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(44px, 9vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0 0 14px;
-}
-
-.title-sub {
-  font-size: 10.5px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin: 0 0 40px;
-}
-
-.title-epigraph {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 21px;
-  line-height: 1.45;
-  color: var(--ink);
-  max-width: 24ch;
-}
-
-.title-colophon-line {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-}
-
-.title-by {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 15px;
-  color: var(--ink-faint);
-}
-
-.title-author {
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-/* ==========================================================================
-   SCROLLABLE PROSE STREAM (FADE-MASKED EDGES, ZERO BORDERS)
-   ========================================================================== */
-.folio-meta-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 18px;
-  flex-shrink: 0;
-}
-
-.folio-kicker {
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.folio-roman {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 14px;
-  color: var(--ink-faint);
-}
-
-.stream-scroll {
+.scroll-field {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -421,116 +195,119 @@ html.dark-theme .cover-cue {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-y;
-  padding: 8px 0 36px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14px, #000 calc(100% - 28px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14px, #000 calc(100% - 28px), transparent 100%);
+  padding: 12px 0 36px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12px, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12px, #000 calc(100% - 26px), transparent 100%);
 }
 
-.stream-scroll::-webkit-scrollbar {
+.scroll-field::-webkit-scrollbar {
   display: none;
 }
 
-.stream-scroll.is-chapter-stream {
+.scroll-field.is-prose-scroll {
   overflow: auto;
   touch-action: pan-x pan-y;
 }
 
-.folio-heading {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 31px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0 0 24px;
+.slip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.prose-body {
+.slip-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
   font-family: var(--font-serif);
   font-size: 19.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.22s var(--ease);
+}
+
+.slip-list li:last-child {
+  border-bottom: 0;
+}
+
+.slip-list li:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.slip-list li.is-front-matter {
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.slip-list li.is-front-matter:hover {
+  color: var(--ink);
+}
+
+.slip-list li.is-read {
+  color: var(--ink);
+}
+
+.slip-group-gap {
+  margin-top: 22px !important;
+  padding-top: 22px !important;
+  border-top: 1px solid var(--rule);
+}
+
+.signet {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-faint);
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.slip-list li.is-read .signet {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   3. READING & FRONT-MATTER PROSE — PURE TYPOGRAPHY, NO TOP CHROME
+   ========================================================================== */
+.piece-title {
+  font-family: var(--font-serif);
   font-weight: 400;
-  line-height: 1.72;
+  font-size: 32px;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 26px;
+}
+
+.prose {
+  --chapter-zoom: 1;
+  font-family: var(--font-serif);
+  font-size: calc(20.5px * var(--chapter-zoom));
+  font-weight: 400;
+  line-height: 1.78;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
-.prose-body strong {
+.prose strong {
   font-weight: 600;
   color: var(--ink);
 }
 
-.prose-body p {
-  margin: 0 0 1.35rem;
-}
-
-.prose-body p:last-child {
-  margin-bottom: 0;
-}
-
-.provenance-note {
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--ink-faint);
-  margin-bottom: 1.8rem !important;
-}
-
-.sign-off {
-  margin-top: 1.75rem !important;
-  font-style: italic;
-  color: var(--ink);
-}
-
-.colophon-label {
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 26px 0 8px;
-}
-
-.ledger-note {
-  margin-top: 28px;
-  font-size: 11px;
-  line-height: 1.65;
-  letter-spacing: 0.02em;
-  color: var(--ink-faint);
-}
-
-.quiet-link-btn {
-  margin-top: 28px;
-  appearance: none;
-  border: 0;
-  background: none;
-  padding: 0;
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink);
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 4px;
-  cursor: pointer;
-}
-
-/* ==========================================================================
-   CHAPTER PROSE (PINCH-ZOOMABLE)
-   ========================================================================== */
-.chapter-prose {
-  --chapter-zoom: 1;
-  font-family: var(--font-serif);
-  font-size: calc(20.5px * var(--chapter-zoom));
-  line-height: 1.78;
-  color: var(--ink-soft);
-}
-
-.chapter-prose p {
+.prose p {
   margin: 0 0 calc(1.38rem * var(--chapter-zoom));
 }
 
-.chapter-prose p:first-of-type::first-letter {
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose.is-chapter p:first-of-type::first-letter {
   font-family: var(--font-serif);
   float: left;
   font-size: calc(50px * var(--chapter-zoom));
@@ -538,6 +315,36 @@ html.dark-theme .cover-cue {
   padding-right: calc(9px * var(--chapter-zoom));
   padding-top: 4px;
   color: var(--ink);
+}
+
+.muted-note {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  margin-bottom: 1.8rem !important;
+}
+
+.sign-off {
+  margin-top: 1.8rem !important;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.small-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 28px 0 8px;
+}
+
+.ledger-line {
+  margin-top: 30px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--ink-faint);
 }
 
 hr.scene-break {
@@ -554,137 +361,53 @@ hr.scene-break::before {
 }
 
 /* ==========================================================================
-   MINIMALIST INDEX LIST (TYPOGRAPHIC ROWS + SINGLE DOT SIGNET)
+   SINGLE QUIET BOTTOM WHISPER (THE ONLY CONTROL ON SCREEN)
    ========================================================================== */
-.index-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.index-list li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--font-serif);
-  font-size: 19px;
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s var(--ease);
-}
-
-.index-list li:hover {
-  color: var(--ink);
-  transform: translateX(3px);
-}
-
-.index-list li.is-read {
-  color: var(--ink);
-}
-
-.signet-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-faint);
-  flex-shrink: 0;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.index-list li.is-read .signet-dot {
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-/* ==========================================================================
-   BOTTOM FOLIO NAVIGATION (ROMAN NUMERAL STEPPER — NO PILLS OR CHEVRON CIRCLES)
-   ========================================================================== */
-.folio-foot {
-  padding-top: 12px;
+.whisper-foot {
+  padding-top: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  font-size: 9.5px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
 }
 
-.roman-nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.roman-step {
+.whisper-btn {
   appearance: none;
   border: 0;
   background: none;
-  padding: 4px 2px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  padding: 6px 0;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
   color: var(--ink-faint);
   cursor: pointer;
   transition: color 0.25s ease;
 }
 
-.roman-step:hover,
-.roman-step.is-active {
+.whisper-btn:hover {
   color: var(--ink);
-}
-
-.roman-step.is-active {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--accent);
 }
 </style>
 </head>
 <body>
 
-<main class="reader-shell is-cover" id="readerShell" aria-label="Royal Household File No. 34-B">
-  <div class="thread-track" aria-hidden="true">
-    <div class="thread-fill" id="threadFill"></div>
-  </div>
-
-  <header class="whisper-bar" id="whisperBar">
-    <div class="whisper-inner">
-      <span class="whisper-tag" id="whisperLabel">File 34-B</span>
-      <div class="whisper-actions">
-        <button type="button" class="text-action" id="themeBtn">Dark</button>
-        <button type="button" class="text-action" id="navBtn">Enter</button>
+<main class="stage" id="stage" aria-label="So Apparently... — Royal Household File No. 34-B">
+  <section class="view is-cover" id="viewA" aria-live="polite">
+    <div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">
+      <div class="cover-frame">
+        <img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
       </div>
     </div>
-  </header>
-
-  <div class="stage" id="stage">
-    <section class="sheet is-cover-sheet" id="sheetA" aria-live="polite">
-      <div class="cover-stage" id="coverStage" role="button" tabindex="0" aria-label="Enter So Apparently...">
-        <div class="cover-artwork-frame">
-          <img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
-        </div>
-        <span class="cover-cue">Touch to open</span>
-      </div>
-    </section>
-    <section class="sheet is-hidden" id="sheetB" aria-hidden="true"></section>
-  </div>
+  </section>
+  <section class="view is-hidden" id="viewB" aria-hidden="true"></section>
 </main>
 
 <script src="chapters.js"></script>
 <script>
-var readerShell = document.getElementById('readerShell');
-var threadFill = document.getElementById('threadFill');
-var whisperLabel = document.getElementById('whisperLabel');
-var themeBtn = document.getElementById('themeBtn');
-var navBtn = document.getElementById('navBtn');
-var sheetCurrent = document.getElementById('sheetA');
-var sheetIncoming = document.getElementById('sheetB');
+var viewCurrent = document.getElementById('viewA');
+var viewIncoming = document.getElementById('viewB');
 var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 var OWNER_EMAIL = 'usmanshazaan@gmail.com';
@@ -705,23 +428,7 @@ var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 var memoryReadFallback = [];
 
-var SLIDE_COUNT = 5;
-var CHAPTER_LIST_SLIDE_INDEX = 3;
-var ROMAN_LABELS = ['Title', 'i', 'ii', 'iii', 'iv'];
-
-var TITLE_PAGE = {
-  archivalHeaderTop: 'ROYAL HOUSEHOLD FILE NO. 34-B',
-  archivalHeaderSub: '(NON-CIRCULATING)',
-  title: 'SO APPARENTLY',
-  subtitle: 'A PERSONAL ACCOUNT',
-  epigraph: '“Things that are well supported last longer.”',
-  byLabel: 'By',
-  author: 'ELIZABETA ECATERINA'
-};
-
 var PROVENANCE_AND_DEDICATION = {
-  kicker: 'Provenance',
-  folio: 'Folio i',
   heading: 'Provenance & Dedication',
   provenanceNote: 'Recovered from household papers bundled without index tags; arranged in sequence where ledger dates allowed.',
   stanzas: [
@@ -737,8 +444,7 @@ var PROVENANCE_AND_DEDICATION = {
     ['For the one who lit the stove and never turned round.']
   ],
   signature: 'Elisabeta...',
-  ledgerStamp: 'Transcribed from three blue-ruled Norwyn Archive ledgers · First six leaves of Vol. III excised prior to recovery · Unedited text.',
-  footerLeft: 'Restricted'
+  ledgerStamp: 'Transcribed from three blue-ruled Norwyn Archive ledgers · First six leaves of Vol. III excised prior to recovery · Unedited text.'
 };
 
 var MATTER_PARAGRAPHS = [
@@ -756,8 +462,6 @@ var MATTER_PARAGRAPHS = [
 ];
 
 var COLOPHON_PAGE = {
-  kicker: 'Colophon',
-  folio: 'End of File',
   heading: 'SO APPARENTLY...',
   leadParagraphs: [
     'Written and published by <strong>Queen Usman</strong>. Preserved as Royal Household File No. 34-B.'
@@ -783,42 +487,30 @@ var COLOPHON_PAGE = {
         'Reader notes and inquiries may be sent to {{gmail:usmanshazaan@gmail.com}}.'
       ]
     }
-  ],
-  footerLeft: 'No. 34-B'
+  ]
 };
 
 var ERA_CHAPTERS = {
   elisabeta: Array.isArray(window.CHAPTERS_DATA) ? window.CHAPTERS_DATA : []
 };
 
+/* Views:
+   - { type: 'cover' }
+   - { type: 'index' }
+   - { type: 'folio', id: 'provenance' | 'matter' | 'colophon' }
+   - { type: 'chapter', era: 'elisabeta', index: Number }
+*/
 var currentView = { type: 'cover' };
 
 function isDarkMode(){
   return document.documentElement.classList.contains('dark-theme');
 }
 
-function syncChrome(view){
+function syncThemeColor(view){
   var dark = isDarkMode();
   var isCover = view.type === 'cover';
   if(themeColorMeta){
     themeColorMeta.setAttribute('content', isCover ? (dark ? '#141210' : '#C7B8A8') : (dark ? '#11100E' : '#F6F4EF'));
-  }
-  readerShell.classList.toggle('is-cover', isCover);
-
-  if(view.type === 'cover'){
-    whisperLabel.textContent = 'File 34-B';
-    navBtn.textContent = 'Enter';
-    threadFill.style.width = '0%';
-  } else if(view.type === 'slide'){
-    whisperLabel.textContent = 'File 34-B';
-    navBtn.textContent = view.index === CHAPTER_LIST_SLIDE_INDEX ? 'Cover' : 'Contents';
-    threadFill.style.width = (((view.index + 1) / SLIDE_COUNT) * 100).toFixed(1) + '%';
-  } else if(view.type === 'chapter'){
-    var list = ERA_CHAPTERS[view.era || activeEra] || [];
-    var ch = list[view.index || 0];
-    whisperLabel.textContent = ch ? ch.number : 'File 34-B';
-    navBtn.textContent = 'Index';
-    threadFill.style.width = '100%';
   }
 }
 
@@ -884,8 +576,6 @@ function markChapterAsRead(chapterId){
     list.push(chapterId);
     setReadChapters(list);
   }
-  var li = sheetCurrent.querySelector('.index-list li[data-chapter-id="' + chapterId.replace(/"/g, '&quot;') + '"]');
-  if(li) li.classList.add('is-read');
 }
 
 function startThirtySecondReadTimer(chapterId){
@@ -900,7 +590,7 @@ function startThirtySecondReadTimer(chapterId){
 function applyChapterZoom(scale, container){
   var clamped = Math.max(MIN_CHAPTER_ZOOM, Math.min(MAX_CHAPTER_ZOOM, scale));
   chapterZoomScale = clamped;
-  var proseEl = (container || sheetCurrent).querySelector('.chapter-prose');
+  var proseEl = (container || viewCurrent).querySelector('.prose.is-chapter');
   if(proseEl) proseEl.style.setProperty('--chapter-zoom', clamped.toFixed(3));
 }
 
@@ -910,161 +600,119 @@ function getTouchDistance(t1, t2){
   return Math.sqrt(dx * dx + dy * dy);
 }
 
-function buildRomanNavHtml(activeIndex){
-  var items = [];
-  for(var i = 0; i < SLIDE_COUNT; i++){
-    items.push(
-      '<button type="button" class="roman-step' + (i === activeIndex ? ' is-active' : '') + '" data-dot="' + i + '">' +
-        ROMAN_LABELS[i] +
-      '</button>'
-    );
-  }
-  return '<nav class="roman-nav" aria-label="Folio index">' + items.join('') + '</nav>';
-}
-
-function buildFooterHtml(leftText, activeIndex){
-  return (
-    '<footer class="folio-foot">' +
-      '<span>' + esc(leftText) + '</span>' +
-      buildRomanNavHtml(activeIndex) +
-    '</footer>'
-  );
-}
-
 function renderViewHtml(view){
+  var darkLabel = isDarkMode() ? 'Light' : 'Dark';
+
   if(view.type === 'cover'){
     return (
-      '<div class="cover-stage" id="coverStage" role="button" tabindex="0" aria-label="Enter So Apparently...">' +
-        '<div class="cover-artwork-frame">' +
-          '<img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
+      '<div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">' +
+        '<div class="cover-frame">' +
+          '<img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
         '</div>' +
-        '<span class="cover-cue">Touch to open</span>' +
       '</div>'
     );
   }
 
-  if(view.type === 'slide'){
-    var idx = view.index || 0;
-
-    if(idx === 0){
+  if(view.type === 'index'){
+    var eraChapters = ERA_CHAPTERS[activeEra] || [];
+    var chapterRows = eraChapters.map(function(ch, idx){
+      var chapterId = activeEra + ':' + ch.number;
+      var isRead = isChapterRead(chapterId);
+      var label = ch.title && ch.title !== 'Untitled' ? (ch.number + ': ' + ch.title) : ch.number;
       return (
-        '<div class="folio">' +
-          '<div class="title-folio">' +
-            '<div>' +
-              '<p class="archival-stamp">' + esc(TITLE_PAGE.archivalHeaderTop) + '<br>' + esc(TITLE_PAGE.archivalHeaderSub) + '</p>' +
-              '<h1 class="title-display">' + esc(TITLE_PAGE.title) + '...</h1>' +
-              '<p class="title-sub">' + esc(TITLE_PAGE.subtitle) + '</p>' +
-              '<blockquote class="title-epigraph">' + esc(TITLE_PAGE.epigraph) + '</blockquote>' +
-            '</div>' +
-            '<div class="title-colophon-line">' +
-              '<span class="title-by">' + esc(TITLE_PAGE.byLabel) + '</span>' +
-              '<span class="title-author">' + esc(TITLE_PAGE.author) + '</span>' +
-            '</div>' +
-          '</div>' +
-          buildFooterHtml('Norwyn', 0) +
-        '</div>'
+        '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + idx + '">' +
+          '<span>' + esc(label) + '</span>' +
+          '<span class="signet" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
+        '</li>'
       );
-    }
+    }).join('');
 
-    if(idx === 1){
+    return (
+      '<div class="slip">' +
+        '<div class="scroll-field">' +
+          '<ul class="slip-list">' +
+            '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Dedication</span></li>' +
+            '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
+            chapterRows +
+            '<li class="is-front-matter slip-group-gap" data-folio="colophon"><span>Colophon · File 34-B</span></li>' +
+          '</ul>' +
+        '</div>' +
+        '<footer class="whisper-foot">' +
+          '<button type="button" class="whisper-btn" data-action="cover">Cover</button>' +
+          '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
+        '</footer>' +
+      '</div>'
+    );
+  }
+
+  if(view.type === 'folio'){
+    if(view.id === 'provenance'){
       var stanzas = PROVENANCE_AND_DEDICATION.stanzas.map(function(lines){
         return '<p>' + lines.map(formatProseHtml).join('<br>') + '</p>';
       }).join('');
 
       return (
-        '<div class="folio">' +
-          '<div class="folio-meta-row">' +
-            '<span class="folio-kicker">' + esc(PROVENANCE_AND_DEDICATION.kicker) + '</span>' +
-            '<span class="folio-roman">' + esc(PROVENANCE_AND_DEDICATION.folio) + '</span>' +
-          '</div>' +
-          '<div class="stream-scroll">' +
-            '<h2 class="folio-heading">' + esc(PROVENANCE_AND_DEDICATION.heading) + '</h2>' +
-            '<div class="prose-body">' +
-              '<p class="provenance-note"><em>' + formatProseHtml(PROVENANCE_AND_DEDICATION.provenanceNote) + '</em></p>' +
+        '<div class="slip">' +
+          '<div class="scroll-field">' +
+            '<h1 class="piece-title">' + esc(PROVENANCE_AND_DEDICATION.heading) + '</h1>' +
+            '<div class="prose">' +
+              '<p class="muted-note"><em>' + formatProseHtml(PROVENANCE_AND_DEDICATION.provenanceNote) + '</em></p>' +
               stanzas +
               '<p class="sign-off">' + esc(PROVENANCE_AND_DEDICATION.signature) + '</p>' +
             '</div>' +
-            '<p class="ledger-note">' + esc(PROVENANCE_AND_DEDICATION.ledgerStamp) + '</p>' +
+            '<p class="ledger-line">' + esc(PROVENANCE_AND_DEDICATION.ledgerStamp) + '</p>' +
           '</div>' +
-          buildFooterHtml(PROVENANCE_AND_DEDICATION.footerLeft, 1) +
+          '<footer class="whisper-foot">' +
+            '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
+            '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
+          '</footer>' +
         '</div>'
       );
     }
 
-    if(idx === 2){
+    if(view.id === 'matter'){
       var paras = MATTER_PARAGRAPHS.map(function(p){
         return '<p>' + formatProseHtml(p) + '</p>';
       }).join('');
 
       return (
-        '<div class="folio">' +
-          '<div class="folio-meta-row">' +
-            '<span class="folio-kicker">Invocation</span>' +
-            '<span class="folio-roman">Folio ii</span>' +
-          '</div>' +
-          '<div class="stream-scroll">' +
-            '<h2 class="folio-heading">A Rather Personal Matter</h2>' +
-            '<div class="prose-body">' +
+        '<div class="slip">' +
+          '<div class="scroll-field">' +
+            '<h1 class="piece-title">A Rather Personal Matter</h1>' +
+            '<div class="prose">' +
               paras +
               '<p class="sign-off">— Elisabeta</p>' +
             '</div>' +
           '</div>' +
-          buildFooterHtml('Personal Account', 2) +
+          '<footer class="whisper-foot">' +
+            '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
+            '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
+          '</footer>' +
         '</div>'
       );
     }
 
-    if(idx === 3){
-      var eraChapters = ERA_CHAPTERS[activeEra] || [];
-      var items = eraChapters.map(function(ch, cIdx){
-        var chapterId = activeEra + ':' + ch.number;
-        var isRead = isChapterRead(chapterId);
-        var label = ch.title && ch.title !== 'Untitled' ? (ch.number + ': ' + ch.title) : ch.number;
-        return (
-          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + cIdx + '" data-chapter-id="' + esc(chapterId) + '">' +
-            '<span>' + esc(label) + '</span>' +
-            '<span class="signet-dot" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
-          '</li>'
-        );
-      }).join('');
-
-      return (
-        '<div class="folio">' +
-          '<div class="folio-meta-row">' +
-            '<span class="folio-kicker">Contents</span>' +
-            '<span class="folio-roman">Folio iii</span>' +
-          '</div>' +
-          '<div class="stream-scroll">' +
-            '<ul class="index-list">' + items + '</ul>' +
-          '</div>' +
-          buildFooterHtml(eraChapters.length + ' Chapters', 3) +
-        '</div>'
-      );
-    }
-
-    if(idx === 4){
+    if(view.id === 'colophon'){
       var lead = COLOPHON_PAGE.leadParagraphs.map(function(p){
         return '<p>' + formatProseHtml(p) + '</p>';
       }).join('');
       var secs = COLOPHON_PAGE.sections.map(function(sec){
         return (
-          '<h3 class="colophon-label">' + esc(sec.subheading) + '</h3>' +
+          '<h2 class="small-label">' + esc(sec.subheading) + '</h2>' +
           sec.paragraphs.map(function(p){ return '<p>' + formatProseHtml(p) + '</p>'; }).join('')
         );
       }).join('');
 
       return (
-        '<div class="folio">' +
-          '<div class="folio-meta-row">' +
-            '<span class="folio-kicker">' + esc(COLOPHON_PAGE.kicker) + '</span>' +
-            '<span class="folio-roman">' + esc(COLOPHON_PAGE.folio) + '</span>' +
+        '<div class="slip">' +
+          '<div class="scroll-field">' +
+            '<h1 class="piece-title" style="text-transform:uppercase;">' + esc(COLOPHON_PAGE.heading) + '</h1>' +
+            '<div class="prose">' + lead + secs + '</div>' +
           '</div>' +
-          '<div class="stream-scroll">' +
-            '<h2 class="folio-heading" style="text-transform:uppercase;">' + esc(COLOPHON_PAGE.heading) + '</h2>' +
-            '<div class="prose-body">' + lead + secs + '</div>' +
-            '<button type="button" class="quiet-link-btn" id="returnCoverBtn">Return to Cover</button>' +
-          '</div>' +
-          buildFooterHtml(COLOPHON_PAGE.footerLeft, 4) +
+          '<footer class="whisper-foot">' +
+            '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
+            '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
+          '</footer>' +
         '</div>'
       );
     }
@@ -1075,25 +723,21 @@ function renderViewHtml(view){
     var list = ERA_CHAPTERS[era] || [];
     var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
     var ch = list[clamped];
-    var titleDisplay = ch.title && ch.title !== 'Untitled' ? ch.title : ch.number;
+    var heading = ch.title && ch.title !== 'Untitled' ? ch.title : ch.number;
     var bodyHtml = (ch.paragraphs || []).map(function(p){
       if(String(p).trim() === '---') return '<hr class="scene-break" aria-hidden="true">';
       return '<p>' + formatProseHtml(p) + '</p>';
     }).join('');
 
     return (
-      '<div class="folio">' +
-        '<div class="folio-meta-row">' +
-          '<span class="folio-kicker">' + esc(ch.number) + '</span>' +
-          '<span class="folio-roman">Tap or swipe to return</span>' +
+      '<div class="slip">' +
+        '<div class="scroll-field is-prose-scroll">' +
+          '<h1 class="piece-title">' + esc(heading) + '</h1>' +
+          '<div class="prose is-chapter">' + bodyHtml + '</div>' +
         '</div>' +
-        '<div class="stream-scroll is-chapter-stream">' +
-          (ch.title && ch.title !== 'Untitled' ? '<h2 class="folio-heading">' + esc(titleDisplay) + '</h2>' : '') +
-          '<div class="chapter-prose">' + bodyHtml + '</div>' +
-        '</div>' +
-        '<footer class="folio-foot">' +
-          '<span>Elizabeta Ecaterina</span>' +
-          '<button type="button" class="roman-step is-active" id="backToIndexBtn">Index</button>' +
+        '<footer class="whisper-foot">' +
+          '<button type="button" class="whisper-btn" data-action="index">Return</button>' +
+          '<button type="button" class="whisper-btn" data-action="theme">' + darkLabel + '</button>' +
         '</footer>' +
       '</div>'
     );
@@ -1106,13 +750,13 @@ function onViewEntered(view){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
   pinchState = null;
-  syncChrome(view);
+  syncThemeColor(view);
 
-  var scroller = sheetCurrent.querySelector('.stream-scroll');
+  var scroller = viewCurrent.querySelector('.scroll-field');
   if(scroller) scroller.scrollTop = 0;
 
   if(view.type === 'chapter'){
-    applyChapterZoom(1, sheetCurrent);
+    applyChapterZoom(1, viewCurrent);
     var era = view.era || activeEra;
     var list = ERA_CHAPTERS[era] || [];
     var ch = list[Math.max(0, Math.min(list.length - 1, view.index || 0))];
@@ -1122,152 +766,102 @@ function onViewEntered(view){
   }
 }
 
-function transitionTo(targetView, direction){
+function goTo(targetView, direction){
   if(!targetView || isTurning) return;
   isTurning = true;
   clearTimeout(turnTimer);
   clearTimeout(chapterReadTimer);
 
-  sheetIncoming.innerHTML = renderViewHtml(targetView);
-  sheetIncoming.classList.toggle('is-cover-sheet', targetView.type === 'cover');
-  sheetIncoming.classList.remove('is-hidden');
-  sheetIncoming.removeAttribute('aria-hidden');
+  viewIncoming.innerHTML = renderViewHtml(targetView);
+  viewIncoming.classList.toggle('is-cover', targetView.type === 'cover');
+  viewIncoming.classList.remove('is-hidden');
+  viewIncoming.removeAttribute('aria-hidden');
 
-  var offset = direction === 'backward' ? '-24px' : direction === 'up' ? '20px' : '24px';
-  var isVertical = direction === 'up' || direction === 'down';
-  if(direction === 'down') offset = '-20px';
+  var dy = direction === 'down' ? '-16px' : '16px';
+  viewIncoming.style.transition = 'none';
+  viewIncoming.style.opacity = '0';
+  viewIncoming.style.transform = 'translate3d(0,' + dy + ',0)';
 
-  sheetIncoming.style.transition = 'none';
-  sheetIncoming.style.opacity = '0';
-  sheetIncoming.style.transform = isVertical ? 'translate3d(0,' + offset + ',0)' : 'translate3d(' + offset + ',0,0)';
+  void viewIncoming.offsetWidth;
 
-  void sheetIncoming.offsetWidth;
+  viewCurrent.style.opacity = '0';
+  viewCurrent.style.transform = 'translate3d(0,' + (direction === 'down' ? '10px' : '-10px') + ',0)';
 
-  sheetCurrent.style.opacity = '0';
-  sheetCurrent.style.transform = isVertical
-    ? 'translate3d(0,' + (direction === 'up' ? '-12px' : '12px') + ',0)'
-    : 'translate3d(' + (direction === 'backward' ? '14px' : '-14px') + ',0,0)';
-
-  sheetIncoming.style.transition = '';
-  sheetIncoming.style.opacity = '1';
-  sheetIncoming.style.transform = 'translate3d(0,0,0)';
+  viewIncoming.style.transition = '';
+  viewIncoming.style.opacity = '1';
+  viewIncoming.style.transform = 'translate3d(0,0,0)';
 
   turnTimer = setTimeout(function(){
-    var prev = sheetCurrent;
-    sheetCurrent = sheetIncoming;
-    sheetIncoming = prev;
+    var prev = viewCurrent;
+    viewCurrent = viewIncoming;
+    viewIncoming = prev;
 
-    sheetCurrent.setAttribute('aria-live', 'polite');
-    sheetIncoming.classList.add('is-hidden');
-    sheetIncoming.setAttribute('aria-hidden', 'true');
-    sheetIncoming.removeAttribute('aria-live');
-    sheetIncoming.innerHTML = '';
-    sheetIncoming.style.opacity = '';
-    sheetIncoming.style.transform = '';
+    viewCurrent.setAttribute('aria-live', 'polite');
+    viewIncoming.classList.add('is-hidden');
+    viewIncoming.setAttribute('aria-hidden', 'true');
+    viewIncoming.removeAttribute('aria-live');
+    viewIncoming.innerHTML = '';
+    viewIncoming.style.opacity = '';
+    viewIncoming.style.transform = '';
 
     currentView = targetView;
     isTurning = false;
     onViewEntered(currentView);
-  }, 430);
+  }, 410);
 }
 
-function getNextView(view){
-  if(view.type === 'cover') return { type: 'slide', index: 0 };
-  if(view.type === 'slide' && view.index < SLIDE_COUNT - 1) return { type: 'slide', index: view.index + 1 };
-  return null;
-}
-
-function getPrevView(view){
-  if(view.type === 'slide'){
-    if(view.index > 0) return { type: 'slide', index: view.index - 1 };
-    return { type: 'cover' };
-  }
-  return null;
-}
-
-themeBtn.addEventListener('click', function(e){
-  e.stopPropagation();
+function toggleTheme(){
   var isDark = document.documentElement.classList.toggle('dark-theme');
-  themeBtn.textContent = isDark ? 'Light' : 'Dark';
-  syncChrome(currentView);
-});
+  syncThemeColor(currentView);
+  var btn = viewCurrent.querySelector('[data-action="theme"]');
+  if(btn) btn.textContent = isDark ? 'Light' : 'Dark';
+}
 
-navBtn.addEventListener('click', function(e){
-  e.stopPropagation();
-  if(currentView.type === 'cover'){
-    transitionTo({ type: 'slide', index: 0 }, 'forward');
-  } else if(currentView.type === 'chapter'){
-    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-  } else if(currentView.type === 'slide'){
-    if(currentView.index === CHAPTER_LIST_SLIDE_INDEX){
-      transitionTo({ type: 'cover' }, 'backward');
-    } else {
-      transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
-    }
-  }
-});
-
-function handleTap(target, clientX){
+function handleTap(target){
   if(isTurning || pinchState || !target) return;
   var el = target.nodeType === 1 ? target : target.parentElement;
-  if(!el || el.closest('a[href]') || el.closest('#whisperBar')) return;
+  if(!el || el.closest('a[href]')) return;
 
-  if(el.closest('#returnCoverBtn')){
-    transitionTo({ type: 'cover' }, 'backward');
-    return;
-  }
-
-  if(el.closest('#backToIndexBtn')){
-    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-    return;
-  }
-
-  var dotEl = el.closest('[data-dot]');
-  if(dotEl && currentView.type === 'slide'){
-    var targetIdx = parseInt(dotEl.getAttribute('data-dot'), 10);
-    if(!isNaN(targetIdx) && targetIdx !== currentView.index){
-      transitionTo({ type: 'slide', index: targetIdx }, targetIdx > currentView.index ? 'forward' : 'backward');
-    }
+  var actionBtn = el.closest('[data-action]');
+  if(actionBtn){
+    var act = actionBtn.getAttribute('data-action');
+    if(act === 'theme') toggleTheme();
+    else if(act === 'cover') goTo({ type: 'cover' }, 'down');
+    else if(act === 'index') goTo({ type: 'index' }, 'down');
     return;
   }
 
   if(currentView.type === 'cover'){
-    transitionTo({ type: 'slide', index: 0 }, 'forward');
+    goTo({ type: 'index' }, 'up');
     return;
   }
 
-  if(currentView.type === 'chapter'){
-    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-    return;
-  }
-
-  if(currentView.type === 'slide' && currentView.index === CHAPTER_LIST_SLIDE_INDEX){
-    var li = el.closest('.index-list li');
-    if(li){
-      var cIdx = parseInt(li.getAttribute('data-chapter-index'), 10) || 0;
-      transitionTo({ type: 'chapter', era: activeEra, index: cIdx }, 'up');
+  if(currentView.type === 'index'){
+    var folioItem = el.closest('[data-folio]');
+    if(folioItem){
+      goTo({ type: 'folio', id: folioItem.getAttribute('data-folio') }, 'up');
       return;
     }
+    var chapterItem = el.closest('[data-chapter-index]');
+    if(chapterItem){
+      var idx = parseInt(chapterItem.getAttribute('data-chapter-index'), 10) || 0;
+      goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
+      return;
+    }
+    return;
   }
 
-  if(currentView.type === 'slide' && typeof clientX === 'number'){
-    if(clientX < window.innerWidth * 0.45){
-      var prevV = getPrevView(currentView);
-      if(prevV) transitionTo(prevV, 'backward');
-    } else {
-      var nextV = getNextView(currentView);
-      if(nextV) transitionTo(nextV, 'forward');
-    }
+  if(currentView.type === 'chapter' || currentView.type === 'folio'){
+    goTo({ type: 'index' }, 'down');
   }
 }
 
-/* Pointer & Touch Swipe + Scroll */
+/* Touch & Pointer Gestures (Scroll + Swipe) */
 var gesture = null;
 
 document.addEventListener('pointerdown', function(e){
   if(isTurning || pinchState) return;
   if(e.pointerType === 'mouse' && e.button !== 0) return;
-  if(e.target.closest('#whisperBar')) return;
   gesture = {
     x: e.clientX,
     y: e.clientY,
@@ -1290,7 +884,7 @@ document.addEventListener('pointermove', function(e){
   }
 
   if(gesture.lock === 'y'){
-    var scroller = sheetCurrent.querySelector('.stream-scroll');
+    var scroller = viewCurrent.querySelector('.scroll-field');
     if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
       scroller.scrollTop -= stepY;
       gesture.scrolled = true;
@@ -1311,28 +905,27 @@ document.addEventListener('pointerup', function(e){
   var dy = e.clientY - g.y;
 
   if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
-    handleTap(g.target, e.clientX);
+    handleTap(g.target);
     return;
   }
 
   if(g.lock === 'x' && Math.abs(dx) > 42){
-    if(currentView.type === 'chapter'){
-      transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, dx < 0 ? 'forward' : 'backward');
-    } else if(currentView.type === 'cover'){
-      transitionTo({ type: 'slide', index: 0 }, dx < 0 ? 'forward' : 'backward');
-    } else if(currentView.type === 'slide'){
-      var targetV = dx < 0 ? getNextView(currentView) : getPrevView(currentView);
-      if(targetV) transitionTo(targetV, dx < 0 ? 'forward' : 'backward');
+    if(currentView.type === 'cover'){
+      goTo({ type: 'index' }, 'up');
+    } else if(currentView.type === 'chapter' || currentView.type === 'folio'){
+      goTo({ type: 'index' }, 'down');
+    } else if(currentView.type === 'index' && dx > 42){
+      goTo({ type: 'cover' }, 'down');
     }
   }
 }, { passive: true });
 
 document.addEventListener('click', function(e){
   if(Date.now() - lastTouchTime < 650 || pinchState) return;
-  handleTap(e.target, e.clientX);
+  handleTap(e.target);
 });
 
-/* Pinch-to-Zoom for Chapters */
+/* Two-finger pinch-to-zoom on open chapters */
 document.addEventListener('touchstart', function(e){
   if(currentView.type === 'chapter' && e.touches.length === 2){
     gesture = null;
@@ -1347,7 +940,7 @@ document.addEventListener('touchmove', function(e){
   if(pinchState && currentView.type === 'chapter' && e.touches.length === 2){
     e.preventDefault();
     var d = getTouchDistance(e.touches[0], e.touches[1]);
-    applyChapterZoom(pinchState.scale * (d / pinchState.dist), sheetCurrent);
+    applyChapterZoom(pinchState.scale * (d / pinchState.dist), viewCurrent);
   }
 }, { passive: false });
 
@@ -1360,10 +953,10 @@ document.addEventListener('wheel', function(e){
   if(isTurning) return;
   if(currentView.type === 'chapter' && (e.ctrlKey || e.metaKey)){
     e.preventDefault();
-    applyChapterZoom(chapterZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), sheetCurrent);
+    applyChapterZoom(chapterZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), viewCurrent);
     return;
   }
-  var scroller = sheetCurrent.querySelector('.stream-scroll');
+  var scroller = viewCurrent.querySelector('.scroll-field');
   if(scroller && scroller.scrollHeight > scroller.clientHeight + 2){
     scroller.scrollTop += e.deltaY;
   }
@@ -1371,7 +964,7 @@ document.addEventListener('wheel', function(e){
 
 document.addEventListener('keydown', function(e){
   if(isTurning) return;
-  var scroller = sheetCurrent.querySelector('.stream-scroll');
+  var scroller = viewCurrent.querySelector('.scroll-field');
 
   if((e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) && scroller && scroller.scrollHeight > scroller.clientHeight + 2){
     e.preventDefault();
@@ -1384,28 +977,22 @@ document.addEventListener('keydown', function(e){
     return;
   }
 
-  if(currentView.type === 'chapter' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Escape')){
-    transitionTo({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
+  if(currentView.type === 'cover' && (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowUp')){
+    goTo({ type: 'index' }, 'up');
     return;
   }
 
-  if(currentView.type === 'cover' && (e.key === 'ArrowRight' || e.key === 'Enter')){
-    transitionTo({ type: 'slide', index: 0 }, 'forward');
+  if((currentView.type === 'chapter' || currentView.type === 'folio') && (e.key === 'Escape' || e.key === 'ArrowLeft')){
+    goTo({ type: 'index' }, 'down');
     return;
   }
 
-  if(currentView.type === 'slide'){
-    if(e.key === 'ArrowRight'){
-      var nextV = getNextView(currentView);
-      if(nextV) transitionTo(nextV, 'forward');
-    } else if(e.key === 'ArrowLeft'){
-      var prevV = getPrevView(currentView);
-      if(prevV) transitionTo(prevV, 'backward');
-    }
+  if(currentView.type === 'index' && (e.key === 'Escape' || e.key === 'ArrowLeft')){
+    goTo({ type: 'cover' }, 'down');
   }
 });
 
-syncChrome(currentView);
+syncThemeColor(currentView);
 </script>
 </body>
 </html>
