@@ -167,7 +167,7 @@ a {
 }
 
 /* ==========================================================================
-   2. MIDDLE PROSE BAND — BLANK SPACE ABOVE, BELOW, AND ON SIDES
+   2. MIDDLE PROSE BAND & IMMOVABLE LOWER EDGE
    ========================================================================== */
 .slip {
   flex: 1;
@@ -178,10 +178,19 @@ a {
   padding:
     calc(env(safe-area-inset-top, 0px) + 24px)
     clamp(36px, 11vw, 56px)
-    calc(env(safe-area-inset-bottom, 0px) + 24px);
+    calc(env(safe-area-inset-bottom, 0px) + 22px);
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.slip.has-immovable-edge {
+  justify-content: space-between;
+}
+
+.slip-spacer-top {
+  flex: 1 1 auto;
+  min-height: 12px;
 }
 
 .prose-band-middle {
@@ -251,12 +260,6 @@ a {
   color: var(--ink);
 }
 
-.slip-group-gap {
-  margin-top: 22px !important;
-  padding-top: 22px !important;
-  border-top: 1px solid var(--rule);
-}
-
 .signet {
   width: 4.5px;
   height: 4.5px;
@@ -272,72 +275,117 @@ a {
 }
 
 /* ==========================================================================
-   LAMP-SHADE PILL — INDEX & COLOPHON EDGE
+   IMMOVABLE LOWER EDGE — COLOPHON & SLIDABLE SUN/MOON PILL
    ========================================================================== */
-.edge-pill-row {
-  margin-top: 20px;
+.immovable-edge {
+  flex: 0 0 auto;
+  width: min(100%, var(--prose-measure));
+  margin-inline: auto;
+  padding-top: 12px;
   display: flex;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
 }
 
-.lampshade-pill {
-  appearance: none;
-  -webkit-appearance: none;
+.edge-colophon-link {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.edge-colophon-link:hover,
+.edge-colophon-link:focus-visible {
+  color: var(--ink);
+  outline: none;
+}
+
+.celestial-slider {
+  --slide-t: 0;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 11px 5px 8px;
+  justify-content: space-between;
+  width: 64px;
+  height: 24px;
+  padding: 0 7px;
   border-radius: 999px;
   border: 1px solid var(--rule);
   background: transparent;
   color: var(--ink-faint);
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
   cursor: pointer;
-  user-select: none;
-  opacity: 0.78;
+  touch-action: none;
+  opacity: 0.85;
   transition:
     opacity 0.25s ease,
-    color 0.35s var(--ease),
     border-color 0.35s var(--ease),
-    background-color 0.35s var(--ease);
+    color 0.35s var(--ease);
 }
 
-.lampshade-pill:hover,
-.lampshade-pill:focus-visible {
+html.is-night .celestial-slider {
+  --slide-t: 1;
+}
+
+.celestial-slider:hover,
+.celestial-slider:focus-visible {
   opacity: 1;
-  color: var(--ink);
   border-color: var(--accent);
   outline: none;
 }
 
-.lampshade-pill__shade {
+.celestial-sign {
   position: relative;
-  width: 20px;
+  z-index: 1;
+  width: 11px;
   height: 11px;
-  border-radius: 999px;
-  border: 1px solid var(--ink-faint);
-  transition: border-color 0.35s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.35s var(--ease), opacity 0.35s var(--ease);
 }
 
-.lampshade-pill__glow {
+.celestial-sign--sun {
+  color: var(--ink);
+  opacity: calc(1 - var(--slide-t) * 0.55);
+}
+
+.celestial-sign--moon {
+  color: var(--ink-faint);
+  opacity: calc(0.45 + var(--slide-t) * 0.55);
+}
+
+html.is-night .celestial-sign--sun {
+  color: var(--ink-faint);
+}
+
+html.is-night .celestial-sign--moon {
+  color: var(--ink);
+}
+
+.celestial-knob {
   position: absolute;
-  top: 1.5px;
-  left: 1.5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink-soft);
-  transform: translateX(0);
-  transition: transform 0.38s var(--ease), background-color 0.35s var(--ease);
+  z-index: 2;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  transform: translateX(calc(var(--slide-t) * 40px));
+  transition:
+    transform 0.32s var(--ease),
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
 }
 
-html.is-night .lampshade-pill__glow {
-  transform: translateX(9px);
-  background: var(--accent);
+.celestial-slider.is-dragging .celestial-knob {
+  transition: none;
 }
 
 /* ==========================================================================
@@ -454,6 +502,7 @@ var MAX_PAGE_ZOOM = 2.2;
 var pinchState = null;
 
 var isNightMode = false;
+var sliderDrag = null;
 
 var activeEra = 'elisabeta';
 var THIRTY_SECONDS_MS = 30 * 1000;
@@ -529,33 +578,59 @@ function syncThemeColor(view){
   }
 }
 
-function renderLampShadePillHtml(){
+function renderImmovableEdgeHtml(includeColophon){
+  var sunSvg = (
+    '<svg class="celestial-sign celestial-sign--sun" viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">' +
+      '<circle cx="7" cy="7" r="2.5"></circle>' +
+      '<line x1="7" y1="1.2" x2="7" y2="2.6"></line>' +
+      '<line x1="7" y1="11.4" x2="7" y2="12.8"></line>' +
+      '<line x1="1.2" y1="7" x2="2.6" y2="7"></line>' +
+      '<line x1="11.4" y1="7" x2="12.8" y2="7"></line>' +
+      '<line x1="2.9" y1="2.9" x2="3.9" y2="3.9"></line>' +
+      '<line x1="10.1" y1="10.1" x2="11.1" y2="11.1"></line>' +
+      '<line x1="11.1" y1="2.9" x2="10.1" y2="3.9"></line>' +
+      '<line x1="3.9" y1="10.1" x2="2.9" y2="11.1"></line>' +
+    '</svg>'
+  );
+
+  var moonSvg = (
+    '<svg class="celestial-sign celestial-sign--moon" viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M11.2 8.8A4.6 4.6 0 0 1 5.2 2.8a4.6 4.6 0 1 0 6 6Z"></path>' +
+    '</svg>'
+  );
+
   return (
-    '<div class="edge-pill-row">' +
-      '<button type="button" class="lampshade-pill" data-lampshade-pill aria-label="Switch between day and night mode" aria-pressed="' + (isNightMode ? 'true' : 'false') + '">' +
-        '<span class="lampshade-pill__shade" aria-hidden="true">' +
-          '<span class="lampshade-pill__glow"></span>' +
-        '</span>' +
-        '<span class="lampshade-pill__label">' + (isNightMode ? 'Night' : 'Day') + '</span>' +
+    '<div class="immovable-edge">' +
+      (includeColophon
+        ? '<span class="edge-colophon-link" role="button" tabindex="0" data-folio="colophon">Colophon · File 34-B</span>'
+        : '<span></span>') +
+      '<button type="button" class="celestial-slider" data-celestial-slider aria-label="Slide or click to switch between day and night mode" aria-pressed="' + (isNightMode ? 'true' : 'false') + '">' +
+        sunSvg +
+        '<span class="celestial-knob" aria-hidden="true"></span>' +
+        moonSvg +
       '</button>' +
     '</div>'
   );
 }
 
-function syncLampShadePills(){
+function setSliderProgress(el, t){
+  var clamped = Math.max(0, Math.min(1, t));
+  el.style.setProperty('--slide-t', clamped.toFixed(3));
+}
+
+function syncNightState(){
   document.documentElement.classList.toggle('is-night', isNightMode);
-  var pills = document.querySelectorAll('[data-lampshade-pill]');
-  for(var i = 0; i < pills.length; i++){
-    pills[i].setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
-    var label = pills[i].querySelector('.lampshade-pill__label');
-    if(label) label.textContent = isNightMode ? 'Night' : 'Day';
+  var sliders = document.querySelectorAll('[data-celestial-slider]');
+  for(var i = 0; i < sliders.length; i++){
+    sliders[i].setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
+    sliders[i].style.removeProperty('--slide-t');
   }
   syncThemeColor(currentView);
 }
 
-function toggleNightMode(){
-  isNightMode = !isNightMode;
-  syncLampShadePills();
+function setNightMode(nextNight){
+  isNightMode = Boolean(nextNight);
+  syncNightState();
 }
 
 function esc(s){
@@ -670,16 +745,17 @@ function renderViewHtml(view){
     }).join('');
 
     return (
-      '<div class="slip">' +
+      '<div class="slip has-immovable-edge">' +
+        '<div class="slip-spacer-top" aria-hidden="true"></div>' +
         '<div class="prose-band-middle">' +
           '<ul class="slip-list">' +
             '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Editorial Record</span></li>' +
             '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
             chapterRows +
-            '<li class="is-front-matter slip-group-gap" data-folio="colophon"><span>Colophon · File 34-B</span></li>' +
           '</ul>' +
-          renderLampShadePillHtml() +
         '</div>' +
+        '<div class="slip-spacer-top" aria-hidden="true"></div>' +
+        renderImmovableEdgeHtml(true) +
       '</div>'
     );
   }
@@ -730,11 +806,13 @@ function renderViewHtml(view){
       }).join('');
 
       return (
-        '<div class="slip">' +
+        '<div class="slip has-immovable-edge">' +
+          '<div class="slip-spacer-top" aria-hidden="true"></div>' +
           '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose">' + lead + secs + '</div>' +
-            renderLampShadePillHtml() +
           '</div>' +
+          '<div class="slip-spacer-top" aria-hidden="true"></div>' +
+          renderImmovableEdgeHtml(false) +
         '</div>'
       );
     }
@@ -766,7 +844,7 @@ function onViewEntered(view){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
   pinchState = null;
-  syncLampShadePills();
+  syncNightState();
 
   var scroller = viewCurrent.querySelector('.prose-band-middle');
   if(scroller) scroller.scrollTop = 0;
@@ -834,9 +912,8 @@ function handleTap(target){
   var el = target.nodeType === 1 ? target : target.parentElement;
   if(!el || el.closest('a[href]')) return;
 
-  var pill = el.closest('[data-lampshade-pill]');
-  if(pill){
-    toggleNightMode();
+  if(el.closest('[data-celestial-slider]')){
+    setNightMode(!isNightMode);
     return;
   }
 
@@ -861,17 +938,32 @@ function handleTap(target){
   }
 
   if(currentView.type === 'chapter' || currentView.type === 'folio'){
-    if(!el.closest('.prose-band-middle')){
+    if(!el.closest('.prose-band-middle, .immovable-edge')){
       goTo({ type: 'index' }, 'down');
     }
   }
 }
 
-/* Touch & Pointer Gestures (Scroll + Swipe) */
-var gesture = null;
-
+/* Slidable Sun/Moon Pill Drag + Click */
 document.addEventListener('pointerdown', function(e){
   if(isTurning || pinchState) return;
+  var sliderEl = e.target && e.target.nodeType === 1
+    ? e.target.closest('[data-celestial-slider]')
+    : (e.target && e.target.parentElement ? e.target.parentElement.closest('[data-celestial-slider]') : null);
+  if(sliderEl){
+    var rect = sliderEl.getBoundingClientRect();
+    var travel = Math.max(1, rect.width - 24);
+    sliderDrag = {
+      el: sliderEl,
+      startX: e.clientX,
+      travel: travel,
+      t: isNightMode ? 1 : 0,
+      moved: false
+    };
+    sliderEl.classList.add('is-dragging');
+    return;
+  }
+
   if(e.pointerType === 'mouse' && e.button !== 0) return;
   gesture = {
     x: e.clientX,
@@ -883,7 +975,22 @@ document.addEventListener('pointerdown', function(e){
   };
 }, { passive: true });
 
+/* Touch & Pointer Gestures (Scroll + Swipe + Celestial Slide) */
+var gesture = null;
+
 document.addEventListener('pointermove', function(e){
+  if(sliderDrag){
+    var dxSlide = e.clientX - sliderDrag.startX;
+    if(Math.abs(dxSlide) > 4){
+      sliderDrag.moved = true;
+    }
+    var base = isNightMode ? 1 : 0;
+    var nextT = Math.max(0, Math.min(1, base + dxSlide / sliderDrag.travel));
+    sliderDrag.t = nextT;
+    setSliderProgress(sliderDrag.el, nextT);
+    return;
+  }
+
   if(!gesture || isTurning || pinchState) return;
   var dx = e.clientX - gesture.x;
   var dy = e.clientY - gesture.y;
@@ -904,11 +1011,24 @@ document.addEventListener('pointermove', function(e){
 }, { passive: true });
 
 document.addEventListener('pointerup', function(e){
+  var isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+  if(isTouch) lastTouchTime = Date.now();
+
+  if(sliderDrag){
+    var sd = sliderDrag;
+    sliderDrag = null;
+    sd.el.classList.remove('is-dragging');
+    if(sd.moved){
+      setNightMode(sd.t >= 0.5);
+    } else {
+      setNightMode(!isNightMode);
+    }
+    return;
+  }
+
   if(!gesture) return;
   var g = gesture;
   gesture = null;
-  var isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
-  if(isTouch) lastTouchTime = Date.now();
 
   if(g.scrolled) return;
 
@@ -1003,7 +1123,7 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-syncLampShadePills();
+syncNightState();
 </script>
 </body>
 </html>
