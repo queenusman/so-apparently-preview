@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C7B8A8">
+<meta name="theme-color" content="#EAE4D9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="So Apparently...">
@@ -18,7 +18,7 @@
 <style>
 :root {
   --bg: #F6F4EF;
-  --bg-cover: #C7B8A8;
+  --bg-cover: #EAE4D9;
   --ink: #181715;
   --ink-soft: #645F58;
   --ink-faint: #9E978D;
@@ -27,7 +27,7 @@
   --selection: rgba(163, 146, 123, 0.24);
 
   --bg-night: #141210;
-  --bg-cover-night: #110F0D;
+  --bg-cover-night: #181613;
   --ink-night: #ECE7DF;
   --ink-soft-night: #A69F95;
   --ink-faint-night: #6E685F;
@@ -504,6 +504,7 @@ var pinchState = null;
 
 var isNightMode = false;
 var sliderDrag = null;
+var sampledCoverColor = null;
 
 var activeEra = 'elisabeta';
 var THIRTY_SECONDS_MS = 30 * 1000;
@@ -566,16 +567,69 @@ var ERA_CHAPTERS = {
 
 var currentView = { type: 'cover' };
 
+function applyCoverGroundColor(){
+  var fallbackDay = '#EAE4D9';
+  var fallbackNight = '#181613';
+  var chosen = sampledCoverColor || (isNightMode ? fallbackNight : fallbackDay);
+  document.documentElement.style.setProperty('--bg-cover', chosen);
+}
+
+function sampleCoverImageEdge(){
+  var probe = new Image();
+  probe.crossOrigin = 'anonymous';
+  probe.onload = function(){
+    try {
+      var w = probe.naturalWidth || probe.width;
+      var h = probe.naturalHeight || probe.height;
+      if(!w || !h) return;
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      if(!ctx) return;
+      ctx.drawImage(probe, 0, 0);
+
+      var insetX = Math.max(1, Math.min(w - 1, Math.round(w * 0.02)));
+      var insetY = Math.max(1, Math.min(h - 1, Math.round(h * 0.02)));
+      var samples = [
+        ctx.getImageData(insetX, insetY, 1, 1).data,
+        ctx.getImageData(w - 1 - insetX, insetY, 1, 1).data,
+        ctx.getImageData(insetX, h - 1 - insetY, 1, 1).data,
+        ctx.getImageData(w - 1 - insetX, h - 1 - insetY, 1, 1).data
+      ];
+
+      var r = 0, g = 0, b = 0, count = 0;
+      for(var i = 0; i < samples.length; i++){
+        var px = samples[i];
+        if(px[3] > 20){
+          r += px[0];
+          g += px[1];
+          b += px[2];
+          count++;
+        }
+      }
+      if(count > 0){
+        sampledCoverColor = 'rgb(' + Math.round(r / count) + ', ' + Math.round(g / count) + ', ' + Math.round(b / count) + ')';
+        applyCoverGroundColor();
+        syncThemeColor(currentView);
+      }
+    } catch(e){
+      applyCoverGroundColor();
+    }
+  };
+  probe.src = 'Apparently (1).png';
+}
+
 function isZoomableView(view){
   return view && (view.type === 'chapter' || view.type === 'folio');
 }
 
 function syncThemeColor(view){
   if(!themeColorMeta) return;
-  if(isNightMode){
-    themeColorMeta.setAttribute('content', view.type === 'cover' ? '#110F0D' : '#141210');
+  if(view.type === 'cover'){
+    themeColorMeta.setAttribute('content', sampledCoverColor || (isNightMode ? '#181613' : '#EAE4D9'));
   } else {
-    themeColorMeta.setAttribute('content', view.type === 'cover' ? '#C7B8A8' : '#F6F4EF');
+    themeColorMeta.setAttribute('content', isNightMode ? '#141210' : '#F6F4EF');
   }
 }
 
@@ -621,6 +675,7 @@ function setSliderProgress(el, t){
 
 function syncNightState(){
   document.documentElement.classList.toggle('is-night', isNightMode);
+  applyCoverGroundColor();
   var sliders = document.querySelectorAll('[data-celestial-slider]');
   for(var i = 0; i < sliders.length; i++){
     sliders[i].setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
@@ -1124,6 +1179,7 @@ document.addEventListener('keydown', function(e){
   }
 });
 
+sampleCoverImageEdge();
 syncNightState();
 </script>
 </body>
