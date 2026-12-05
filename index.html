@@ -14,7 +14,7 @@
 <title>So Apparently... — Queen Usman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #F6F4EF;
@@ -400,8 +400,29 @@ html.is-night .celestial-sign--moon {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE
+   3. READING & FRONT-MATTER PROSE + NORWYN ARCHIVE STAMP
    ========================================================================== */
+.norwyn-stamp {
+  width: 7.4em;
+  height: 7.4em;
+  border-radius: 50%;
+  border: 1.5px solid #8C586C;
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+  color: #8C586C;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.55;
+  box-shadow: 0 0 0 3px rgba(154, 102, 122, 0.12);
+  user-select: none;
+  margin-top: 28px;
+}
+
 .prose {
   --page-zoom: 1;
   width: 100%;
@@ -880,6 +901,7 @@ function renderViewHtml(view){
           '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose is-editorial">' +
               provParas +
+              '<div class="norwyn-stamp">EX LIBRIS<br>NORWYN<br>ARCHIVE</div>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -980,7 +1002,6 @@ function goTo(targetView, direction){
 
   viewIncoming.innerHTML = renderViewHtml(targetView);
   viewIncoming.classList.toggle('is-cover', targetView.type === 'cover');
-  viewIncoming.classList.toggle('is-index', targetView.type === 'index');
   viewIncoming.classList.remove('is-hidden');
   viewIncoming.removeAttribute('aria-hidden');
 
@@ -1048,9 +1069,30 @@ function handleTap(target){
   }
 
   if(currentView.type === 'chapter' || currentView.type === 'folio'){
-    if(!el.closest('.prose-band-middle, .immovable-edge')){
+    if(!el.closest('.immovable-edge')){
       goTo({ type: 'index' }, 'down');
     }
+  }
+}
+
+function handleHorizontalSwipe(dx){
+  if(isTurning || pinchState) return;
+  if(Math.abs(dx) <= 42) return;
+
+  if(currentView.type === 'cover'){
+    goTo({ type: 'index' }, dx < 0 ? 'up' : 'down');
+    return;
+  }
+
+  if(currentView.type === 'index'){
+    if(dx > 42){
+      goTo({ type: 'cover' }, 'down');
+    }
+    return;
+  }
+
+  if(currentView.type === 'chapter' || currentView.type === 'folio'){
+    goTo({ type: 'index' }, 'down');
   }
 }
 
@@ -1140,24 +1182,18 @@ document.addEventListener('pointerup', function(e){
   var g = gesture;
   gesture = null;
 
-  if(g.scrolled) return;
-
   var dx = e.clientX - g.x;
   var dy = e.clientY - g.y;
 
-  if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
-    handleTap(g.target);
+  if(g.lock === 'x' && Math.abs(dx) > 42){
+    handleHorizontalSwipe(dx);
     return;
   }
 
-  if(g.lock === 'x' && Math.abs(dx) > 42){
-    if(currentView.type === 'cover'){
-      goTo({ type: 'index' }, 'up');
-    } else if(currentView.type === 'chapter' || currentView.type === 'folio'){
-      goTo({ type: 'index' }, 'down');
-    } else if(currentView.type === 'index' && dx > 42){
-      goTo({ type: 'cover' }, 'down');
-    }
+  if(g.scrolled) return;
+
+  if(Math.abs(dx) < 12 && Math.abs(dy) < 12){
+    handleTap(g.target);
   }
 }, { passive: true });
 
