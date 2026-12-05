@@ -273,6 +273,20 @@ a {
   color: var(--ink);
 }
 
+.entry-row-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.entry-row-date {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
 .signet {
   width: 4.5px;
   height: 4.5px;
@@ -804,6 +818,39 @@ hr.scene-break::before {
   var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
   var memoryReadFallback = [];
 
+  var ENTRY_DATES = [
+    '12 January',
+    '16 January',
+    '29 January',
+    '3 February',
+    '21 February',
+    '22 February',
+    '8 March',
+    '19 March',
+    '2 April',
+    '4 April',
+    '17 April',
+    '6 May',
+    '27 May',
+    '28 May',
+    '11 June',
+    '30 June',
+    '14 July',
+    '15 July',
+    '9 August',
+    '26 August',
+    '3 September',
+    '24 September',
+    '25 September',
+    '13 October',
+    '31 October',
+    '7 November',
+    '8 November',
+    '19 November',
+    '6 December',
+    '18 December'
+  ];
+
   var CUSTODY_PARAGRAPHS = [
     'Elisabeta Ecaterina, sometime Princess of Norwyn, is deceased. She held no office and drew no allowance at her death.',
     'Under the authority of the Royal Secretariat, her papers, including the narrative <em>So Apparently...</em> and the unsent letter found with it, are placed in the custody of the Royal Archives for permanent preservation.'
@@ -818,7 +865,8 @@ hr.scene-break::before {
     'Volume I is a notebook of the ordinary kind, written in two hands. The first three leaves carry a single sentence copied repeatedly, the ink spread where the nib returned to it. The later entries are in a rounder hand.',
     'Volume II is a schoolmistress\'s copybook. Its front leaves hold lesson notes. At the back is a ruled column of small gifts received, in bread, plums and kindling, kept for many years. Letters were found laid between its pages.',
     'Volume III is a ledger of the Inspectorate\'s pattern, bound in black cloth, in which extracts from a survey of standing time in the high-forest yards have been copied in pencil, with a column headed WEEKS. Six numbered leaves, 61 to 66, are wanting, and the stubs show that they were cut away with a blade. A marginal note in the copyist\'s hand records the same gap in her source. The leaves have not been found, and the original survey was not among the papers recovered.',
-    'Volume IV contains the complete surviving text of a continuous account of her life, titled in her hand So Apparently... and divided into thirty entries. Narrated in her own voice, it is the longest item in the collection and the only one composed as a connected account of events. It constitutes the principal text of this record, while the other volumes are best understood as its supporting papers. Where it describes events beyond her direct observation, it appears to draw upon the correspondence and household records described below.',
+    '<strong>Volume IV</strong> contains the complete surviving text of a continuous account of her life, titled in her hand <em>So Apparently...</em> and divided into thirty entries. Elisabeta did not specify the calendar years in which the events took place. However, surviving historical records suggest that the events recounted in this volume occurred during the twenty-eighth year of Queen Ecaterina\'s reign. The dates appearing at the beginning of each entry have been retained as found, without the addition of calendar years.',
+    'Narrated in her own voice, it is the longest item in the collection and the only one composed as a connected account of events. It constitutes the principal text of this record, while the other volumes are best understood as its supporting papers. Where it describes events beyond her direct observation, it appears to draw upon the correspondence and household records described below.',
     'The unsent letter is of several leaves in the rounded hand, folded and refolded until the creases have worn through in places. It is unaddressed and unsigned. It was never sent, and the record does not say for whom it was written. It was found at the back of Volume IV, beneath the last leaf.',
     'The correspondence is in several hands. It includes letters in pencil from a joiner at the river siding and from a forewoman of the Whitlow workroom. It also includes letters on plain, unsealed paper from a member of the royal household, which arrive twice a year over a long period and are initialled throughout. In the later correspondence Elisabeta signs herself Beth.',
     'By authority of the Crown, the surviving documents were transferred to the Royal Archives for examination and preservation. They were ordered and deposited there, and where the records permitted, the letters were transcribed and arranged in chronological order. Undated items have been placed by internal evidence, and each placement is marked.',
@@ -876,6 +924,29 @@ hr.scene-break::before {
   };
 
   var currentView = { type: 'cover' };
+
+  function getEntryIndexItems(){
+    var eraChapters = ERA_CHAPTERS[activeEra] || [];
+    if(eraChapters.length > 0){
+      return eraChapters.map(function(ch, idx){
+        var fallbackDate = ENTRY_DATES[idx] || '';
+        return {
+          index: idx,
+          id: activeEra + ':' + (ch && ch.number ? ch.number : ('entry-' + (idx + 1))),
+          entryName: 'Entry ' + (idx + 1),
+          dateLabel: (ch && ch.date) ? ch.date : fallbackDate
+        };
+      });
+    }
+    return ENTRY_DATES.map(function(dateStr, idx){
+      return {
+        index: idx,
+        id: activeEra + ':entry-' + (idx + 1),
+        entryName: 'Entry ' + (idx + 1),
+        dateLabel: dateStr
+      };
+    });
+  }
 
   function isZoomableView(view){
     return view && (view.type === 'chapter' || view.type === 'folio');
@@ -1045,14 +1116,15 @@ hr.scene-break::before {
     }
 
     if(view.type === 'index'){
-      var eraChapters = ERA_CHAPTERS[activeEra] || [];
-      var chapterRows = eraChapters.map(function(ch, idx){
-        var chapterId = activeEra + ':' + ch.number;
-        var isRead = isChapterRead(chapterId);
-        var label = ch.title && ch.title !== 'Untitled' ? (ch.number + ': ' + ch.title) : ch.number;
+      var entryItems = getEntryIndexItems();
+      var entryRows = entryItems.map(function(entry){
+        var isRead = isChapterRead(entry.id);
         return (
-          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + idx + '">' +
-            '<span>' + esc(label) + '</span>' +
+          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + entry.index + '">' +
+            '<span class="entry-row-label">' +
+              '<span>' + esc(entry.entryName) + '</span>' +
+              '<span class="entry-row-date">' + esc(entry.dateLabel) + '</span>' +
+            '</span>' +
             '<span class="signet" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
           '</li>'
         );
@@ -1066,7 +1138,7 @@ hr.scene-break::before {
               '<li class="is-front-matter" data-folio="custody"><span>Notice of Custody</span></li>' +
               '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Editorial Record</span></li>' +
               '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
-              chapterRows +
+              entryRows +
             '</ul>' +
           '</div>' +
           '<div class="slip-spacer-top" aria-hidden="true"></div>' +
@@ -1215,8 +1287,10 @@ hr.scene-break::before {
     if(view.type === 'chapter'){
       var era = view.era || activeEra;
       var list = ERA_CHAPTERS[era] || [];
-      var ch = list[Math.max(0, Math.min(list.length - 1, view.index || 0))];
-      if(ch) startThirtySecondReadTimer(era + ':' + ch.number);
+      var idx = Math.max(0, Math.min(list.length - 1, view.index || 0));
+      var ch = list[idx];
+      var readId = ch && ch.number ? (era + ':' + ch.number) : (era + ':entry-' + (idx + 1));
+      startThirtySecondReadTimer(readId);
     }
   }
 
