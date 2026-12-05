@@ -101,24 +101,17 @@ a {
   display: flex;
   flex-direction: column;
   background: var(--bg);
+  color: var(--ink);
   will-change: opacity, transform;
   transition:
     opacity 0.36s var(--ease),
     transform 0.42s var(--ease),
-    background-color 0.5s var(--ease);
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
 }
 
 .view.is-cover {
   background: var(--bg-cover);
-}
-
-.view.is-index {
-  background: #F6F4EF;
-  color: #181715;
-  --ink: #181715;
-  --ink-soft: #645F58;
-  --ink-faint: #9E978D;
-  --rule: rgba(24, 23, 21, 0.09);
 }
 
 .view.is-hidden {
@@ -402,10 +395,6 @@ html.is-night .celestial-sign--moon {
     border-color 0.4s var(--ease);
 }
 
-.view.is-index .celestial-knob {
-  background: #F6F4EF;
-}
-
 .celestial-slider.is-dragging .celestial-knob {
   transition: none;
 }
@@ -498,9 +487,13 @@ hr.scene-break::before {
   var FALLBACK_NIGHT = '#181613';
   var sampledColor = null;
 
+  function isNight(){
+    return document.documentElement.classList.contains('is-night');
+  }
+
   function currentGround(){
-    if(sampledColor) return sampledColor;
-    return document.documentElement.classList.contains('is-night') ? FALLBACK_NIGHT : FALLBACK_DAY;
+    if(!isNight() && sampledColor) return sampledColor;
+    return isNight() ? FALLBACK_NIGHT : FALLBACK_DAY;
   }
 
   function applyCoverGround(){
@@ -688,8 +681,6 @@ function syncThemeColor(view){
   if(!themeColorMeta) return;
   if(view.type === 'cover'){
     themeColorMeta.setAttribute('content', window.__coverGround ? window.__coverGround.getColor() : (isNightMode ? '#181613' : '#EAE4D9'));
-  } else if(view.type === 'index'){
-    themeColorMeta.setAttribute('content', '#F6F4EF');
   } else {
     themeColorMeta.setAttribute('content', isNightMode ? '#141210' : '#F6F4EF');
   }
