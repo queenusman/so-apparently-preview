@@ -400,11 +400,25 @@ html.is-night .celestial-sign--moon {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE + NORWYN ARCHIVE STAMP
+   3. READING & FRONT-MATTER PROSE + ARCHIVIST SIGN-OFF & NORWYN ARCHIVE STAMP
    ========================================================================== */
+.provenance-signoff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.archivist-signature-block {
+  min-width: 11rem;
+  flex: 1 1 auto;
+}
+
 .norwyn-stamp {
-  width: 7.4em;
-  height: 7.4em;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
   border: 1.5px solid #8C586C;
   display: grid;
@@ -413,14 +427,45 @@ html.is-night .celestial-sign--moon {
   color: #8C586C;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 9px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-align: center;
-  line-height: 1.55;
+  line-height: 1.4;
   box-shadow: 0 0 0 3px rgba(154, 102, 122, 0.12);
   user-select: none;
-  margin-top: 28px;
+  flex-shrink: 0;
+  padding: 6px;
+  position: relative;
+}
+
+.norwyn-stamp__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px dashed rgba(140, 88, 108, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+}
+
+.norwyn-stamp__ring {
+  font-size: 6.8px;
+  letter-spacing: 0.13em;
+  line-height: 1.25;
+  opacity: 0.9;
+}
+
+.norwyn-stamp__center {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  border-top: 1px solid rgba(140, 88, 108, 0.45);
+  border-bottom: 1px solid rgba(140, 88, 108, 0.45);
+  padding: 3px 2px;
 }
 
 .prose {
@@ -639,12 +684,27 @@ var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 var memoryReadFallback = [];
 
-var PROVENANCE_PARAGRAPHS = [
-  'This collection was assembled from loose pages, personal papers and household documents recovered from the residence of the late Elisabeta Ecaterina, eldest daughter of Her late Majesty Queen Ecaterina and formerly heir to the Crown of Norwyn.',
-  'After recovery, the surviving papers were examined, ordered and deposited at the Norwyn Scriptorium, where they were open to public consultation. They included personal writings, household records and three original ledgers of the Norwyn Archives, ruled in blue ink. Wherever the surviving dates and records allowed, the contents were transcribed and arranged in chronological order.',
-  'By later order of Her Majesty Queen Ileana, the collection was withdrawn from public view. No reason for its removal was entered in the public record.',
-  'What follows is drawn from the materials that remain. The first six leaves of Volume III were already missing when the papers were recovered. All surviving texts are reproduced as they were found, without alteration.'
+var CUSTODY_PARAGRAPHS = [
+  'Elisabeta Ecaterina, sometime Princess of Norwyn, is deceased. She held no office and drew no allowance at her death.',
+  'Under the authority of the Royal Secretariat, her papers, including the narrative <em>So Apparently...</em> and the unsent letter found with it, are placed in the custody of the Royal Archives for permanent preservation.',
+  'Teodor Wray<br>Secretary to the Crown<br>Royal Secretariat of Norwyn'
 ];
+
+var PROVENANCE_PARAGRAPHS = [
+  'The papers in this collection were recovered after the death of Elisabeta Ecaterina, eldest daughter of Her late Majesty Queen Ecaterina and sometime Princess of Norwyn, who died in the forty-first year of the reign of Her Majesty Queen Ileana, at her private residence in the river town where she taught, aged sixty-seven. At twenty-two she had renounced the succession in her own hand. The household announced at the time that her health required a lengthy retirement.',
+  'The papers were found in the modest home she occupied near the school. They comprised four bound volumes, a single unsent letter, a quantity of correspondence, a small number of personal objects, and household accounts of no general interest. The volumes are numbered here in the order of their composition.',
+  'Volume I is a notebook of the ordinary kind, written in two hands. The first three leaves carry a single sentence copied repeatedly, the ink spread where the nib returned to it. The later entries are in a rounder hand.',
+  'Volume II is a schoolmistress\'s copybook. Its front leaves hold lesson notes. At the back is a ruled column of small gifts received, in bread, plums and kindling, kept for many years. Letters were found laid between its pages.',
+  'Volume III is a ledger of the Inspectorate\'s pattern, bound in black cloth, in which extracts from a survey of standing time in the high-forest yards have been copied in pencil, with a column headed WEEKS. Six numbered leaves, 61 to 66, are wanting, and the stubs show that they were cut away with a blade. A marginal note in the copyist\'s hand records the same gap in her source. The leaves have not been found, and the original survey was not among the papers recovered.',
+  'Volume IV contains the complete surviving text of a continuous account of her life, titled in her hand So Apparently... and divided into thirty entries. Narrated in her own voice, it is the longest item in the collection and the only one composed as a connected account of events. It constitutes the principal text of this record, while the other volumes are best understood as its supporting papers. Where it describes events beyond her direct observation, it appears to draw upon the correspondence and household records described below.',
+  'The unsent letter is of several leaves in the rounded hand, folded and refolded until the creases have worn through in places. It is unaddressed and unsigned. It was never sent, and the record does not say for whom it was written. It was found at the back of Volume IV, beneath the last leaf.',
+  'The correspondence is in several hands. It includes letters in pencil from a joiner at the river siding and from a forewoman of the Whitlow workroom. It also includes letters on plain, unsealed paper from a member of the royal household, which arrive twice a year over a long period and are initialled throughout. In the later correspondence Elisabeta signs herself Beth.',
+  'By authority of the Crown, the surviving documents were transferred to the Royal Archives for examination and preservation. They were ordered and deposited there, and where the records permitted, the letters were transcribed and arranged in chronological order. Undated items have been placed by internal evidence, and each placement is marked.',
+  'By subsequent order of Her Majesty Queen Ileana, the collection was withdrawn from public consultation and returned to restricted custody. No explanation was entered into the public record, and the compiler has not sought one.',
+  'All surviving texts are reproduced as written. Spelling, punctuation and underlining are unaltered. Anything supplied by the compiler appears in square brackets.'
+];
+
+var ARCHIVIST_SIGNATURE_HTML = 'Ansel Mercer<br>Archivist of the Royal Archives<br>Norwyn';
 
 var MATTER_PARAGRAPHS = [
   'You always go back for something. Gloves, usually. A pen, a book, once an entire sentence you\'d meant to say to someone and only realised on the stairs that you\'d left behind with them. It\'s the most reliable thing you know about yourself, so let\'s start there. It seems as good a place as any.',
@@ -775,6 +835,7 @@ function formatProseHtml(text){
     .replace(/&lt;\/strong&gt;/g, '</strong>')
     .replace(/&lt;em&gt;/g, '<em>')
     .replace(/&lt;\/em&gt;/g, '</em>')
+    .replace(/&lt;br&gt;/g, '<br>')
     .replace(/\{\{gmail:([^}]+)\}\}/g, function(_, addr){
       var clean = String(addr || '').trim();
       return '<a href="' + esc(GMAIL_COMPOSE_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(clean) + '</a>';
@@ -879,6 +940,7 @@ function renderViewHtml(view){
         '<div class="slip-spacer-top" aria-hidden="true"></div>' +
         '<div class="prose-band-middle">' +
           '<ul class="slip-list">' +
+            '<li class="is-front-matter" data-folio="custody"><span>Notice of Custody</span></li>' +
             '<li class="is-front-matter" data-folio="provenance"><span>Provenance &amp; Editorial Record</span></li>' +
             '<li class="is-front-matter" data-folio="matter"><span>A Rather Personal Matter</span></li>' +
             chapterRows +
@@ -891,6 +953,22 @@ function renderViewHtml(view){
   }
 
   if(view.type === 'folio'){
+    if(view.id === 'custody'){
+      var custodyParas = CUSTODY_PARAGRAPHS.map(function(p){
+        return '<p>' + formatProseHtml(p) + '</p>';
+      }).join('');
+
+      return (
+        '<div class="slip">' +
+          '<div class="prose-band-middle is-prose-scroll">' +
+            '<div class="prose is-editorial">' +
+              custodyParas +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
     if(view.id === 'provenance'){
       var provParas = PROVENANCE_PARAGRAPHS.map(function(p){
         return '<p>' + formatProseHtml(p) + '</p>';
@@ -901,7 +979,18 @@ function renderViewHtml(view){
           '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose is-editorial">' +
               provParas +
-              '<div class="norwyn-stamp">EX LIBRIS<br>NORWYN<br>ARCHIVE</div>' +
+              '<div class="provenance-signoff-row">' +
+                '<div class="archivist-signature-block" data-archivist-signature>' +
+                  '<p>' + formatProseHtml(ARCHIVIST_SIGNATURE_HTML) + '</p>' +
+                '</div>' +
+                '<div class="norwyn-stamp" aria-label="Royal Archives of Norwyn — Received and Entered — Deposited in Permanent Record">' +
+                  '<div class="norwyn-stamp__inner">' +
+                    '<span class="norwyn-stamp__ring">ROYAL ARCHIVES<br>OF NORWYN</span>' +
+                    '<span class="norwyn-stamp__center">RECEIVED AND<br>ENTERED</span>' +
+                    '<span class="norwyn-stamp__ring">DEPOSITED IN<br>PERMANENT RECORD</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>'
