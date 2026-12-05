@@ -400,7 +400,7 @@ html.is-night .celestial-sign--moon {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE + SIGNATURES & NORWYN ARCHIVE STAMP
+   3. READING & FRONT-MATTER PROSE + SIGNATURES, WAX SEAL & NORWYN STAMP
    ========================================================================== */
 .tiny-sig {
   margin-top: 8px;
@@ -413,6 +413,7 @@ html.is-night .celestial-sign--moon {
   user-select: none;
 }
 
+.custody-signoff-row,
 .provenance-signoff-row {
   display: flex;
   align-items: center;
@@ -422,9 +423,68 @@ html.is-night .celestial-sign--moon {
   margin-top: 22px;
 }
 
+.official-signature-block,
 .archivist-signature-block {
   min-width: 11rem;
   flex: 1 1 auto;
+}
+
+.norwyn-wax-seal {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16), transparent 46%),
+    radial-gradient(circle at 65% 72%, rgba(44, 12, 20, 0.38), transparent 62%),
+    radial-gradient(circle, #8E374B 0%, #6D2334 76%, #571928 100%);
+  border: 1.5px solid rgba(116, 36, 54, 0.72);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 215, 224, 0.22),
+    inset 0 -3px 6px rgba(34, 8, 15, 0.45),
+    0 3px 8px rgba(45, 11, 20, 0.22),
+    0 0 0 3px rgba(130, 44, 63, 0.12);
+  transform: rotate(-7deg);
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  color: rgba(249, 236, 239, 0.92);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.norwyn-wax-seal__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 226, 231, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(42, 9, 17, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+}
+
+.norwyn-wax-seal__ring {
+  font-size: 6.4px;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  color: rgba(249, 236, 239, 0.86);
+}
+
+.norwyn-wax-seal__center {
+  font-size: 7.4px;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  color: rgba(255, 245, 247, 0.96);
+  border-top: 1px solid rgba(247, 226, 231, 0.38);
+  border-bottom: 1px solid rgba(247, 226, 231, 0.38);
+  padding: 3px 2px;
 }
 
 .norwyn-stamp {
@@ -697,10 +757,10 @@ var memoryReadFallback = [];
 
 var CUSTODY_PARAGRAPHS = [
   'Elisabeta Ecaterina, sometime Princess of Norwyn, is deceased. She held no office and drew no allowance at her death.',
-  'Under the authority of the Royal Secretariat, her papers, including the narrative <em>So Apparently...</em> and the unsent letter found with it, are placed in the custody of the Royal Archives for permanent preservation.',
-  'Teodor Wray<br>Secretary to the Crown<br>Royal Secretariat of Norwyn'
+  'Under the authority of the Royal Secretariat, her papers, including the narrative <em>So Apparently...</em> and the unsent letter found with it, are placed in the custody of the Royal Archives for permanent preservation.'
 ];
 
+var CUSTODY_SIGNATURE_HTML = 'Teodor Wray<br>Secretary to the Crown<br>Royal Secretariat of Norwyn';
 var CUSTODY_TINY_SIG = 'Teodor W';
 
 var PROVENANCE_PARAGRAPHS = [
@@ -977,7 +1037,19 @@ function renderViewHtml(view){
           '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose is-editorial">' +
               custodyParas +
-              '<div class="tiny-sig" aria-label="Signature Teodor W">' + esc(CUSTODY_TINY_SIG) + '</div>' +
+              '<div class="custody-signoff-row">' +
+                '<div class="official-signature-block" data-custody-signature>' +
+                  '<p>' + formatProseHtml(CUSTODY_SIGNATURE_HTML) + '</p>' +
+                  '<div class="tiny-sig" aria-label="Signature Teodor W">' + esc(CUSTODY_TINY_SIG) + '</div>' +
+                '</div>' +
+                '<div class="norwyn-wax-seal" aria-label="Royal Secretariat of Norwyn — In Custody of the Crown — Sealed by Authority">' +
+                  '<div class="norwyn-wax-seal__inner">' +
+                    '<span class="norwyn-wax-seal__ring">ROYAL SECRETARIAT<br>OF NORWYN</span>' +
+                    '<span class="norwyn-wax-seal__center">IN CUSTODY OF<br>THE CROWN</span>' +
+                    '<span class="norwyn-wax-seal__ring">SEALED BY<br>AUTHORITY</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</div>'
