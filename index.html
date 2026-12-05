@@ -14,7 +14,7 @@
 <title>So Apparently... — Queen Usman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Alex+Brush&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #F6F4EF;
@@ -37,6 +37,8 @@
   --prose-measure: 27rem;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sig-notice: 'Pinyon Script', cursive;
+  --font-sig-editorial: 'Kuenstler Script', 'KuenstlerScript', 'Alex Brush', 'Pinyon Script', cursive;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
@@ -404,13 +406,20 @@ html.is-night .celestial-sign--moon {
    ========================================================================== */
 .tiny-sig {
   margin-top: 8px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
   color: var(--ink);
   user-select: none;
+}
+
+.tiny-sig--notice {
+  font-family: var(--font-sig-notice);
+}
+
+.tiny-sig--editorial {
+  font-family: var(--font-sig-editorial);
 }
 
 .custody-signoff-row,
@@ -1043,7 +1052,7 @@ hr.scene-break::before {
                 '<div class="custody-signoff-row">' +
                   '<div class="official-signature-block" data-custody-signature>' +
                     '<p>' + formatProseHtml(CUSTODY_SIGNATURE_HTML) + '</p>' +
-                    '<div class="tiny-sig" aria-label="Signature Teodor W">' + esc(CUSTODY_TINY_SIG) + '</div>' +
+                    '<div class="tiny-sig tiny-sig--notice" aria-label="Signature Teodor W">' + esc(CUSTODY_TINY_SIG) + '</div>' +
                   '</div>' +
                   '<div class="norwyn-wax-seal" aria-label="Royal Secretariat of Norwyn — In Custody of the Crown — Sealed by Authority">' +
                     '<div class="norwyn-wax-seal__inner">' +
@@ -1072,7 +1081,7 @@ hr.scene-break::before {
                 '<div class="provenance-signoff-row">' +
                   '<div class="archivist-signature-block" data-archivist-signature>' +
                     '<p>' + formatProseHtml(ARCHIVIST_SIGNATURE_HTML) + '</p>' +
-                    '<div class="tiny-sig" aria-label="Signature Ansel M">' + esc(ARCHIVIST_TINY_SIG) + '</div>' +
+                    '<div class="tiny-sig tiny-sig--editorial" aria-label="Signature Ansel M">' + esc(ARCHIVIST_TINY_SIG) + '</div>' +
                   '</div>' +
                   '<div class="norwyn-stamp" aria-label="Royal Archives of Norwyn — Received and Entered — Deposited in Permanent Record">' +
                     '<div class="norwyn-stamp__inner">' +
