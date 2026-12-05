@@ -400,8 +400,19 @@ html.is-night .celestial-sign--moon {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE + ARCHIVIST SIGN-OFF & NORWYN ARCHIVE STAMP
+   3. READING & FRONT-MATTER PROSE + SIGNATURES & NORWYN ARCHIVE STAMP
    ========================================================================== */
+.tiny-sig {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  user-select: none;
+}
+
 .provenance-signoff-row {
   display: flex;
   align-items: center;
@@ -690,6 +701,8 @@ var CUSTODY_PARAGRAPHS = [
   'Teodor Wray<br>Secretary to the Crown<br>Royal Secretariat of Norwyn'
 ];
 
+var CUSTODY_TINY_SIG = 'Teodor W';
+
 var PROVENANCE_PARAGRAPHS = [
   'The papers in this collection were recovered after the death of Elisabeta Ecaterina, eldest daughter of Her late Majesty Queen Ecaterina and sometime Princess of Norwyn, who died in the forty-first year of the reign of Her Majesty Queen Ileana, at her private residence in the river town where she taught, aged sixty-seven. At twenty-two she had renounced the succession in her own hand. The household announced at the time that her health required a lengthy retirement.',
   'The papers were found in the modest home she occupied near the school. They comprised four bound volumes, a single unsent letter, a quantity of correspondence, a small number of personal objects, and household accounts of no general interest. The volumes are numbered here in the order of their composition.',
@@ -705,6 +718,7 @@ var PROVENANCE_PARAGRAPHS = [
 ];
 
 var ARCHIVIST_SIGNATURE_HTML = 'Ansel Mercer<br>Archivist of the Royal Archives<br>Norwyn';
+var ARCHIVIST_TINY_SIG = 'Ansel M';
 
 var MATTER_PARAGRAPHS = [
   'You always go back for something. Gloves, usually. A pen, a book, once an entire sentence you\'d meant to say to someone and only realised on the stairs that you\'d left behind with them. It\'s the most reliable thing you know about yourself, so let\'s start there. It seems as good a place as any.',
@@ -963,6 +977,7 @@ function renderViewHtml(view){
           '<div class="prose-band-middle is-prose-scroll">' +
             '<div class="prose is-editorial">' +
               custodyParas +
+              '<div class="tiny-sig" aria-label="Signature Teodor W">' + esc(CUSTODY_TINY_SIG) + '</div>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -982,6 +997,7 @@ function renderViewHtml(view){
               '<div class="provenance-signoff-row">' +
                 '<div class="archivist-signature-block" data-archivist-signature>' +
                   '<p>' + formatProseHtml(ARCHIVIST_SIGNATURE_HTML) + '</p>' +
+                  '<div class="tiny-sig" aria-label="Signature Ansel M">' + esc(ARCHIVIST_TINY_SIG) + '</div>' +
                 '</div>' +
                 '<div class="norwyn-stamp" aria-label="Royal Archives of Norwyn — Received and Entered — Deposited in Permanent Record">' +
                   '<div class="norwyn-stamp__inner">' +
@@ -1052,7 +1068,7 @@ function renderViewHtml(view){
       '<div class="slip">' +
         '<div class="prose-band-middle is-prose-scroll">' +
           '<div class="prose is-chapter">' + bodyHtml + '</div>' +
-        '</div>' +
+        '</div>'
       '</div>'
     );
   }
