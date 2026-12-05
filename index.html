@@ -29,9 +29,9 @@
   --bg-night: #141210;
   --bg-cover-night: #181613;
   --ink-night: #ECE7DF;
-  --ink-soft-night: #A69F95;
-  --ink-faint-night: #6E685F;
-  --rule-night: rgba(236, 231, 223, 0.1);
+  --ink-soft-night: #B8B1A6;
+  --ink-faint-night: #867F75;
+  --rule-night: rgba(236, 231, 223, 0.12);
 
   --measure: 36rem;
   --prose-measure: 27rem;
@@ -465,6 +465,19 @@ html.is-night .celestial-sign--moon {
   flex-shrink: 0;
 }
 
+html.is-night .norwyn-wax-seal {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 228, 234, 0.2), transparent 46%),
+    radial-gradient(circle at 65% 72%, rgba(24, 5, 10, 0.48), transparent 62%),
+    radial-gradient(circle, #9E3F55 0%, #7B283C 76%, #611E2E 100%);
+  border-color: rgba(218, 138, 156, 0.48);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 225, 232, 0.24),
+    inset 0 -3px 6px rgba(20, 4, 8, 0.55),
+    0 3px 10px rgba(0, 0, 0, 0.42),
+    0 0 0 3px rgba(176, 86, 108, 0.16);
+}
+
 .norwyn-wax-seal__inner {
   width: 100%;
   height: 100%;
@@ -519,6 +532,12 @@ html.is-night .celestial-sign--moon {
   position: relative;
 }
 
+html.is-night .norwyn-stamp {
+  border-color: #C28BA0;
+  color: #C28BA0;
+  box-shadow: 0 0 0 3px rgba(194, 139, 160, 0.14);
+}
+
 .norwyn-stamp__inner {
   width: 100%;
   height: 100%;
@@ -530,6 +549,10 @@ html.is-night .celestial-sign--moon {
   justify-content: center;
   gap: 5px;
   padding: 8px;
+}
+
+html.is-night .norwyn-stamp__inner {
+  border-color: rgba(194, 139, 160, 0.65);
 }
 
 .norwyn-stamp__ring {
@@ -548,6 +571,11 @@ html.is-night .celestial-sign--moon {
   padding: 3px 2px;
 }
 
+html.is-night .norwyn-stamp__center {
+  border-top-color: rgba(194, 139, 160, 0.45);
+  border-bottom-color: rgba(194, 139, 160, 0.45);
+}
+
 .prose {
   --page-zoom: 1;
   width: 100%;
@@ -557,6 +585,11 @@ html.is-night .celestial-sign--moon {
   line-height: 1.76;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  transition: color 0.5s var(--ease);
+}
+
+html.is-night .prose {
+  color: var(--ink-night);
 }
 
 .prose.is-editorial {
@@ -564,6 +597,10 @@ html.is-night .celestial-sign--moon {
   font-size: calc(13.5px * var(--page-zoom));
   line-height: 1.68;
   color: var(--ink-soft);
+}
+
+html.is-night .prose.is-editorial {
+  color: var(--ink-soft-night);
 }
 
 .prose.is-editorial p {
