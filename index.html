@@ -684,104 +684,6 @@ hr.scene-break::before {
   font-size: 14px;
 }
 </style>
-<script>
-(function(){
-  var COVER_SRC = 'Apparently (1).png';
-  var FALLBACK_DAY = '#EAE4D9';
-  var FALLBACK_NIGHT = '#181613';
-  var sampledColor = null;
-
-  function isNight(){
-    return document.documentElement.classList.contains('is-night');
-  }
-
-  function currentGround(){
-    if(!isNight() && sampledColor) return sampledColor;
-    return isNight() ? FALLBACK_NIGHT : FALLBACK_DAY;
-  }
-
-  function applyCoverGround(){
-    var ground = currentGround();
-    document.documentElement.style.setProperty('--bg-cover', ground);
-    var coverViews = document.querySelectorAll('.view.is-cover');
-    for(var i = 0; i < coverViews.length; i++){
-      coverViews[i].style.backgroundColor = ground;
-    }
-    var meta = document.querySelector('meta[name="theme-color"]');
-    var viewA = document.getElementById('viewA');
-    if(meta && viewA && viewA.classList.contains('is-cover') && !viewA.classList.contains('is-hidden')){
-      meta.setAttribute('content', ground);
-    }
-  }
-
-  window.__coverGround = {
-    apply: applyCoverGround,
-    getColor: currentGround
-  };
-
-  function sampleFromImage(imgEl){
-    if(sampledColor) return;
-    try {
-      var w = imgEl.naturalWidth || imgEl.width;
-      var h = imgEl.naturalHeight || imgEl.height;
-      if(!w || !h) return;
-      var canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      var ctx = canvas.getContext('2d');
-      if(!ctx) return;
-      ctx.drawImage(imgEl, 0, 0);
-
-      var insetX = Math.max(1, Math.min(w - 1, Math.round(w * 0.02)));
-      var insetY = Math.max(1, Math.min(h - 1, Math.round(h * 0.02)));
-      var pts = [
-        ctx.getImageData(insetX, insetY, 1, 1).data,
-        ctx.getImageData(w - 1 - insetX, insetY, 1, 1).data,
-        ctx.getImageData(insetX, h - 1 - insetY, 1, 1).data,
-        ctx.getImageData(w - 1 - insetX, h - 1 - insetY, 1, 1).data
-      ];
-
-      var r = 0, g = 0, b = 0, n = 0;
-      for(var i = 0; i < pts.length; i++){
-        if(pts[i][3] > 20){
-          r += pts[i][0];
-          g += pts[i][1];
-          b += pts[i][2];
-          n++;
-        }
-      }
-      if(n > 0){
-        sampledColor = 'rgb(' + Math.round(r / n) + ', ' + Math.round(g / n) + ', ' + Math.round(b / n) + ')';
-        applyCoverGround();
-      }
-    } catch(e){
-      applyCoverGround();
-    }
-  }
-
-  applyCoverGround();
-
-  var readyPromise = new Promise(function(resolve){
-    var probe = new Image();
-    probe.crossOrigin = 'anonymous';
-    var done = false;
-    function finish(img){
-      if(done) return;
-      done = true;
-      if(img) sampleFromImage(img);
-      applyCoverGround();
-      resolve();
-    }
-    probe.onload = function(){ finish(probe); };
-    probe.onerror = function(){ finish(null); };
-    probe.src = COVER_SRC;
-    setTimeout(function(){ finish(probe.complete ? probe : null); }, 1200);
-  });
-
-  window.__coverReady = readyPromise;
-  window.__sampleCoverImg = sampleFromImage;
-})();
-</script>
 </head>
 <body>
 
@@ -789,7 +691,7 @@ hr.scene-break::before {
   <section class="view is-cover" id="viewA" aria-live="polite">
     <div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">
       <div class="cover-frame">
-        <img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high" onload="if(window.__sampleCoverImg)window.__sampleCoverImg(this)">
+        <img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -1003,7 +905,7 @@ hr.scene-break::before {
   function syncThemeColor(view){
     if(!themeColorMeta) return;
     if(view.type === 'cover'){
-      themeColorMeta.setAttribute('content', window.__coverGround ? window.__coverGround.getColor() : (isNightMode ? '#181613' : '#EAE4D9'));
+      themeColorMeta.setAttribute('content', isNightMode ? '#181613' : '#EAE4D9');
     } else {
       themeColorMeta.setAttribute('content', isNightMode ? '#141210' : '#F6F4EF');
     }
@@ -1051,7 +953,6 @@ hr.scene-break::before {
 
   function syncNightState(){
     document.documentElement.classList.toggle('is-night', isNightMode);
-    if(window.__coverGround) window.__coverGround.apply();
     var sliders = document.querySelectorAll('[data-celestial-slider]');
     for(var i = 0; i < sliders.length; i++){
       sliders[i].setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
@@ -1157,7 +1058,7 @@ hr.scene-break::before {
       return (
         '<div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">' +
           '<div class="cover-frame">' +
-            '<img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high" onload="if(window.__sampleCoverImg)window.__sampleCoverImg(this)">' +
+            '<img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
           '</div>' +
         '</div>'
       );
@@ -1669,13 +1570,7 @@ hr.scene-break::before {
     }
   });
 
-  if(window.__coverReady){
-    window.__coverReady.then(function(){
-      syncNightState();
-    });
-  } else {
-    syncNightState();
-  }
+  syncNightState();
 })();
 </script>
 </body>
