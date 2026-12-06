@@ -128,7 +128,7 @@ a {
 }
 
 /* ==========================================================================
-   1. OPENING SCREEN — UNCROPPED COVER WITH SOFT EDGE BLEND INTO MATCHING GROUND
+1. OPENING SCREEN — UNCROPPED COVER WITH SOFT EDGE BLEND INTO MATCHING GROUND
    ========================================================================== */
 .cover-only {
   flex: 1;
@@ -181,7 +181,7 @@ a {
 }
 
 /* ==========================================================================
-   2. MIDDLE PROSE BAND & IMMOVABLE LOWER EDGE
+2. MIDDLE PROSE BAND & IMMOVABLE LOWER EDGE
    ========================================================================== */
 .slip {
   flex: 1;
@@ -423,7 +423,7 @@ html.is-night .celestial-sign--moon {
 }
 
 /* ==========================================================================
-   3. READING & FRONT-MATTER PROSE + SIGNATURES, WAX SEAL & NORWYN STAMP
+3. READING & FRONT-MATTER PROSE + SIGNATURES, WAX SEAL & NORWYN STAMP
    ========================================================================== */
 .tiny-sig {
   margin-top: 8px;
@@ -682,6 +682,39 @@ hr.scene-break::before {
   letter-spacing: 0.4em;
   color: var(--ink-faint);
   font-size: 14px;
+}
+
+.preview-gate {
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+}
+
+.preview-gate__text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: calc(18px * var(--page-zoom));
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+}
+
+.preview-gate__link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 3px;
+  transition: opacity 0.25s ease;
+}
+
+.preview-gate__link:hover {
+  opacity: 0.72;
 }
 </style>
 </head>
@@ -1218,15 +1251,48 @@ hr.scene-break::before {
       var list = ERA_CHAPTERS[era] || [];
       var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
       var ch = list[clamped];
-      var bodyHtml = (ch.paragraphs || []).map(function(p){
+      var SELAR_URL = 'https://selar.com/d89g7p8m90';
+
+      if(clamped > 3){
+        return (
+          '<div class="slip">' +
+            '<div class="prose-band-middle is-prose-scroll">' +
+              '<div class="prose">' +
+                '<p>This entry is part of the complete edition of <em>So Apparently...</em></p>' +
+                '<div class="preview-gate">' +
+                  '<p class="preview-gate__text">Purchase the full webnovel to continue reading Elisabeta’s account.</p>' +
+                  '<a class="preview-gate__link" href="' + esc(SELAR_URL) + '" target="_blank" rel="noopener noreferrer">Purchase Full Webnovel</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      var allParagraphs = ch.paragraphs || [];
+      var isChapterFourCutoff = (clamped === 3 && allParagraphs.length > 0);
+      var visibleParagraphs = isChapterFourCutoff
+        ? allParagraphs.slice(0, Math.ceil(allParagraphs.length * 0.6))
+        : allParagraphs;
+
+      var bodyHtml = visibleParagraphs.map(function(p){
         if(String(p).trim() === '---') return '<hr class="scene-break" aria-hidden="true">';
         return '<p>' + formatProseHtml(p) + '</p>';
       }).join('');
 
+      var gateHtml = isChapterFourCutoff
+        ? (
+            '<div class="preview-gate">' +
+              '<p class="preview-gate__text">The preview ends here. Purchase to enjoy the full webnovel.</p>' +
+              '<a class="preview-gate__link" href="' + esc(SELAR_URL) + '" target="_blank" rel="noopener noreferrer">Continue Reading on Selar</a>' +
+            '</div>'
+          )
+        : '';
+
       return (
         '<div class="slip">' +
           '<div class="prose-band-middle is-prose-scroll">' +
-            '<div class="prose is-chapter">' + bodyHtml + '</div>' +
+            '<div class="prose is-chapter">' + bodyHtml + gateHtml + '</div>' +
           '</div>' +
         '</div>'
       );
