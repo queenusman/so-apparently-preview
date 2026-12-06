@@ -169,6 +169,7 @@ a {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  content-visibility: always;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
@@ -314,6 +315,8 @@ a {
   justify-content: space-between;
   gap: 16px;
   user-select: none;
+  position: relative;
+  z-index: 5;
 }
 
 .edge-colophon-link {
@@ -335,6 +338,7 @@ a {
 .celestial-slider {
   --slide-t: 0;
   position: relative;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -347,6 +351,7 @@ a {
   color: var(--ink-faint);
   cursor: pointer;
   touch-action: none;
+  user-select: none;
   opacity: 0.85;
   transition:
     opacity 0.25s ease,
@@ -368,6 +373,7 @@ html.is-night .celestial-slider {
 .celestial-sign {
   position: relative;
   z-index: 1;
+  pointer-events: none;
   width: 11px;
   height: 11px;
   display: inline-flex;
@@ -397,6 +403,7 @@ html.is-night .celestial-sign--moon {
 .celestial-knob {
   position: absolute;
   z-index: 2;
+  pointer-events: none;
   top: 2px;
   left: 2px;
   width: 18px;
@@ -772,6 +779,7 @@ hr.scene-break::before {
   });
 
   window.__coverReady = readyPromise;
+  window.__sampleCoverImg = sampleFromImage;
 })();
 </script>
 </head>
@@ -781,7 +789,7 @@ hr.scene-break::before {
   <section class="view is-cover" id="viewA" aria-live="polite">
     <div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">
       <div class="cover-frame">
-        <img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
+        <img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high" onload="if(window.__sampleCoverImg)window.__sampleCoverImg(this)">
       </div>
     </div>
   </section>
@@ -1149,7 +1157,7 @@ hr.scene-break::before {
       return (
         '<div class="cover-only" role="button" tabindex="0" aria-label="Open So Apparently...">' +
           '<div class="cover-frame">' +
-            '<img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
+            '<img class="cover-img" src="Apparently (1).png" alt="So Apparently... — A Personal Account by Elizabeta Ecaterina, written by Queen Usman" loading="eager" decoding="sync" fetchpriority="high" onload="if(window.__sampleCoverImg)window.__sampleCoverImg(this)">' +
           '</div>' +
         '</div>'
       );
@@ -1432,18 +1440,42 @@ hr.scene-break::before {
     }
   }
 
-  function handleHorizontalSwipe(dx){
+  function handleHorizontalSwipe(dx, originTarget){
     if(isTurning || pinchState) return;
     if(Math.abs(dx) <= 42) return;
 
+    if(originTarget){
+      var el = originTarget.nodeType === 1 ? originTarget : originTarget.parentElement;
+      if(el && el.closest('[data-celestial-slider]')){
+        setNightMode(!isNightMode);
+        return;
+      }
+    }
+
     if(currentView.type === 'cover'){
-      goTo({ type: 'index' }, dx < 0 ? 'up' : 'down');
+      goTo({ type: 'index' }, 'up');
       return;
     }
 
     if(currentView.type === 'index'){
+      if(originTarget){
+        var rowEl = originTarget.nodeType === 1 ? originTarget : originTarget.parentElement;
+        var folioItem = rowEl ? rowEl.closest('[data-folio]') : null;
+        if(folioItem){
+          goTo({ type: 'folio', id: folioItem.getAttribute('data-folio') }, 'up');
+          return;
+        }
+        var chapterItem = rowEl ? rowEl.closest('[data-chapter-index]') : null;
+        if(chapterItem){
+          var idx = parseInt(chapterItem.getAttribute('data-chapter-index'), 10) || 0;
+          goTo({ type: 'chapter', era: activeEra, index: idx }, 'up');
+          return;
+        }
+      }
       if(dx > 42){
         goTo({ type: 'cover' }, 'down');
+      } else {
+        goTo({ type: 'folio', id: 'custody' }, 'up');
       }
       return;
     }
@@ -1461,12 +1493,13 @@ hr.scene-break::before {
 
   var rootListenerTarget = stageEl || document;
 
-  /* Slidable Sun/Moon Pill Drag + Click */
+  /* Slidable Sun/Moon Pill Drag + Click (works cleanly for both mouse and touch) */
   rootListenerTarget.addEventListener('pointerdown', function(e){
     if(isTurning || pinchState) return;
     var targetEl = getEventTargetEl(e);
     var sliderEl = targetEl ? targetEl.closest('[data-celestial-slider]') : null;
     if(sliderEl){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
       var rect = sliderEl.getBoundingClientRect();
       var travel = Math.max(1, rect.width - 24);
       sliderDrag = {
@@ -1548,7 +1581,7 @@ hr.scene-break::before {
     var dy = e.clientY - g.y;
 
     if(g.lock === 'x' && Math.abs(dx) > 42){
-      handleHorizontalSwipe(dx);
+      handleHorizontalSwipe(dx, g.target);
       return;
     }
 
@@ -1561,7 +1594,12 @@ hr.scene-break::before {
 
   rootListenerTarget.addEventListener('click', function(e){
     if(Date.now() - lastTouchTime < 650 || pinchState) return;
-    handleTap(getEventTargetEl(e) || e.target);
+    var targetEl = getEventTargetEl(e) || e.target;
+    if(targetEl && targetEl.closest && targetEl.closest('[data-celestial-slider]')){
+      setNightMode(!isNightMode);
+      return;
+    }
+    handleTap(targetEl);
   });
 
   /* Two-finger pinch-to-zoom on open folio and chapter pages */
