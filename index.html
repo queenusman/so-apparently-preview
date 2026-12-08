@@ -820,7 +820,7 @@ hr.scene-break::before {
   var ARCHIVIST_SIGNATURE_HTML = 'Ansel Mercer<br>Archivist of the Royal Archives<br>Norwyn';
   var ARCHIVIST_TINY_SIG = 'Ansel M';
 
- var MATTER_PARAGRAPHS = [
+  var MATTER_PARAGRAPHS = [
     'I always go back for something. Gloves, usually. A pen, a book, once an entire sentence I\'d meant to say to someone and only realised on the stairs that I\'d left behind with them. It\'s the most reliable thing I know about myself, so let\'s start there. It seems as good a place as any.',
     'The second most reliable thing is that I always knew what I was going to be. Not the way other girls know they\'ll be a doctor or a sailor, with the freedom to change their minds. Other girls were allowed to be wrong about a person, and wrong again the following spring, and to call that growing up. They could fall for the wrong man, regret it, and be forgiven by lunchtime. Nobody expected them to get it right the first time, let alone to get it right on behalf of a kingdom. I noticed that, even then, didn\'t I?',
     'Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before I could spell my own name, and because everyone I loved said it so easily, I took it in just as easily. It was simply what the day was like. It never occurred to me to ask what else had been decided, because everything I\'d asked about so far had turned out to be in good hands.',
@@ -871,6 +871,7 @@ hr.scene-break::before {
     'I loved you.',
     'Your pencil is nearly gone.'
   ];
+
   var COLOPHON_PAGE = {
     leadParagraphs: [
       'Written and published by <strong>Queen Usman</strong>. Preserved as Royal Household File No. 34-B.'
@@ -1250,7 +1251,7 @@ hr.scene-break::before {
       var ch = list[clamped];
       var SELAR_URL = 'https://selar.com/d89g7p8m90';
 
-      if(clamped > 3){
+      if(clamped > 1){
         return (
           '<div class="slip">' +
             '<div class="prose-band-middle is-prose-scroll">' +
@@ -1267,8 +1268,8 @@ hr.scene-break::before {
       }
 
       var allParagraphs = ch.paragraphs || [];
-      var isChapterFourCutoff = (clamped === 3 && allParagraphs.length > 0);
-      var visibleParagraphs = isChapterFourCutoff
+      var isChapterTwoCutoff = (clamped === 1 && allParagraphs.length > 0);
+      var visibleParagraphs = isChapterTwoCutoff
         ? allParagraphs.slice(0, Math.ceil(allParagraphs.length * 0.6))
         : allParagraphs;
 
@@ -1277,7 +1278,7 @@ hr.scene-break::before {
         return '<p>' + formatProseHtml(p) + '</p>';
       }).join('');
 
-      var gateHtml = isChapterFourCutoff
+      var gateHtml = isChapterTwoCutoff
         ? (
             '<div class="preview-gate">' +
               '<p class="preview-gate__text">Purchase the full webnovel to continue reading Elisabeta’s account.</p>' +
